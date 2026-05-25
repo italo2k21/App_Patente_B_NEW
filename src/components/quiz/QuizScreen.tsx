@@ -100,23 +100,23 @@ export default function QuizScreen() {
       <div className="h-1.5 bg-gradient-to-r from-[#009246] via-white to-[#CE2B37] flex-shrink-0" />
 
       {/* Top bar */}
-      <nav className="bg-white border-b border-[#e8e8e8] px-3 sm:px-4 py-3 flex items-center justify-between sticky top-0 z-50 shadow-sm">
+      <nav className="bg-white dark:bg-[#1a1a2e] border-b border-[#e8e8e8] dark:border-[#333] px-3 sm:px-4 py-3 flex items-center justify-between sticky top-0 z-50 shadow-sm">
         <button
-          className="flex items-center gap-1 text-[#3c3c3c] font-extrabold text-xs sm:text-sm"
+          className="flex items-center gap-1 text-[#3c3c3c] dark:text-[#e0e0e0] font-extrabold text-xs sm:text-sm"
           onClick={() => setScreen('home')}
         >
           ← <span className="hidden sm:inline">{t('quiz_back', lang)}</span>
         </button>
         <div className="text-sm sm:text-lg font-black">{t('quiz_mode_sim', lang)}</div>
-        <div className="flex gap-0.5 bg-[#f1f1f1] p-0.5 rounded-full border border-[#e5e5e5]">
+        <div className="flex gap-0.5 bg-[#f1f1f1] dark:bg-[#2a2a3e] p-0.5 rounded-full border border-[#e5e5e5] dark:border-[#333]">
           <button
-            className={`px-2 py-1 rounded-full text-[10px] sm:text-xs font-extrabold transition-all ${lang === 'it' ? 'bg-white text-[#1cb0f6] shadow-sm' : 'text-[#afafaf]'}`}
+            className={`px-2 py-1 rounded-full text-[10px] sm:text-xs font-extrabold transition-all ${lang === 'it' ? 'bg-white dark:bg-[#1a1a2e] text-[#1cb0f6] shadow-sm' : 'text-[#afafaf]'}`}
             onClick={() => setLang('it')}
           >
             🇮🇹
           </button>
           <button
-            className={`px-2 py-1 rounded-full text-[10px] sm:text-xs font-extrabold transition-all ${lang === 'es' ? 'bg-white text-[#1cb0f6] shadow-sm' : 'text-[#afafaf]'}`}
+            className={`px-2 py-1 rounded-full text-[10px] sm:text-xs font-extrabold transition-all ${lang === 'es' ? 'bg-white dark:bg-[#1a1a2e] text-[#1cb0f6] shadow-sm' : 'text-[#afafaf]'}`}
             onClick={() => setLang('es')}
           >
             🇪🇸
@@ -125,10 +125,10 @@ export default function QuizScreen() {
       </nav>
 
       {/* Quiz meta */}
-      <div className="bg-white border-b border-[#e8e8e8] px-3 sm:px-4 py-3">
+      <div className="bg-white dark:bg-[#1a1a2e] border-b border-[#e8e8e8] dark:border-[#333] px-3 sm:px-4 py-3">
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2">
-            <div className="text-xs sm:text-sm font-black text-[#3c3c3c]">
+            <div className="text-xs sm:text-sm font-black text-[#3c3c3c] dark:text-[#e0e0e0]">
               {q.current + 1} / {q.questions.length}
             </div>
             {catInfo && (
@@ -139,7 +139,7 @@ export default function QuizScreen() {
           </div>
           <div className="flex items-center gap-1.5 sm:gap-2">
             {q.mode === 'simulation' && (
-              <span className="bg-[#fff3f3] border border-[#ff4b4b] text-[#ff4b4b] text-[11px] sm:text-[13px] font-black px-2 py-0.5 rounded-xl shadow-[0_2px_0_#e5e5e5]">
+              <span className="bg-[#fff3f3] dark:bg-[#3a1a1a] border border-[#ff4b4b] text-[#ff4b4b] text-[11px] sm:text-[13px] font-black px-2 py-0.5 rounded-xl shadow-[0_2px_0_#e5e5e5] dark:shadow-[0_2px_0_#333]">
                 ❌ {q.errors}/4
               </span>
             )}
@@ -156,7 +156,7 @@ export default function QuizScreen() {
         </div>
 
         {/* Progress bar */}
-        <div className="h-3 sm:h-4 bg-[#e5e5e5] rounded-xl overflow-hidden relative">
+        <div className="h-3 sm:h-4 bg-[#e5e5e5] dark:bg-[#333] rounded-xl overflow-hidden relative">
           <div
             className="h-full rounded-xl transition-all duration-400"
             style={{
@@ -171,8 +171,8 @@ export default function QuizScreen() {
       {/* Quiz body */}
       <div className="flex-1 px-3 sm:px-5 py-4 sm:py-5 max-w-[640px] mx-auto w-full pb-28 sm:pb-32">
         {/* Question card */}
-        <div className="bg-white rounded-2xl p-4 sm:p-6 border border-[#e5e5e5] shadow-[0_3px_0_#e5e5e5] mb-5 text-left">
-          <div className="text-base sm:text-lg font-extrabold leading-relaxed text-[#3c3c3c] mb-4 sm:mb-5">
+        <div className="bg-white dark:bg-[#1a1a2e] rounded-2xl p-4 sm:p-6 border border-[#e5e5e5] dark:border-[#333] shadow-[0_3px_0_#e5e5e5] dark:shadow-[0_3px_0_#333] mb-5 text-left">
+          <div className="text-base sm:text-lg font-extrabold leading-relaxed text-[#3c3c3c] dark:text-[#e0e0e0] mb-4 sm:mb-5">
             {questionText}
           </div>
 
@@ -184,20 +184,20 @@ export default function QuizScreen() {
           {/* Options */}
           <div className="flex flex-col gap-2.5 sm:gap-3">
             {options.map((opt, i) => {
-              let optClass = 'border-[#e5e5e5] bg-white shadow-[0_3px_0_#e5e5e5]';
-              let letterClass = 'border-[#e5e5e5] bg-white text-[#afafaf]';
+              let optClass = 'border-[#e5e5e5] dark:border-[#333] bg-white dark:bg-[#1a1a2e] shadow-[0_3px_0_#e5e5e5] dark:shadow-[0_3px_0_#333]';
+              let letterClass = 'border-[#e5e5e5] dark:border-[#333] bg-white dark:bg-[#1a1a2e] text-[#afafaf]';
 
               if (q.answered) {
                 if (i === currentQuestion.correct) {
-                  optClass = 'border-[#a8e6c0] bg-[#e2f8ec] shadow-[0_3px_0_#a8e6c0]';
+                  optClass = 'border-[#a8e6c0] bg-[#e2f8ec] dark:bg-[#1a3020] shadow-[0_3px_0_#a8e6c0] dark:shadow-[0_3px_0_#2d6b30]';
                   letterClass = 'bg-[#58cc02] border-[#58cc02] text-white';
                 } else if (i === q.selected && !isCorrectAnswer) {
-                  optClass = 'border-[#f5c0c0] bg-[#ffeded] shadow-[0_3px_0_#f5c0c0]';
+                  optClass = 'border-[#f5c0c0] bg-[#ffeded] dark:bg-[#3a1a1a] shadow-[0_3px_0_#f5c0c0] dark:shadow-[0_3px_0_#8b1a1a]';
                   letterClass = 'bg-[#ff4b4b] border-[#ff4b4b] text-white';
                 }
               } else if (q.selected === i) {
-                optClass = 'border-[#bce6f9] bg-[#f0fafb] shadow-[0_3px_0_#bce6f9]';
-                letterClass = 'border-[#1cb0f6] bg-white text-[#1cb0f6]';
+                optClass = 'border-[#bce6f9] bg-[#f0fafb] dark:bg-[#1a2a3e] shadow-[0_3px_0_#bce6f9] dark:shadow-[0_3px_0_#1a3a4e]';
+                letterClass = 'border-[#1cb0f6] bg-white dark:bg-[#1a1a2e] text-[#1cb0f6]';
               }
 
               return (
@@ -205,12 +205,12 @@ export default function QuizScreen() {
                   key={i}
                   onClick={() => !q.answered && selectOption(i)}
                   disabled={q.answered}
-                  className={`flex items-center gap-3 px-3 sm:px-5 py-3 sm:py-4 border-2 rounded-2xl text-left font-bold transition-all active:translate-y-1 active:shadow-none ${optClass} ${q.answered ? 'cursor-default' : 'cursor-pointer hover:bg-[#f7f7f7]'}`}
+                  className={`flex items-center gap-3 px-3 sm:px-5 py-3 sm:py-4 border-2 rounded-2xl text-left font-bold transition-all active:translate-y-1 active:shadow-none ${optClass} ${q.answered ? 'cursor-default' : 'cursor-pointer hover:bg-[#f7f7f7] dark:hover:bg-[#252540]'}`}
                 >
                   <span className={`w-7 h-7 sm:w-8 sm:h-8 min-w-[28px] rounded-lg border-2 flex items-center justify-center text-[11px] sm:text-[13px] font-black transition-all ${letterClass}`}>
                     {LETTERS[i]}
                   </span>
-                  <span className="text-[13px] sm:text-[15px] text-[#3c3c3c] leading-snug font-bold">{opt}</span>
+                  <span className="text-[13px] sm:text-[15px] text-[#3c3c3c] dark:text-[#e0e0e0] leading-snug font-bold">{opt}</span>
                 </button>
               );
             })}
@@ -221,7 +221,7 @@ export default function QuizScreen() {
       {/* Feedback drawer */}
       {showFeedback && q.answered && (
         <div className={`fixed bottom-[70px] sm:bottom-[76px] left-0 right-0 z-50 transform transition-transform duration-300 translate-y-0 ${
-          isCorrectAnswer ? 'bg-[#d7ffb7] border-t-2 border-[#a8e6c0]' : 'bg-[#ffd8d8] border-t-2 border-[#f5c0c0]'
+          isCorrectAnswer ? 'bg-[#d7ffb7] dark:bg-[#1a3020] border-t-2 border-[#a8e6c0] dark:border-[#2d6b30]' : 'bg-[#ffd8d8] dark:bg-[#3a1a1a] border-t-2 border-[#f5c0c0] dark:border-[#8b1a1a]'
         }`}>
           <div className="max-w-[640px] mx-auto p-4 sm:p-5 flex flex-col gap-2 sm:gap-3">
             <div className="flex items-center gap-3">
@@ -246,14 +246,14 @@ export default function QuizScreen() {
       )}
 
       {/* Bottom nav */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-[#e8e8e8] p-3 sm:p-5 z-50 flex gap-2 sm:gap-3 items-center justify-center safe-bottom">
+      <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-[#1a1a2e] border-t border-[#e8e8e8] dark:border-[#333] p-3 sm:p-5 z-50 flex gap-2 sm:gap-3 items-center justify-center safe-bottom">
         <div className="max-w-[640px] w-full flex gap-2 sm:gap-3 items-center">
           <button
             onClick={() => toggleBookmark(q.current)}
             className={`w-10 h-10 sm:w-[50px] sm:h-[50px] rounded-2xl flex items-center justify-center text-lg sm:text-[22px] transition-all flex-shrink-0 active:translate-y-1 ${
               isBookmarked
-                ? 'text-[#ffc800] border-2 border-[#e6b400] bg-[#fffbf0] shadow-[0_3px_0_#e6b400]'
-                : 'bg-white border-2 border-[#e5e5e5] shadow-[0_3px_0_#e5e5e5] text-[#afafaf]'
+                ? 'text-[#ffc800] border-2 border-[#e6b400] bg-[#fffbf0] dark:bg-[#2a2a20] shadow-[0_3px_0_#e6b400]'
+                : 'bg-white dark:bg-[#1a1a2e] border-2 border-[#e5e5e5] dark:border-[#333] shadow-[0_3px_0_#e5e5e5] dark:shadow-[0_3px_0_#333] text-[#afafaf]'
             }`}
             title={t('quiz_save', lang)}
           >

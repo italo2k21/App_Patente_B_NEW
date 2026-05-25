@@ -80,15 +80,15 @@ export default function ResultsScreen() {
               />
             </svg>
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
-              <div className="text-3xl sm:text-4xl font-black text-[#3c3c3c]">{pct}%</div>
+              <div className="text-3xl sm:text-4xl font-black text-[#3c3c3c] dark:text-[#e0e0e0]">{pct}%</div>
               <div className="text-xs sm:text-sm text-[#afafaf] font-extrabold">{correctCount}/{total}</div>
             </div>
           </div>
 
           <div className={`inline-block text-base sm:text-xl font-black px-5 sm:px-7 py-2 sm:py-2.5 rounded-3xl mb-3 uppercase tracking-wide ${
             passed
-              ? 'bg-[#e2f8ec] text-[#58cc02] border-2 border-[#46a302] shadow-[0_3px_0_#46a302]'
-              : 'bg-[#ffeded] text-[#ff4b4b] border-2 border-[#ea2b2b] shadow-[0_3px_0_#ea2b2b]'
+              ? 'bg-[#e2f8ec] dark:bg-[#1a3020] text-[#58cc02] border-2 border-[#46a302] shadow-[0_3px_0_#46a302]'
+              : 'bg-[#ffeded] dark:bg-[#3a1a1a] text-[#ff4b4b] border-2 border-[#ea2b2b] shadow-[0_3px_0_#ea2b2b]'
           }`}>
             {passed ? t('result_pass', lang) : t('result_fail', lang)}
           </div>
@@ -100,22 +100,22 @@ export default function ResultsScreen() {
 
         {/* Stats grid */}
         <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-5 sm:mb-6">
-          <div className="bg-white rounded-2xl p-3 sm:p-3.5 text-center border border-[#e5e5e5] shadow-[0_3px_0_#e5e5e5]">
+          <div className="bg-white dark:bg-[#1a1a2e] rounded-2xl p-3 sm:p-3.5 text-center border border-[#e5e5e5] dark:border-[#333] shadow-[0_3px_0_#e5e5e5] dark:shadow-[0_3px_0_#333]">
             <div className="text-xl sm:text-2xl font-black text-[#58cc02]">{correctCount}</div>
             <div className="text-[9px] sm:text-[11px] text-[#afafaf] mt-1 font-extrabold uppercase">{t('result_correct', lang)}</div>
           </div>
-          <div className="bg-white rounded-2xl p-3 sm:p-3.5 text-center border border-[#e5e5e5] shadow-[0_3px_0_#e5e5e5]">
+          <div className="bg-white dark:bg-[#1a1a2e] rounded-2xl p-3 sm:p-3.5 text-center border border-[#e5e5e5] dark:border-[#333] shadow-[0_3px_0_#e5e5e5] dark:shadow-[0_3px_0_#333]">
             <div className="text-xl sm:text-2xl font-black text-[#ff4b4b]">{errorCount}</div>
             <div className="text-[9px] sm:text-[11px] text-[#afafaf] mt-1 font-extrabold uppercase">{t('result_errors', lang)}</div>
           </div>
-          <div className="bg-white rounded-2xl p-3 sm:p-3.5 text-center border border-[#e5e5e5] shadow-[0_3px_0_#e5e5e5]">
-            <div className="text-xl sm:text-2xl font-black text-[#3c3c3c]">{minutes}:{seconds.toString().padStart(2, '0')}</div>
+          <div className="bg-white dark:bg-[#1a1a2e] rounded-2xl p-3 sm:p-3.5 text-center border border-[#e5e5e5] dark:border-[#333] shadow-[0_3px_0_#e5e5e5] dark:shadow-[0_3px_0_#333]">
+            <div className="text-xl sm:text-2xl font-black text-[#3c3c3c] dark:text-[#e0e0e0]">{minutes}:{seconds.toString().padStart(2, '0')}</div>
             <div className="text-[9px] sm:text-[11px] text-[#afafaf] mt-1 font-extrabold uppercase">{t('result_time', lang)}</div>
           </div>
         </div>
 
         {/* Question dot grid */}
-        <div className="bg-white rounded-2xl p-3 sm:p-4 border border-[#e5e5e5] mb-5 shadow-sm">
+        <div className="bg-white dark:bg-[#1a1a2e] rounded-2xl p-3 sm:p-4 border border-[#e5e5e5] dark:border-[#333] mb-5 shadow-sm">
           <div className="text-[11px] sm:text-[13px] font-black text-[#afafaf] uppercase tracking-wider mb-2.5 text-left">
             {t('result_questions', lang)}
           </div>
@@ -125,8 +125,8 @@ export default function ResultsScreen() {
                 key={i}
                 className={`w-7 h-7 sm:w-8 sm:h-8 rounded-[8px] sm:rounded-[10px] flex items-center justify-center text-[10px] sm:text-xs font-black transition-all cursor-pointer hover:scale-110 ${
                   a.correct
-                    ? 'bg-[#e2f8ec] text-[#58cc02] border-2 border-[#46a302] shadow-[0_2px_0_#46a302]'
-                    : 'bg-[#ffeded] text-[#ff4b4b] border-2 border-[#ea2b2b] shadow-[0_2px_0_#ea2b2b]'
+                    ? 'bg-[#e2f8ec] dark:bg-[#1a3020] text-[#58cc02] border-2 border-[#46a302] shadow-[0_2px_0_#46a302]'
+                    : 'bg-[#ffeded] dark:bg-[#3a1a1a] text-[#ff4b4b] border-2 border-[#ea2b2b] shadow-[0_2px_0_#ea2b2b]'
                 }`}
               >
                 {i + 1}
@@ -153,7 +153,7 @@ export default function ResultsScreen() {
           )}
           <button
             onClick={() => setScreen('home')}
-            className="w-full inline-flex items-center justify-center font-black uppercase rounded-2xl py-3 sm:py-3.5 px-4 sm:px-5 text-[13px] sm:text-[15px] transition-all border-2 border-[#e5e5e5] bg-white shadow-[0_3px_0_#e5e5e5] text-[#3c3c3c] active:translate-y-1 active:shadow-none"
+            className="w-full inline-flex items-center justify-center font-black uppercase rounded-2xl py-3 sm:py-3.5 px-4 sm:px-5 text-[13px] sm:text-[15px] transition-all border-2 border-[#e5e5e5] dark:border-[#333] bg-white dark:bg-[#1a1a2e] shadow-[0_3px_0_#e5e5e5] dark:shadow-[0_3px_0_#333] text-[#3c3c3c] dark:text-[#e0e0e0] active:translate-y-1 active:shadow-none"
           >
             {t('result_home', lang)}
           </button>

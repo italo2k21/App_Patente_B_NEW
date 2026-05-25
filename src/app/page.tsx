@@ -10,9 +10,9 @@ import { SettingsScreen, GameOverScreen } from '@/components/quiz/SettingsScreen
 
 function LoadingScreen() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-white">
+    <div className="flex flex-col items-center justify-center min-h-screen bg-white dark:bg-[#0f0f1a]">
       <div className="text-5xl mb-4 animate-bounce">🚗</div>
-      <div className="text-base font-black text-[#3c3c3c] mb-2">Quiz Patente B</div>
+      <div className="text-base font-black text-[#3c3c3c] dark:text-[#e0e0e0] mb-2">Quiz Patente B</div>
       <div className="text-sm text-[#afafaf] font-bold">Caricamento...</div>
       <div className="mt-4 flex gap-1">
         <div className="w-2 h-2 rounded-full bg-[#1cb0f6] animate-bounce" style={{ animationDelay: '0ms' }} />
@@ -34,7 +34,7 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-white dark:bg-[#0f0f1a]">
       {screen === 'home' && <HomeScreen />}
       {screen === 'quiz' && <QuizScreen />}
       {screen === 'results' && <ResultsScreen />}

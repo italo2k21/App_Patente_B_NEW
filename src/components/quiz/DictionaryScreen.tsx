@@ -174,9 +174,9 @@ function SignQuizMode({ signs, lang, onBack }: { signs: Sign[]; lang: 'it' | 'es
     const xpEarned = finalScore * 15;
     return (
       <div className="flex-1 flex flex-col items-center justify-center px-4 py-8">
-        <div className="w-full max-w-md bg-white rounded-3xl border-2 border-[#e5e5e5] shadow-lg overflow-hidden">
+        <div className="w-full max-w-md bg-white dark:bg-[#1a1a2e] rounded-3xl border-2 border-[#e5e5e5] dark:border-[#333] shadow-lg overflow-hidden">
           {/* Header */}
-          <div className={`p-6 text-center ${finalScore >= 7 ? 'bg-gradient-to-b from-[#d7ffb8] to-[#e8f7ff]' : 'bg-gradient-to-b from-[#ffe8e8] to-[#fff3e0]'}`}>
+          <div className={`p-6 text-center ${finalScore >= 7 ? 'bg-gradient-to-b from-[#d7ffb8] to-[#e8f7ff] dark:from-[#1a3020] dark:to-[#1a2a3e]' : 'bg-gradient-to-b from-[#ffe8e8] to-[#fff3e0] dark:from-[#3a1a1a] dark:to-[#3a2a1a]'}`}>
             <div className="text-5xl mb-3">{finalScore >= 7 ? '🏆' : '📚'}</div>
             <div className={`text-2xl font-black ${finalScore >= 7 ? 'text-[#58cc02]' : 'text-[#ff4b4b]'}`}>
               {t('dict_quiz_results', lang)}
@@ -184,18 +184,18 @@ function SignQuizMode({ signs, lang, onBack }: { signs: Sign[]; lang: 'it' | 'es
           </div>
           {/* Score */}
           <div className="p-6 text-center">
-            <div className="text-4xl font-black text-[#3c3c3c] mb-2">
+            <div className="text-4xl font-black text-[#3c3c3c] dark:text-[#e0e0e0] mb-2">
               {finalScore}/{quizSigns.length}
             </div>
             <div className="text-sm font-bold text-[#afafaf] mb-4">
               {t('dict_quiz_score', lang).replace('{n}', String(finalScore)).replace('{total}', String(quizSigns.length))}
             </div>
-            <div className="inline-flex items-center gap-1 bg-[#fff8e1] border border-[#ffd54f] px-4 py-2 rounded-full text-sm font-black text-[#ff9600] mb-6">
+            <div className="inline-flex items-center gap-1 bg-[#fff8e1] dark:bg-[#2a2a20] border border-[#ffd54f] dark:border-[#8a7020] px-4 py-2 rounded-full text-sm font-black text-[#ff9600] mb-6">
               ⭐ +{xpEarned} XP
             </div>
 
             {/* Score bar */}
-            <div className="h-4 bg-[#e5e5e5] rounded-full overflow-hidden mb-6">
+            <div className="h-4 bg-[#e5e5e5] dark:bg-[#333] rounded-full overflow-hidden mb-6">
               <div
                 className="h-full rounded-full transition-all duration-700"
                 style={{
@@ -222,7 +222,7 @@ function SignQuizMode({ signs, lang, onBack }: { signs: Sign[]; lang: 'it' | 'es
               </button>
               <button
                 onClick={onBack}
-                className="flex-1 h-12 rounded-2xl border-2 border-[#e5e5e5] bg-white shadow-[0_3px_0_#e5e5e5] text-sm font-black text-[#3c3c3c] active:translate-y-0.5 active:shadow-none transition-all"
+                className="flex-1 h-12 rounded-2xl border-2 border-[#e5e5e5] dark:border-[#333] bg-white dark:bg-[#1a1a2e] shadow-[0_3px_0_#e5e5e5] dark:shadow-[0_3px_0_#333] text-sm font-black text-[#3c3c3c] dark:text-[#e0e0e0] active:translate-y-0.5 active:shadow-none transition-all"
               >
                 📋 {t('dict_quiz_back_dict', lang)}
               </button>
@@ -240,14 +240,14 @@ function SignQuizMode({ signs, lang, onBack }: { signs: Sign[]; lang: 'it' | 'es
       {/* Progress bar */}
       <div className="mb-4">
         <div className="flex justify-between items-center mb-1.5">
-          <span className="text-xs font-extrabold text-[#999]">
+          <span className="text-xs font-extrabold text-[#999] dark:text-[#aaa]">
             {t('dict_quiz_of', lang).replace('{n}', String(currentQ + 1)).replace('{total}', String(quizSigns.length))}
           </span>
           <span className="text-xs font-extrabold text-[#58cc02]">
             ✅ {score}
           </span>
         </div>
-        <div className="h-2.5 bg-[#e5e5e5] rounded-full overflow-hidden">
+        <div className="h-2.5 bg-[#e5e5e5] dark:bg-[#333] rounded-full overflow-hidden">
           <div
             className="h-full rounded-full transition-all duration-500"
             style={{
@@ -260,7 +260,7 @@ function SignQuizMode({ signs, lang, onBack }: { signs: Sign[]; lang: 'it' | 'es
 
       {/* Sign image */}
       <div className="flex-1 flex flex-col items-center">
-        <div className="w-full max-w-md bg-white rounded-3xl border-2 border-[#e5e5e5] shadow-lg p-6 mb-4">
+        <div className="w-full max-w-md bg-white dark:bg-[#1a1a2e] rounded-3xl border-2 border-[#e5e5e5] dark:border-[#333] shadow-lg p-6 mb-4">
           {/* Category badge */}
           <div className="flex justify-center mb-4">
             <span className={`px-3 py-1 rounded-full text-[11px] font-extrabold border ${CATEGORY_COLORS[currentSign.category]?.badge || CATEGORY_COLORS.INDICAZIONE.badge}`}>
@@ -268,7 +268,7 @@ function SignQuizMode({ signs, lang, onBack }: { signs: Sign[]; lang: 'it' | 'es
             </span>
           </div>
 
-          <div className="text-center text-sm font-black text-[#3c3c3c] mb-4">
+          <div className="text-center text-sm font-black text-[#3c3c3c] dark:text-[#e0e0e0] mb-4">
             {t('dict_quiz_question', lang)}
           </div>
 
@@ -281,7 +281,7 @@ function SignQuizMode({ signs, lang, onBack }: { signs: Sign[]; lang: 'it' | 'es
                 className="w-32 h-32 sm:w-40 sm:h-40 object-contain"
               />
             ) : (
-              <div className="w-32 h-32 flex items-center justify-center bg-[#f0f0f0] rounded-2xl">
+              <div className="w-32 h-32 flex items-center justify-center bg-[#f0f0f0] dark:bg-[#2a2a3e] rounded-2xl">
                 <span className="text-5xl">{CATEGORY_ICONS[currentSign.category] || '🪧'}</span>
               </div>
             )}
@@ -293,13 +293,13 @@ function SignQuizMode({ signs, lang, onBack }: { signs: Sign[]; lang: 'it' | 'es
           {options.map((opt, idx) => {
             let btnClass = 'w-full text-left p-3.5 rounded-2xl border-2 transition-all text-sm font-bold ';
             if (!answered) {
-              btnClass += 'border-[#e5e5e5] bg-white shadow-[0_2px_0_#e5e5e5] active:translate-y-0.5 active:shadow-none hover:bg-[#f7f7f7] text-[#3c3c3c]';
+              btnClass += 'border-[#e5e5e5] dark:border-[#333] bg-white dark:bg-[#1a1a2e] shadow-[0_2px_0_#e5e5e5] dark:shadow-[0_2px_0_#333] active:translate-y-0.5 active:shadow-none hover:bg-[#f7f7f7] dark:hover:bg-[#252540] text-[#3c3c3c] dark:text-[#e0e0e0]';
             } else if (idx === correctIdx) {
-              btnClass += 'border-[#58cc02] bg-[#d7ffb8] text-[#2d6b00] shadow-[0_2px_0_#58cc02]';
+              btnClass += 'border-[#58cc02] bg-[#d7ffb8] dark:bg-[#1a3020] text-[#2d6b00] shadow-[0_2px_0_#58cc02]';
             } else if (idx === selected && idx !== correctIdx) {
-              btnClass += 'border-[#ff4b4b] bg-[#ffdfe0] text-[#b71c1c] shadow-[0_2px_0_#ff4b4b]';
+              btnClass += 'border-[#ff4b4b] bg-[#ffdfe0] dark:bg-[#3a1a1a] text-[#b71c1c] shadow-[0_2px_0_#ff4b4b]';
             } else {
-              btnClass += 'border-[#e5e5e5] bg-[#f5f5f5] text-[#afafaf]';
+              btnClass += 'border-[#e5e5e5] dark:border-[#333] bg-[#f5f5f5] dark:bg-[#2a2a3e] text-[#afafaf]';
             }
             return (
               <button
@@ -325,8 +325,8 @@ function SignQuizMode({ signs, lang, onBack }: { signs: Sign[]; lang: 'it' | 'es
               {selected === correctIdx ? t('dict_quiz_correct', lang) : t('dict_quiz_wrong', lang)}
             </div>
             {selected !== correctIdx && (
-              <div className="text-center text-xs text-[#777] font-bold mb-3">
-                {t('dict_quiz_answer_was', lang)} <span className="text-[#3c3c3c]">{signName(quizSigns[currentQ], lang)}</span>
+              <div className="text-center text-xs text-[#777] dark:text-[#aaa] font-bold mb-3">
+                {t('dict_quiz_answer_was', lang)} <span className="text-[#3c3c3c] dark:text-[#e0e0e0]">{signName(quizSigns[currentQ], lang)}</span>
               </div>
             )}
             <button
@@ -353,24 +353,24 @@ function SignDetailModal({ sign, lang, onClose, isLearned, onMarkLearned }: {
     <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center" onClick={onClose}>
       <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
       <div
-        className="relative w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-3xl border-2 border-[#e5e5e5] shadow-xl max-h-[90vh] overflow-y-auto animate-slide-up"
+        className="relative w-full sm:max-w-md bg-white dark:bg-[#1a1a2e] rounded-t-3xl sm:rounded-3xl border-2 border-[#e5e5e5] dark:border-[#333] shadow-xl max-h-[90vh] overflow-y-auto animate-slide-up"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}
-        <div className="sticky top-0 bg-white z-10 flex items-center justify-between p-4 border-b border-[#e5e5e5] rounded-t-3xl">
+        <div className="sticky top-0 bg-white dark:bg-[#1a1a2e] z-10 flex items-center justify-between p-4 border-b border-[#e5e5e5] dark:border-[#333] rounded-t-3xl">
           <span className={`px-3 py-1 rounded-full text-[11px] font-extrabold border ${colors.badge}`}>
             {CATEGORY_ICONS[sign.category]} {t(`dict_${sign.category.toLowerCase()}`, lang)}
           </span>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-[#f5f5f5] border border-[#e5e5e5] flex items-center justify-center text-[#afafaf] font-bold text-sm hover:bg-[#e5e5e5] transition-all"
+            className="w-8 h-8 rounded-full bg-[#f5f5f5] dark:bg-[#2a2a3e] border border-[#e5e5e5] dark:border-[#444] flex items-center justify-center text-[#afafaf] font-bold text-sm hover:bg-[#e5e5e5] dark:hover:bg-[#333] transition-all"
           >
             ✕
           </button>
         </div>
 
         {/* Sign image */}
-        <div className="flex justify-center p-6 bg-[#fafafa]">
+        <div className="flex justify-center p-6 bg-[#fafafa] dark:bg-[#1a1a2e]">
           {sign.imageFile ? (
             <img
               src={`/signs/${sign.imageFile}`}
@@ -378,7 +378,7 @@ function SignDetailModal({ sign, lang, onClose, isLearned, onMarkLearned }: {
               className="w-40 h-40 sm:w-52 sm:h-52 object-contain"
             />
           ) : (
-            <div className="w-40 h-40 flex items-center justify-center bg-[#f0f0f0] rounded-2xl">
+            <div className="w-40 h-40 flex items-center justify-center bg-[#f0f0f0] dark:bg-[#2a2a3e] rounded-2xl">
               <span className="text-6xl">{CATEGORY_ICONS[sign.category] || '🪧'}</span>
             </div>
           )}
@@ -387,14 +387,14 @@ function SignDetailModal({ sign, lang, onClose, isLearned, onMarkLearned }: {
         {/* Content */}
         <div className="p-6">
           {/* Name */}
-          <h3 className="text-lg font-black text-[#3c3c3c] mb-3">{signName(sign, lang)}</h3>
+          <h3 className="text-lg font-black text-[#3c3c3c] dark:text-[#e0e0e0] mb-3">{signName(sign, lang)}</h3>
 
           {/* Description */}
           <div className="mb-4">
-            <div className="text-[11px] font-extrabold text-[#999] uppercase tracking-wider mb-1.5">
+            <div className="text-[11px] font-extrabold text-[#999] dark:text-[#aaa] uppercase tracking-wider mb-1.5">
               {t('dict_description', lang)}
             </div>
-            <div className="text-sm text-[#555] leading-relaxed font-medium">
+            <div className="text-sm text-[#555] dark:text-[#bbb] leading-relaxed font-medium">
               {signDesc(sign, lang)}
             </div>
           </div>
@@ -409,11 +409,11 @@ function SignDetailModal({ sign, lang, onClose, isLearned, onMarkLearned }: {
                 {showSpanish ? '🇪🇸' : '🇮🇹'} {showSpanish ? t('dict_show_spanish', lang) : t('dict_show_italian', lang)}
               </button>
               {showSpanish && (
-                <div className="p-3 rounded-xl bg-[#f0f7ff] border border-[#bce6f9]">
+                <div className="p-3 rounded-xl bg-[#f0f7ff] dark:bg-[#1a2a3e] border border-[#bce6f9] dark:border-[#1a3a4e]">
                   <div className="text-[11px] font-extrabold text-[#1cb0f6] uppercase tracking-wider mb-1.5">
                     🇮🇹 {t('dict_description_it', lang)}
                   </div>
-                  <div className="text-sm text-[#555] leading-relaxed font-medium">
+                  <div className="text-sm text-[#555] dark:text-[#bbb] leading-relaxed font-medium">
                     {sign.description}
                   </div>
                 </div>
@@ -429,11 +429,11 @@ function SignDetailModal({ sign, lang, onClose, isLearned, onMarkLearned }: {
                 {showSpanish ? '🇮🇹' : '🇪🇸'} {showSpanish ? t('dict_show_italian', lang) : t('dict_show_spanish', lang)}
               </button>
               {showSpanish && (
-                <div className="p-3 rounded-xl bg-[#f0f7ff] border border-[#bce6f9]">
+                <div className="p-3 rounded-xl bg-[#f0f7ff] dark:bg-[#1a2a3e] border border-[#bce6f9] dark:border-[#1a3a4e]">
                   <div className="text-[11px] font-extrabold text-[#1cb0f6] uppercase tracking-wider mb-1.5">
                     🇪🇸 {t('dict_description_es', lang)}
                   </div>
-                  <div className="text-sm text-[#555] leading-relaxed font-medium">
+                  <div className="text-sm text-[#555] dark:text-[#bbb] leading-relaxed font-medium">
                     {sign.description_es}
                   </div>
                 </div>
@@ -443,17 +443,17 @@ function SignDetailModal({ sign, lang, onClose, isLearned, onMarkLearned }: {
 
           {/* Shape & Colors */}
           <div className="grid grid-cols-2 gap-2 mb-4">
-            <div className="bg-[#f9f9f9] rounded-xl p-2.5 border border-[#e5e5e5]">
-              <div className="text-[10px] font-extrabold text-[#999] uppercase tracking-wider mb-0.5">
+            <div className="bg-[#f9f9f9] dark:bg-[#2a2a3e] rounded-xl p-2.5 border border-[#e5e5e5] dark:border-[#444]">
+              <div className="text-[10px] font-extrabold text-[#999] dark:text-[#aaa] uppercase tracking-wider mb-0.5">
                 {t('dict_shape', lang)}
               </div>
-              <div className="text-xs text-[#555] font-bold">{signShape(sign, lang)}</div>
+              <div className="text-xs text-[#555] dark:text-[#bbb] font-bold">{signShape(sign, lang)}</div>
             </div>
-            <div className="bg-[#f9f9f9] rounded-xl p-2.5 border border-[#e5e5e5]">
-              <div className="text-[10px] font-extrabold text-[#999] uppercase tracking-wider mb-0.5">
+            <div className="bg-[#f9f9f9] dark:bg-[#2a2a3e] rounded-xl p-2.5 border border-[#e5e5e5] dark:border-[#444]">
+              <div className="text-[10px] font-extrabold text-[#999] dark:text-[#aaa] uppercase tracking-wider mb-0.5">
                 {t('dict_colors', lang)}
               </div>
-              <div className="text-xs text-[#555] font-bold">{signColors(sign, lang)}</div>
+              <div className="text-xs text-[#555] dark:text-[#bbb] font-bold">{signColors(sign, lang)}</div>
             </div>
           </div>
 
@@ -467,8 +467,8 @@ function SignDetailModal({ sign, lang, onClose, isLearned, onMarkLearned }: {
             onClick={onMarkLearned}
             className={`w-full py-3 rounded-2xl border-2 text-sm font-black transition-all ${
               isLearned
-                ? 'border-[#58cc02] bg-[#d7ffb8] text-[#2d6b00]'
-                : 'border-[#e5e5e5] bg-white text-[#3c3c3c] shadow-[0_2px_0_#e5e5e5] active:translate-y-0.5 active:shadow-none'
+                ? 'border-[#58cc02] bg-[#d7ffb8] dark:bg-[#1a3020] text-[#2d6b00]'
+                : 'border-[#e5e5e5] dark:border-[#333] bg-white dark:bg-[#1a1a2e] text-[#3c3c3c] dark:text-[#e0e0e0] shadow-[0_2px_0_#e5e5e5] dark:shadow-[0_2px_0_#333] active:translate-y-0.5 active:shadow-none'
             }`}
           >
             {isLearned ? `✅ ${t('dict_sign_learned', lang)}` : `📖 ${t('dict_mark_learned', lang)}`}
@@ -597,28 +597,28 @@ export default function DictionaryScreen() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#f5f5f5]">
+    <div className="flex flex-col min-h-screen bg-[#f5f5f5] dark:bg-[#0f0f1a]">
       {/* Flag bar */}
       <div className="h-1 bg-gradient-to-r from-[#009246] via-white to-[#CE2B37] flex-shrink-0" />
 
       {/* Top bar */}
-      <nav className="bg-white border-b border-[#e0e0e0] px-4 py-3 flex items-center justify-between sticky top-0 z-50 shadow-sm">
+      <nav className="bg-white dark:bg-[#1a1a2e] border-b border-[#e0e0e0] dark:border-[#333] px-4 py-3 flex items-center justify-between sticky top-0 z-50 shadow-sm">
         <button
-          className="flex items-center gap-1 text-[#3c3c3c] font-extrabold text-sm"
+          className="flex items-center gap-1 text-[#3c3c3c] dark:text-[#e0e0e0] font-extrabold text-sm"
           onClick={() => setScreen('home')}
         >
           ← <span>{t('quiz_back', lang)}</span>
         </button>
-        <div className="text-lg font-black text-[#3c3c3c]">{t('dict_title', lang)}</div>
-        <div className="flex gap-1 bg-[#f1f1f1] p-1 rounded-full border border-[#e5e5e5]">
+        <div className="text-lg font-black text-[#3c3c3c] dark:text-[#e0e0e0]">{t('dict_title', lang)}</div>
+        <div className="flex gap-1 bg-[#f1f1f1] dark:bg-[#2a2a3e] p-1 rounded-full border border-[#e5e5e5] dark:border-[#333]">
           <button
-            className={`px-2 py-1 rounded-full text-xs font-extrabold transition-all ${lang === 'it' ? 'bg-white text-[#1cb0f6] shadow-sm' : 'text-[#afafaf]'}`}
+            className={`px-2 py-1 rounded-full text-xs font-extrabold transition-all ${lang === 'it' ? 'bg-white dark:bg-[#1a1a2e] text-[#1cb0f6] shadow-sm' : 'text-[#afafaf]'}`}
             onClick={() => setLang('it')}
           >
             🇮🇹
           </button>
           <button
-            className={`px-2 py-1 rounded-full text-xs font-extrabold transition-all ${lang === 'es' ? 'bg-white text-[#1cb0f6] shadow-sm' : 'text-[#afafaf]'}`}
+            className={`px-2 py-1 rounded-full text-xs font-extrabold transition-all ${lang === 'es' ? 'bg-white dark:bg-[#1a1a2e] text-[#1cb0f6] shadow-sm' : 'text-[#afafaf]'}`}
             onClick={() => setLang('es')}
           >
             🇪🇸
@@ -628,16 +628,16 @@ export default function DictionaryScreen() {
 
       {/* Learning Progress Bar */}
       {!loading && (
-        <div className="bg-white px-4 py-2.5 border-b border-[#e0e0e0]">
+        <div className="bg-white dark:bg-[#1a1a2e] px-4 py-2.5 border-b border-[#e0e0e0] dark:border-[#333]">
           <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[11px] font-extrabold text-[#999]">
+            <span className="text-[11px] font-extrabold text-[#999] dark:text-[#aaa]">
               📊 {t('dict_learned_progress', lang)}
             </span>
             <span className="text-[11px] font-extrabold text-[#58cc02]">
               {t('dict_learned_pct', lang).replace('{pct}', String(learningProgress.pct))}
             </span>
           </div>
-          <div className="h-2 bg-[#e5e5e5] rounded-full overflow-hidden">
+          <div className="h-2 bg-[#e5e5e5] dark:bg-[#333] rounded-full overflow-hidden">
             <div
               className="h-full rounded-full transition-all duration-700"
               style={{
@@ -654,13 +654,13 @@ export default function DictionaryScreen() {
       )}
 
       {/* View mode toggle - 3 modes */}
-      <div className="bg-white px-4 py-2.5 border-b border-[#e0e0e0] flex items-center gap-2">
+      <div className="bg-white dark:bg-[#1a1a2e] px-4 py-2.5 border-b border-[#e0e0e0] dark:border-[#333] flex items-center gap-2">
         <button
           onClick={() => setViewMode('grid')}
           className={`flex-1 py-2 rounded-xl text-xs font-extrabold transition-all ${
             viewMode === 'grid'
               ? 'bg-[#1cb0f6] text-white shadow-sm'
-              : 'bg-[#f5f5f5] text-[#afafaf] border border-[#e0e0e0]'
+              : 'bg-[#f5f5f5] dark:bg-[#2a2a3e] text-[#afafaf] border border-[#e0e0e0] dark:border-[#444]'
           }`}
         >
           📋 {t('dict_grid_view', lang)}
@@ -674,7 +674,7 @@ export default function DictionaryScreen() {
           className={`flex-1 py-2 rounded-xl text-xs font-extrabold transition-all ${
             viewMode === 'flashcard'
               ? 'bg-[#58cc02] text-white shadow-sm'
-              : 'bg-[#f5f5f5] text-[#afafaf] border border-[#e0e0e0]'
+              : 'bg-[#f5f5f5] dark:bg-[#2a2a3e] text-[#afafaf] border border-[#e0e0e0] dark:border-[#444]'
           }`}
         >
           🃏 {t('dict_card_view', lang)}
@@ -684,7 +684,7 @@ export default function DictionaryScreen() {
           className={`flex-1 py-2 rounded-xl text-xs font-extrabold transition-all ${
             viewMode === 'quiz'
               ? 'bg-[#ff9600] text-white shadow-sm'
-              : 'bg-[#f5f5f5] text-[#afafaf] border border-[#e0e0e0]'
+              : 'bg-[#f5f5f5] dark:bg-[#2a2a3e] text-[#afafaf] border border-[#e0e0e0] dark:border-[#444]'
           }`}
         >
           🎯 {t('dict_quiz_view', lang)}
@@ -705,7 +705,7 @@ export default function DictionaryScreen() {
       ) : viewMode === 'grid' ? (
         <>
           {/* Sticky search bar */}
-          <div className="sticky top-[108px] z-40 bg-white px-4 py-3 border-b border-[#e0e0e0] shadow-sm">
+          <div className="sticky top-[108px] z-40 bg-white dark:bg-[#1a1a2e] px-4 py-3 border-b border-[#e0e0e0] dark:border-[#333] shadow-sm">
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#afafaf]">🔍</span>
               <input
@@ -714,24 +714,24 @@ export default function DictionaryScreen() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t('dict_search', lang)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-[#e5e5e5] bg-[#f9f9f9] text-sm font-bold text-[#3c3c3c] placeholder:text-[#c0c0c0] focus:outline-none focus:border-[#1cb0f6] focus:bg-white transition-all"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-[#e5e5e5] dark:border-[#444] bg-[#f9f9f9] dark:bg-[#2a2a3e] text-sm font-bold text-[#3c3c3c] dark:text-[#e0e0e0] placeholder:text-[#c0c0c0] focus:outline-none focus:border-[#1cb0f6] focus:bg-white dark:focus:bg-[#1a1a2e] transition-all"
               />
             </div>
           </div>
 
           {/* Category filter with sign count badges */}
-          <div className="bg-white px-4 py-3 border-b border-[#e0e0e0]">
+          <div className="bg-white dark:bg-[#1a1a2e] px-4 py-3 border-b border-[#e0e0e0] dark:border-[#333]">
             <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
               <button
                 onClick={() => handleCategoryChange('ALL')}
                 className={`flex-shrink-0 px-3 py-2 rounded-full text-xs font-extrabold transition-all whitespace-nowrap ${
                   selectedCategory === 'ALL'
-                    ? 'bg-[#3c3c3c] text-white shadow-sm'
-                    : 'bg-[#f5f5f5] text-[#777] border border-[#e0e0e0]'
+                    ? 'bg-[#3c3c3c] dark:bg-[#e0e0e0] text-white dark:text-[#1a1a2e] shadow-sm'
+                    : 'bg-[#f5f5f5] dark:bg-[#2a2a3e] text-[#777] dark:text-[#aaa] border border-[#e0e0e0] dark:border-[#444]'
                 }`}
               >
                 {t('dict_all', lang)}
-                <span className="ml-1 inline-flex items-center justify-center min-w-[18px] h-[18px] rounded-full text-[9px] font-black bg-white/20 px-1">
+                <span className="ml-1 inline-flex items-center justify-center min-w-[18px] h-[18px] rounded-full text-[9px] font-black bg-white/20 dark:bg-white/10 px-1">
                   {signs.length}
                 </span>
               </button>
@@ -745,12 +745,12 @@ export default function DictionaryScreen() {
                     className={`flex-shrink-0 px-3 py-2 rounded-full text-xs font-extrabold transition-all whitespace-nowrap ${
                       isActive
                         ? `${colors.badge} border shadow-sm`
-                        : 'bg-[#f5f5f5] text-[#777] border border-[#e0e0e0]'
+                        : 'bg-[#f5f5f5] dark:bg-[#2a2a3e] text-[#777] dark:text-[#aaa] border border-[#e0e0e0] dark:border-[#444]'
                     }`}
                   >
                     {CATEGORY_ICONS[cat.code]} {getCategoryTranslation(cat.code)}
                     <span className={`ml-1 inline-flex items-center justify-center min-w-[18px] h-[18px] rounded-full text-[9px] font-black px-1 ${
-                      isActive ? 'bg-white/30' : 'bg-[#e5e5e5]'
+                      isActive ? 'bg-white/30' : 'bg-[#e5e5e5] dark:bg-[#333]'
                     }`}>
                       {cat.signCount}
                     </span>
@@ -761,8 +761,8 @@ export default function DictionaryScreen() {
           </div>
 
           {/* Results count */}
-          <div className="px-4 py-2 bg-[#f5f5f5]" ref={gridRef}>
-            <span className="text-xs font-bold text-[#999]">
+          <div className="px-4 py-2 bg-[#f5f5f5] dark:bg-[#0f0f1a]" ref={gridRef}>
+            <span className="text-xs font-bold text-[#999] dark:text-[#aaa]">
               {t('dict_signs_count', lang).replace('{n}', String(filteredSigns.length))}
             </span>
           </div>
@@ -786,8 +786,8 @@ export default function DictionaryScreen() {
                       key={`${sign.name}_${sign.category}`}
                       className={`rounded-2xl overflow-hidden border-2 transition-all cursor-pointer relative ${
                         isLearned
-                          ? `border-[#58cc02] bg-[#f0fff0] shadow-[0_2px_0_#58cc02]`
-                          : `border-[#e5e5e5] bg-white shadow-[0_2px_0_#e5e5e5] hover:shadow-md hover:-translate-y-0.5`
+                          ? `border-[#58cc02] bg-[#f0fff0] dark:bg-[#1a3020] shadow-[0_2px_0_#58cc02]`
+                          : `border-[#e5e5e5] dark:border-[#333] bg-white dark:bg-[#1a1a2e] shadow-[0_2px_0_#e5e5e5] dark:shadow-[0_2px_0_#333] hover:shadow-md hover:-translate-y-0.5`
                       }`}
                       onClick={() => setDetailSign(sign)}
                     >
@@ -799,7 +799,7 @@ export default function DictionaryScreen() {
                       )}
 
                       {/* Image */}
-                      <div className="p-3 flex items-center justify-center bg-[#fafafa]">
+                      <div className="p-3 flex items-center justify-center bg-[#fafafa] dark:bg-[#1a1a2e]">
                         {sign.imageFile ? (
                           <img
                             src={`/signs/${sign.imageFile}`}
@@ -808,7 +808,7 @@ export default function DictionaryScreen() {
                             loading="lazy"
                           />
                         ) : (
-                          <div className="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center bg-[#f0f0f0] rounded-xl">
+                          <div className="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center bg-[#f0f0f0] dark:bg-[#2a2a3e] rounded-xl">
                             <span className="text-3xl">{CATEGORY_ICONS[sign.category] || '🪧'}</span>
                           </div>
                         )}
@@ -816,7 +816,7 @@ export default function DictionaryScreen() {
 
                       {/* Info */}
                       <div className="p-2.5 pt-0">
-                        <div className="text-[11px] sm:text-xs font-black text-[#3c3c3c] leading-tight mb-1 line-clamp-2">
+                        <div className="text-[11px] sm:text-xs font-black text-[#3c3c3c] dark:text-[#e0e0e0] leading-tight mb-1 line-clamp-2">
                           {signName(sign, lang)}
                         </div>
                         <span className={`inline-block px-2 py-0.5 rounded-full text-[9px] font-extrabold border ${colors.badge}`}>
@@ -836,7 +836,7 @@ export default function DictionaryScreen() {
           {/* Progress */}
           <div className="w-full max-w-md mb-4">
             <div className="flex justify-between items-center mb-2">
-              <span className="text-xs font-extrabold text-[#999]">
+              <span className="text-xs font-extrabold text-[#999] dark:text-[#aaa]">
                 {flashcardIndex + 1} / {filteredSigns.length}
               </span>
               <span className="text-xs font-extrabold text-[#58cc02]">
@@ -845,7 +845,7 @@ export default function DictionaryScreen() {
                   .replace('{total}', String(filteredSigns.length))}
               </span>
             </div>
-            <div className="h-2.5 bg-[#e5e5e5] rounded-full overflow-hidden">
+            <div className="h-2.5 bg-[#e5e5e5] dark:bg-[#333] rounded-full overflow-hidden">
               <div
                 className="h-full rounded-full transition-all duration-500"
                 style={{
@@ -881,7 +881,7 @@ export default function DictionaryScreen() {
                 >
                   {/* Front */}
                   <div
-                    className="absolute inset-0 rounded-3xl border-2 border-[#e5e5e5] bg-white shadow-lg flex flex-col items-center justify-center p-6"
+                    className="absolute inset-0 rounded-3xl border-2 border-[#e5e5e5] dark:border-[#333] bg-white dark:bg-[#1a1a2e] shadow-lg flex flex-col items-center justify-center p-6"
                     style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
                   >
                     <div className="text-sm font-extrabold text-[#afafaf] uppercase tracking-wider mb-4">
@@ -894,7 +894,7 @@ export default function DictionaryScreen() {
                         className="w-40 h-40 sm:w-48 sm:h-48 object-contain mb-4"
                       />
                     ) : (
-                      <div className="w-40 h-40 flex items-center justify-center bg-[#f0f0f0] rounded-2xl mb-4">
+                      <div className="w-40 h-40 flex items-center justify-center bg-[#f0f0f0] dark:bg-[#2a2a3e] rounded-2xl mb-4">
                         <span className="text-6xl">{CATEGORY_ICONS[currentFlashcard.category] || '🪧'}</span>
                       </div>
                     )}
@@ -905,18 +905,18 @@ export default function DictionaryScreen() {
 
                   {/* Back */}
                   <div
-                    className="absolute inset-0 rounded-3xl border-2 border-[#1cb0f6] bg-gradient-to-b from-[#e8f7ff] to-white shadow-lg flex flex-col p-6 overflow-y-auto"
+                    className="absolute inset-0 rounded-3xl border-2 border-[#1cb0f6] dark:border-[#1899d6] bg-gradient-to-b from-[#e8f7ff] to-white dark:from-[#1a2a3e] dark:to-[#1a1a2e] shadow-lg flex flex-col p-6 overflow-y-auto"
                     style={{
                       backfaceVisibility: 'hidden',
                       WebkitBackfaceVisibility: 'hidden',
                       transform: 'rotateY(180deg)',
                     }}
                   >
-                    <div className="text-base font-black text-[#3c3c3c] mb-3 text-center">
+                    <div className="text-base font-black text-[#3c3c3c] dark:text-[#e0e0e0] mb-3 text-center">
                       {signName(currentFlashcard, lang)}
                     </div>
                     <div className="flex-1 overflow-y-auto">
-                      <div className="text-sm text-[#555] leading-relaxed font-medium">
+                      <div className="text-sm text-[#555] dark:text-[#bbb] leading-relaxed font-medium">
                         {signDesc(currentFlashcard, lang)}
                       </div>
 
@@ -933,14 +933,14 @@ export default function DictionaryScreen() {
                         </button>
                       )}
                       {showSpanishDesc && (
-                        <div className="mt-2 p-2.5 rounded-xl bg-[#f0f7ff] border border-[#bce6f9]">
-                          <div className="text-[11px] text-[#555] leading-relaxed font-medium">
+                        <div className="mt-2 p-2.5 rounded-xl bg-[#f0f7ff] dark:bg-[#1a2a3e] border border-[#bce6f9] dark:border-[#1a3a4e]">
+                          <div className="text-[11px] text-[#555] dark:text-[#bbb] leading-relaxed font-medium">
                             {lang === 'es' ? currentFlashcard.description : (currentFlashcard.description_es || currentFlashcard.description)}
                           </div>
                         </div>
                       )}
                     </div>
-                    <div className="mt-3 pt-3 border-t border-[#e5e5e5]">
+                    <div className="mt-3 pt-3 border-t border-[#e5e5e5] dark:border-[#333]">
                       <div className="text-[10px] text-[#bbb] font-bold">
                         {t('dict_shape', lang)}: {signShape(currentFlashcard, lang)}
                       </div>
@@ -954,7 +954,7 @@ export default function DictionaryScreen() {
                 <button
                   onClick={handleFlashcardPrev}
                   disabled={flashcardIndex === 0}
-                  className="w-14 h-14 rounded-2xl border-2 border-[#e5e5e5] bg-white shadow-[0_3px_0_#e5e5e5] flex items-center justify-center text-xl font-black text-[#afafaf] active:translate-y-0.5 active:shadow-none transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                  className="w-14 h-14 rounded-2xl border-2 border-[#e5e5e5] dark:border-[#333] bg-white dark:bg-[#1a1a2e] shadow-[0_3px_0_#e5e5e5] dark:shadow-[0_3px_0_#333] flex items-center justify-center text-xl font-black text-[#afafaf] active:translate-y-0.5 active:shadow-none transition-all disabled:opacity-30 disabled:cursor-not-allowed"
                 >
                   ←
                 </button>
@@ -981,7 +981,7 @@ export default function DictionaryScreen() {
                     }
                   }}
                   disabled={flashcardIndex >= filteredSigns.length - 1}
-                  className="w-14 h-14 rounded-2xl border-2 border-[#e5e5e5] bg-white shadow-[0_3px_0_#e5e5e5] flex items-center justify-center text-xl font-black text-[#afafaf] active:translate-y-0.5 active:shadow-none transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                  className="w-14 h-14 rounded-2xl border-2 border-[#e5e5e5] dark:border-[#333] bg-white dark:bg-[#1a1a2e] shadow-[0_3px_0_#e5e5e5] dark:shadow-[0_3px_0_#333] flex items-center justify-center text-xl font-black text-[#afafaf] active:translate-y-0.5 active:shadow-none transition-all disabled:opacity-30 disabled:cursor-not-allowed"
                 >
                   →
                 </button>

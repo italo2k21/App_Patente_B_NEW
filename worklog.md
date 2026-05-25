@@ -77,3 +77,24 @@ Stage Summary:
 - All components are responsive (mobile-first with sm/md/lg breakpoints)
 - Build passes successfully
 ---
+
+---
+Task ID: 5
+Agent: Full-Stack Developer Subagent
+Task: Implement dark mode with toggle button on main panel (Modo Nocturno)
+
+Work Log:
+- Created ThemeProvider component wrapping next-themes with attribute="class", defaultTheme="light"
+- Updated layout.tsx: added ThemeProvider, suppressHydrationWarning on <html>, dark body colors
+- Added mode_night (Modo Notturno / Modo Nocturno) and mode_day (Modo Giorno / Modo Día) translations
+- Added 🌙/☀️ toggle button to HomeScreen nav bar between language toggle and settings button
+- Updated all 7 screen components with dark: Tailwind variants: HomeScreen, page.tsx, QuizScreen, ResultsScreen, StudyScreen, SettingsScreen, DictionaryScreen
+- Dark color palette: #0f0f1a (body), #1a1a2e (cards/surfaces), #333 (borders), #2a2a3e (inputs), #e0e0e0 (primary text)
+- Build passes successfully with zero errors
+
+Stage Summary:
+- Dark mode fully functional with toggle button on HomeScreen
+- Theme persists across page reloads via next-themes localStorage
+- All screens support both light and dark modes
+- Light mode appearance unchanged (only dark: variants added)
+---

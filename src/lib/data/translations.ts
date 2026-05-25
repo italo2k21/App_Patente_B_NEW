@@ -204,6 +204,10 @@ export const T: Translations = {
   home_signs_learned: { it: 'Segnali imparati', es: 'Señales aprendidas' },
   home_sign_quiz_score: { it: 'Miglior punteggio Quiz Segnali', es: 'Mejor puntuación Quiz Señales' },
 
+  // Dark mode
+  mode_night: { it: 'Modo Notturno', es: 'Modo Nocturno' },
+  mode_day: { it: 'Modo Giorno', es: 'Modo Día' },
+
   // Misc
   loading: { it: 'Caricamento...', es: 'Cargando...' },
   no_saved: { it: 'Nessuna domanda salvata', es: 'Ninguna pregunta guardada' },
