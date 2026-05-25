@@ -1,0 +1,164 @@
+'use client';
+
+import { useAppStore } from '@/lib/store';
+import { QUESTIONS } from '@/lib/data/questions';
+import { CATS } from '@/lib/data/categories';
+import { T } from '@/lib/data/translations';
+import { launchConfetti, playLevelCompleteSound } from '@/lib/audio';
+import { useEffect } from 'react';
+
+function t(key: string, lang: 'it' | 'es'): string {
+  return T[key]?.[lang] ?? key;
+}
+
+export default function ResultsScreen() {
+  const { quiz, lang, setScreen, startQuiz, settings } = useAppStore();
+
+  useEffect(() => {
+    if (quiz && !quiz.finished) return;
+    const correctCount = quiz?.answers.filter((a) => a.correct).length ?? 0;
+    const total = quiz?.questions.length ?? 1;
+    const passRate = correctCount / total;
+
+    if (passRate >= 0.8) {
+      try {
+        playLevelCompleteSound();
+      } catch { /* Audio may not be available */ }
+      setTimeout(() => launchConfetti(), 300);
+    }
+  }, [quiz?.finished]);
+
+  if (!quiz) return null;
+
+  const correctCount = quiz.answers.filter((a) => a.correct).length;
+  const total = quiz.questions.length;
+  const errorCount = quiz.answers.filter((a) => !a.correct).length;
+  const pct = Math.round((correctCount / total) * 100);
+  const passed = errorCount <= 4;
+  const elapsed = Math.round((Date.now() - quiz.startTime) / 1000);
+  const minutes = Math.floor(elapsed / 60);
+  const seconds = elapsed % 60;
+
+  // SVG ring
+  const radius = 58;
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference - (pct / 100) * circumference;
+
+  function handleNewQuiz() {
+    const shuffled = settings.shuffle ? [...QUESTIONS].sort(() => Math.random() - 0.5) : [...QUESTIONS];
+    startQuiz(shuffled.slice(0, 30), 'simulation', 1800);
+  }
+
+  function handleReviewErrors() {
+    const errorQuestions = quiz.answers
+      .filter((a) => !a.correct)
+      .map((a) => quiz.questions[a.qIdx]);
+    if (errorQuestions.length > 0) {
+      startQuiz(errorQuestions, 'study', errorQuestions.length * 60);
+    }
+  }
+
+  return (
+    <div className="flex flex-col min-h-screen">
+      {/* Flag bar */}
+      <div className="h-1 bg-gradient-to-r from-[#009246] via-white to-[#CE2B37] flex-shrink-0" />
+
+      <div className="flex-1 px-5 py-6 max-w-[580px] mx-auto w-full">
+        {/* Score ring */}
+        <div className="text-center py-5">
+          <div className="relative w-[140px] h-[140px] mx-auto mb-5">
+            <svg viewBox="0 0 140 140" className="transform -rotate-90" width="140" height="140">
+              <circle cx="70" cy="70" r={radius} fill="none" stroke="#e5e5e5" strokeWidth="10" />
+              <circle
+                cx="70" cy="70" r={radius} fill="none"
+                stroke={passed ? '#58cc02' : '#ff4b4b'}
+                strokeWidth="10"
+                strokeDasharray={circumference}
+                strokeDashoffset={offset}
+                strokeLinecap="round"
+                style={{ transition: 'stroke-dashoffset 1s ease-out' }}
+              />
+            </svg>
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
+              <div className="text-4xl font-black text-[#3c3c3c]">{pct}%</div>
+              <div className="text-sm text-[#afafaf] font-extrabold">{correctCount}/{total}</div>
+            </div>
+          </div>
+
+          <div className={`inline-block text-xl font-black px-7 py-2.5 rounded-3xl mb-3 uppercase tracking-wide ${
+            passed
+              ? 'bg-[#e2f8ec] text-[#58cc02] border-2 border-[#46a302] shadow-[0_4px_0_#46a302]'
+              : 'bg-[#ffeded] text-[#ff4b4b] border-2 border-[#ea2b2b] shadow-[0_4px_0_#ea2b2b]'
+          }`}>
+            {passed ? t('result_pass', lang) : t('result_fail', lang)}
+          </div>
+
+          <p className="text-[15px] text-[#afafaf] font-bold leading-relaxed">
+            {passed ? t('result_sub_pass', lang) : t('result_sub_fail', lang)}
+          </p>
+        </div>
+
+        {/* Stats grid */}
+        <div className="grid grid-cols-3 gap-3 mb-6">
+          <div className="bg-white rounded-2xl p-3.5 text-center border-2 border-[#e5e5e5] shadow-[0_4px_0_#e5e5e5]">
+            <div className="text-2xl font-black text-[#58cc02]">{correctCount}</div>
+            <div className="text-[11px] text-[#afafaf] mt-1 font-extrabold uppercase">{t('result_correct', lang)}</div>
+          </div>
+          <div className="bg-white rounded-2xl p-3.5 text-center border-2 border-[#e5e5e5] shadow-[0_4px_0_#e5e5e5]">
+            <div className="text-2xl font-black text-[#ff4b4b]">{errorCount}</div>
+            <div className="text-[11px] text-[#afafaf] mt-1 font-extrabold uppercase">{t('result_errors', lang)}</div>
+          </div>
+          <div className="bg-white rounded-2xl p-3.5 text-center border-2 border-[#e5e5e5] shadow-[0_4px_0_#e5e5e5]">
+            <div className="text-2xl font-black text-[#3c3c3c]">{minutes}:{seconds.toString().padStart(2, '0')}</div>
+            <div className="text-[11px] text-[#afafaf] mt-1 font-extrabold uppercase">{t('result_time', lang)}</div>
+          </div>
+        </div>
+
+        {/* Question dot grid */}
+        <div className="bg-white rounded-2xl p-4 border-2 border-[#e5e5e5] mb-5 shadow-[0_2px_0_#e5e5e5]">
+          <div className="text-[13px] font-black text-[#afafaf] uppercase tracking-wider mb-3 text-left">
+            {t('result_questions', lang)}
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {quiz.answers.map((a, i) => (
+              <div
+                key={i}
+                className={`w-8 h-8 rounded-[10px] flex items-center justify-center text-xs font-black transition-all cursor-pointer hover:scale-110 ${
+                  a.correct
+                    ? 'bg-[#e2f8ec] text-[#58cc02] border-2 border-[#46a302] shadow-[0_2px_0_#46a302]'
+                    : 'bg-[#ffeded] text-[#ff4b4b] border-2 border-[#ea2b2b] shadow-[0_2px_0_#ea2b2b]'
+                }`}
+              >
+                {i + 1}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Action buttons */}
+        <div className="flex flex-col gap-3">
+          <button
+            onClick={handleNewQuiz}
+            className="w-full inline-flex items-center justify-center font-black uppercase rounded-2xl py-3.5 px-5 text-[15px] transition-all border-2 border-[#1cb0f6] bg-[#1cb0f6] shadow-[0_4px_0_#1899d6] text-white active:translate-y-1 active:shadow-none"
+          >
+            {t('result_new_quiz', lang)}
+          </button>
+          {errorCount > 0 && (
+            <button
+              onClick={handleReviewErrors}
+              className="w-full inline-flex items-center justify-center font-black uppercase rounded-2xl py-3.5 px-5 text-[15px] transition-all border-2 border-[#e68500] bg-[#ff9600] shadow-[0_4px_0_#e68500] text-white active:translate-y-1 active:shadow-none"
+            >
+              {t('result_review', lang)}
+            </button>
+          )}
+          <button
+            onClick={() => setScreen('home')}
+            className="w-full inline-flex items-center justify-center font-black uppercase rounded-2xl py-3.5 px-5 text-[15px] transition-all border-2 border-[#e5e5e5] bg-white shadow-[0_4px_0_#e5e5e5] text-[#3c3c3c] active:translate-y-1 active:shadow-none"
+          >
+            {t('result_home', lang)}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

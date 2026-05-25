@@ -1,0 +1,137 @@
+type Translations = Record<string, { it: string; es: string }>;
+
+export const T: Translations = {
+  // Nav
+  brand_title: { it: 'Patente B 2025', es: 'Patente B 2025' },
+  brand_sub: { it: 'Simulatore Ufficiale MIT', es: 'Simulador Oficial MIT' },
+
+  // Stats
+  streak_day: { it: '{n} giorno', es: '{n} día' },
+  streak_days: { it: '{n} giorni', es: '{n} días' },
+  xp_count: { it: '{n} XP', es: '{n} XP' },
+  hearts_count: { it: '{n}/{max}', es: '{n}/{max}' },
+
+  // Hero
+  hero_badge: { it: '✅ AGGIORNATO 2025 · D.Lgs. 285/1992', es: '✅ ACTUALIZADO 2025 · D.Lgs. 285/1992' },
+  hero_title: { it: 'Quiz Patente B\nItalia 2025', es: 'Quiz Patente B\nItalia 2025' },
+  hero_sub: {
+    it: 'Simulazione ufficiale del Ministero dei Trasporti. Domande reali con spiegazioni e immagini.',
+    es: 'Simulación oficial del Ministerio de Transportes. Preguntas reales con explicaciones e imágenes.',
+  },
+  hero_questions: { it: 'DOMANDE', es: 'PREGUNTAS' },
+  hero_categories: { it: 'CATEGORIE', es: 'CATEGORÍAS' },
+  hero_languages: { it: 'LINGUE', es: 'IDIOMAS' },
+  hero_700plus: { it: '700+', es: '700+' },
+  hero_13: { it: '13', es: '13' },
+  hero_it_es: { it: 'IT/ES', es: 'IT/ES' },
+
+  // Mascot
+  mascot_greeting: { it: 'Ciao! Pronto per allenarti oggi? 🚗', es: '¡Hola! ¿Listo para entrenar hoy? 🚗' },
+  mascot_good_job: { it: 'Ottimo lavoro! 🎉', es: '¡Buen trabajo! 🎉' },
+  mascot_keep_going: { it: 'Continua così! 💪', es: '¡Sigue así! 💪' },
+  mascot_encourage: { it: 'Dai, riprova! 🔄', es: '¡Vamos, inténtalo de nuevo! 🔄' },
+  mascot_streak: {
+    it: 'Continua così! Allenati ogni giorno per mantenere vivo il fuoco.',
+    es: '¡Sigue así! Entrena cada día para mantener vivo el fuego.',
+  },
+
+  // Game modes
+  sec_modes: { it: 'Modalità di gioco', es: 'Modos de juego' },
+  mode_sim_title: { it: 'Simulazione Esame', es: 'Simulación Examen' },
+  mode_sim_desc: { it: '30 domande casuali — 30 min — max 4 errori', es: '30 preguntas aleatorias — 30 min — máx 4 errores' },
+  mode_study_title: { it: 'Modalità Studio', es: 'Modo Estudio' },
+  mode_study_desc: { it: 'Studia per argomento con spiegazioni', es: 'Estudia por tema con explicaciones' },
+  mode_thematic_title: { it: 'Quiz Tematico', es: 'Quiz Temático' },
+  mode_thematic_desc: { it: 'Scegli una categoria specifica', es: 'Elige una categoría específica' },
+  mode_saved_title: { it: 'Domande Salvate', es: 'Preguntas Guardadas' },
+  mode_saved_desc: { it: 'Ripassa le domande marcate', es: 'Repasa las preguntas marcadas' },
+  badge_official: { it: 'UFFICIALE', es: 'OFICIAL' },
+
+  // Categories
+  sec_categories: { it: 'Categorie rapide', es: 'Categorías rápidas' },
+
+  // Progress
+  sec_progress: { it: 'Il tuo progresso', es: 'Tu progreso' },
+  prog_completed: { it: 'Quiz completati', es: 'Quizzes completados' },
+  prog_accuracy: { it: 'Percentuale di successo', es: 'Porcentaje de éxito' },
+  prog_accuracy_label: { it: 'accuratezza', es: 'precisión' },
+
+  // Footer
+  law_footer: {
+    it: 'Codice della Strada D.Lgs. 285/1992 — Aggiornamento 2025\nMinistero delle Infrastrutture e dei Trasporti',
+    es: 'Código de Circulación D.Lgs. 285/1992 — Actualización 2025\nMinisterio de Infraestructuras y Transportes',
+  },
+
+  // Quiz screen
+  quiz_back: { it: 'Indietro', es: 'Atrás' },
+  quiz_mode_sim: { it: 'Simulazione', es: 'Simulación' },
+  quiz_mode_study: { it: 'Studio', es: 'Estudio' },
+  quiz_mode_thematic: { it: 'Tematico', es: 'Temático' },
+  quiz_mode_saved: { it: 'Salvate', es: 'Guardadas' },
+  quiz_question: { it: '{n} / {total}', es: '{n} / {total}' },
+  quiz_errors: { it: '❌ {n}/4', es: '❌ {n}/4' },
+  quiz_check: { it: 'Controlla', es: 'Comprobar' },
+  quiz_next: { it: 'Avanti', es: 'Siguiente' },
+  quiz_finish: { it: 'Fine', es: 'Finalizar' },
+  quiz_save: { it: 'Salva domanda', es: 'Guardar pregunta' },
+
+  // Feedback
+  feedback_correct: { it: 'Corretto! 🎉', es: '¡Correcto! 🎉' },
+  feedback_wrong: { it: 'Sbagliato! 😅', es: '¡Incorrecto! 😅' },
+  feedback_law: { it: 'Riferimento: {law}', es: 'Referencia: {law}' },
+  feedback_xp: { it: '+{n} XP', es: '+{n} XP' },
+
+  // Results
+  result_pass: { it: 'PROMOSSO ✓', es: 'APROBADO ✓' },
+  result_fail: { it: 'BOCCIATO ✗', es: 'REPROBADO ✗' },
+  result_correct: { it: 'Corrette', es: 'Correctas' },
+  result_errors: { it: 'Errori', es: 'Errores' },
+  result_time: { it: 'Tempo', es: 'Tiempo' },
+  result_sub_pass: { it: 'Hai superato la simulazione d\'esame!', es: '¡Has superado la simulación de examen!' },
+  result_sub_fail: { it: 'Non hai superato la simulazione. Riprova!', es: 'No has superado la simulación. ¡Inténtalo de nuevo!' },
+  result_questions: { it: 'Riepilogo domande', es: 'Resumen de preguntas' },
+  result_new_quiz: { it: 'Nuovo Quiz', es: 'Nuevo Quiz' },
+  result_review: { it: 'Rivedi Errori', es: 'Revisar Errores' },
+  result_home: { it: 'Home', es: 'Inicio' },
+
+  // Settings
+  settings_title: { it: 'Impostazioni', es: 'Configuración' },
+  settings_timer: { it: 'Timer', es: 'Temporizador' },
+  settings_timer_desc: { it: 'Mostra il countdown durante il quiz', es: 'Mostrar cuenta atrás durante el quiz' },
+  settings_explanations: { it: 'Spiegazioni', es: 'Explicaciones' },
+  settings_explanations_desc: { it: 'Mostra spiegazioni dopo ogni risposta', es: 'Mostrar explicaciones tras cada respuesta' },
+  settings_vibration: { it: 'Vibrazione', es: 'Vibración' },
+  settings_vibration_desc: { it: 'Vibra per risposte corrette/sbagliate', es: 'Vibrar para respuestas correctas/incorrectas' },
+  settings_shuffle: { it: 'Mescola', es: 'Aleatorizar' },
+  settings_shuffle_desc: { it: 'Mescola l\'ordine delle domande', es: 'Aleatorizar el orden de las preguntas' },
+  settings_reset: { it: 'Resetta Progresso', es: 'Resetear Progreso' },
+  settings_reset_confirm: { it: 'Sei sicuro? Tutto il progresso sarà perso.', es: '¿Estás seguro? Todo el progreso se perderá.' },
+
+  // Game Over
+  gameover_title: { it: 'Vite Esaurite!', es: '¡Vidas Agotadas!' },
+  gameover_sub: { it: 'Hai perso tutte le vite. Allenati e riprova!', es: 'Has perdido todas las vidas. ¡Entrena e inténtalo de nuevo!' },
+  gameover_practice: { it: 'Pratica (+1 ❤️)', es: 'Práctica (+1 ❤️)' },
+  gameover_retry: { it: 'Riprova', es: 'Reintentar' },
+  gameover_home: { it: 'Home', es: 'Inicio' },
+
+  // Dialog
+  exit_title: { it: 'Vuoi uscire?', es: '¿Quieres salir?' },
+  exit_sub: { it: 'Il progresso del quiz attuale sarà perso.', es: 'El progreso del quiz actual se perderá.' },
+  exit_confirm: { it: 'Esci', es: 'Salir' },
+  exit_cancel: { it: 'Annulla', es: 'Cancelar' },
+
+  // Study
+  study_title: { it: 'Modalità Studio', es: 'Modo Estudio' },
+  study_select: { it: 'Scegli un argomento', es: 'Elige un tema' },
+
+  // Vocab panels
+  vocab_es: { it: '🇪🇸 Español', es: '🇪🇸 Español' },
+  vocab_it: { it: '🇮🇹 Italiano', es: '🇮🇹 Italiano' },
+  vocab_hint_es: { it: 'Las palabras clave de la pregunta aparecerán aquí 📖', es: 'Las palabras clave de la pregunta aparecerán aquí 📖' },
+  vocab_hint_it: { it: 'Le parole chiave della domanda appariranno qui 📖', es: 'Le parole chiave della domanda appariranno qui 📖' },
+
+  // Misc
+  loading: { it: 'Caricamento...', es: 'Cargando...' },
+  no_saved: { it: 'Nessuna domanda salvata', es: 'Ninguna pregunta guardada' },
+  no_saved_desc: { it: 'Segna le domande durante il quiz per ripassarle qui', es: 'Marca las preguntas durante el quiz para repasarlas aquí' },
+};
