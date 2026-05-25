@@ -29,3 +29,36 @@ Stage Summary:
 - Responsive design with mobile-first approach
 - PWA-ready with offline support
 - All code passes ESLint checks
+
+---
+Task ID: 1-10
+Agent: main-agent
+Task: Improve Patente B Quiz App - Add Dictionary Module and Responsive Design
+
+Work Log:
+- Extracted 226 traffic signs with 327 images from the uploaded PDF manual (scuolaguida-manuale-teoria-A1-A-B.pdf)
+- Created traffic-signs.json data file with 10 categories and full sign descriptions in Italian
+- Added 'dictionary' screen type to Zustand store (Screen type union)
+- Created DictionaryScreen.tsx with two view modes: Grid view and Flashcard mode
+- Grid view: searchable, filterable by category, expandable sign cards with images and descriptions
+- Flashcard mode: 3D flip cards, progress tracking (known/studying), navigation controls
+- Added 30+ dictionary-related translation keys in IT/ES
+- Updated HomeScreen: added "Impara i Segnali" and "Modalità Flashcard" cards with distinct styling
+- Improved all screens for responsive design (sm/md/lg breakpoints, mobile-first)
+- Fixed QuizScreen: smaller padding/buttons on mobile, responsive text sizes
+- Fixed ResultsScreen: responsive score ring, stats grid, dot grid
+- Fixed StudyScreen: responsive node sizes and spacing
+- Fixed SettingsScreen: responsive toggle sizes and padding
+- Added CSS for 3D flashcard flip effects (perspective, backface-visibility, rotate-y)
+- Added touch-friendly targets (44px min on coarse pointers)
+- Copied signs data to /public/signs-data.json for client-side fetching
+- Updated progress total from 52 to 700
+- All lint checks pass
+
+Stage Summary:
+- New Dictionary module with 226 traffic signs from the official PDF manual
+- 327 extracted sign images available in /public/signs/
+- Two learning modes: Grid browser (search/filter) and Flashcard (3D flip)
+- Fully responsive design across all screens for Web, Mobile, Android, iOS
+- Bilingual support (IT/ES) for all new content
+- Application compiles and serves correctly on port 3000

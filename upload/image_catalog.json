@@ -1,0 +1,2945 @@
+[
+  {
+    "filename": "sign_p001_00_altro.jpeg",
+    "page": 1,
+    "section": "altro",
+    "width": 555,
+    "height": 768,
+    "size_bytes": 399258,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p006_00_pericolo.jpeg",
+    "page": 6,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 84622,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p007_00_pericolo.jpeg",
+    "page": 7,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 84465,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p007_01_pericolo.jpeg",
+    "page": 7,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 84712,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p007_02_pericolo.jpeg",
+    "page": 7,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 86036,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p007_03_pericolo.jpeg",
+    "page": 7,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 86804,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p007_04_pericolo.jpeg",
+    "page": 7,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 87146,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p008_00_pericolo.jpeg",
+    "page": 8,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 86897,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p008_01_pericolo.jpeg",
+    "page": 8,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 88452,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p008_02_pericolo.jpeg",
+    "page": 8,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 93866,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p008_03_pericolo.jpeg",
+    "page": 8,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 87542,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p008_04_pericolo.jpeg",
+    "page": 8,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 139504,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p009_00_pericolo.png",
+    "page": 9,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 91333,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p009_01_pericolo.jpeg",
+    "page": 9,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 91334,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p009_02_pericolo.jpeg",
+    "page": 9,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 101602,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p009_03_pericolo.jpeg",
+    "page": 9,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 104743,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p009_04_pericolo.jpeg",
+    "page": 9,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 96452,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p009_05_pericolo.jpeg",
+    "page": 9,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 95529,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p009_06_pericolo.jpeg",
+    "page": 9,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 86375,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p010_00_pericolo.jpeg",
+    "page": 10,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 85764,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p010_01_pericolo.jpeg",
+    "page": 10,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 84645,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p010_02_pericolo.jpeg",
+    "page": 10,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 99042,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p010_03_pericolo.jpeg",
+    "page": 10,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 99364,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p010_04_pericolo.jpeg",
+    "page": 10,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 99714,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p010_05_pericolo.jpeg",
+    "page": 10,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 97549,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p010_06_pericolo.jpeg",
+    "page": 10,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 87491,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p011_00_pericolo.jpeg",
+    "page": 11,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 89451,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p011_01_pericolo.jpeg",
+    "page": 11,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 87927,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p011_02_pericolo.jpeg",
+    "page": 11,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 94639,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p011_03_pericolo.jpeg",
+    "page": 11,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 103727,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p011_04_pericolo.jpeg",
+    "page": 11,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 102567,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p011_05_pericolo.jpeg",
+    "page": 11,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 92117,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p011_06_pericolo.jpeg",
+    "page": 11,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 92116,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p012_00_pericolo.jpeg",
+    "page": 12,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 93789,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p012_01_pericolo.jpeg",
+    "page": 12,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 96919,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p012_02_pericolo.jpeg",
+    "page": 12,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 90316,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p012_03_pericolo.jpeg",
+    "page": 12,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 89409,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p012_04_pericolo.jpeg",
+    "page": 12,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 97096,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p012_05_pericolo.jpeg",
+    "page": 12,
+    "section": "pericolo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 85626,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p014_00_precedenza.jpeg",
+    "page": 14,
+    "section": "precedenza",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 78309,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p014_01_precedenza.png",
+    "page": 14,
+    "section": "precedenza",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 72714,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p014_02_precedenza.jpeg",
+    "page": 14,
+    "section": "precedenza",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 102585,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p015_00_precedenza.png",
+    "page": 15,
+    "section": "precedenza",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 73654,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p015_01_precedenza.jpeg",
+    "page": 15,
+    "section": "precedenza",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 90198,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p015_02_precedenza.jpeg",
+    "page": 15,
+    "section": "precedenza",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 85653,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p015_03_precedenza.jpeg",
+    "page": 15,
+    "section": "precedenza",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 85584,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p015_04_precedenza.jpeg",
+    "page": 15,
+    "section": "precedenza",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 85096,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p015_05_precedenza.jpeg",
+    "page": 15,
+    "section": "precedenza",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 86804,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p016_00_precedenza.jpeg",
+    "page": 16,
+    "section": "precedenza",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 86890,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p016_01_precedenza.jpeg",
+    "page": 16,
+    "section": "precedenza",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 86262,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p016_02_precedenza.jpeg",
+    "page": 16,
+    "section": "precedenza",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 91704,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p016_03_precedenza.jpeg",
+    "page": 16,
+    "section": "precedenza",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 95019,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p017_00_precedenza.jpeg",
+    "page": 17,
+    "section": "precedenza",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 66131,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p018_00_divieto.jpeg",
+    "page": 18,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 80554,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p018_01_divieto.png",
+    "page": 18,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 58537,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p018_02_divieto.jpeg",
+    "page": 18,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 67402,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p018_03_divieto.jpeg",
+    "page": 18,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 106008,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p018_04_divieto.png",
+    "page": 18,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 49296,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p019_00_divieto.jpeg",
+    "page": 19,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 104651,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p019_01_divieto.png",
+    "page": 19,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 48429,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p019_02_divieto.jpeg",
+    "page": 19,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 110055,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p019_03_divieto.jpeg",
+    "page": 19,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 103325,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p019_04_divieto.png",
+    "page": 19,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 52236,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p019_05_divieto.jpeg",
+    "page": 19,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 106542,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p020_00_divieto.jpeg",
+    "page": 20,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 96051,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p020_01_divieto.jpeg",
+    "page": 20,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 98969,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p020_02_divieto.jpeg",
+    "page": 20,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 102742,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p020_03_divieto.jpeg",
+    "page": 20,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 106442,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p020_04_divieto.jpeg",
+    "page": 20,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 103897,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p020_05_divieto.jpeg",
+    "page": 20,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 97967,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p020_06_divieto.jpeg",
+    "page": 20,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 97362,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p021_00_divieto.jpeg",
+    "page": 21,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 95232,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p021_01_divieto.jpeg",
+    "page": 21,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 100856,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p021_02_divieto.jpeg",
+    "page": 21,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 94022,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p021_03_divieto.jpeg",
+    "page": 21,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 101033,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p021_04_divieto.jpeg",
+    "page": 21,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 100109,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p021_05_divieto.jpeg",
+    "page": 21,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 108692,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p022_00_divieto.jpeg",
+    "page": 22,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 113563,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p022_01_divieto.jpeg",
+    "page": 22,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 106186,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p022_02_divieto.jpeg",
+    "page": 22,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 107412,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p022_03_divieto.jpeg",
+    "page": 22,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 101581,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p022_04_divieto.jpeg",
+    "page": 22,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 98625,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p023_00_divieto.jpeg",
+    "page": 23,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 100178,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p023_01_divieto.png",
+    "page": 23,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 35824,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p023_02_divieto.jpeg",
+    "page": 23,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 114478,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p023_03_divieto.png",
+    "page": 23,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 85807,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p023_04_divieto.png",
+    "page": 23,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 82317,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p023_05_divieto.png",
+    "page": 23,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 76928,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p024_00_divieto.jpeg",
+    "page": 24,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 124337,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p024_01_divieto.jpeg",
+    "page": 24,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 122422,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p024_02_divieto.jpeg",
+    "page": 24,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 66601,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p024_03_divieto.jpeg",
+    "page": 24,
+    "section": "divieto",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 64040,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p026_00_obbligo.jpeg",
+    "page": 26,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 71218,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p026_01_obbligo.jpeg",
+    "page": 26,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 71752,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p026_02_obbligo.jpeg",
+    "page": 26,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 71749,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p026_03_obbligo.jpeg",
+    "page": 26,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 74331,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p027_00_obbligo.png",
+    "page": 27,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 54909,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p027_01_obbligo.jpeg",
+    "page": 27,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 74360,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p027_02_obbligo.jpeg",
+    "page": 27,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 83213,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p027_03_obbligo.jpeg",
+    "page": 27,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 84092,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p027_04_obbligo.jpeg",
+    "page": 27,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 86105,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p027_05_obbligo.jpeg",
+    "page": 27,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 77119,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p028_00_obbligo.jpeg",
+    "page": 28,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 77126,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p028_01_obbligo.jpeg",
+    "page": 28,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 83744,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p028_02_obbligo.jpeg",
+    "page": 28,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 98310,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p028_03_obbligo.jpeg",
+    "page": 28,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 86723,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p028_04_obbligo.jpeg",
+    "page": 28,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 95784,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p028_05_obbligo.jpeg",
+    "page": 28,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 120827,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p029_00_obbligo.jpeg",
+    "page": 29,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 81560,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p029_01_obbligo.jpeg",
+    "page": 29,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 93853,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p029_02_obbligo.jpeg",
+    "page": 29,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 94268,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p029_03_obbligo.jpeg",
+    "page": 29,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 102699,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p029_04_obbligo.jpeg",
+    "page": 29,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 92004,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p029_05_obbligo.jpeg",
+    "page": 29,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 108152,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p029_06_obbligo.jpeg",
+    "page": 29,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 83775,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p030_00_obbligo.jpeg",
+    "page": 30,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 99320,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p030_01_obbligo.jpeg",
+    "page": 30,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 95108,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p030_02_obbligo.jpeg",
+    "page": 30,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 103873,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p030_03_obbligo.jpeg",
+    "page": 30,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 118491,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p030_04_obbligo.jpeg",
+    "page": 30,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 99491,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p030_05_obbligo.jpeg",
+    "page": 30,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 88212,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p030_06_obbligo.jpeg",
+    "page": 30,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 105954,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p031_00_obbligo.jpeg",
+    "page": 31,
+    "section": "obbligo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 110692,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p032_00_indicazione.jpeg",
+    "page": 32,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 79021,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p032_01_indicazione.jpeg",
+    "page": 32,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 60915,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p032_02_indicazione.png",
+    "page": 32,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 32329,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p032_03_indicazione.jpeg",
+    "page": 32,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 81660,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p033_00_indicazione.jpeg",
+    "page": 33,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 119506,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p033_01_indicazione.jpeg",
+    "page": 33,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 102293,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p033_02_indicazione.jpeg",
+    "page": 33,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 97960,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p033_03_indicazione.jpeg",
+    "page": 33,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 90947,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p033_04_indicazione.jpeg",
+    "page": 33,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 85318,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p033_05_indicazione.jpeg",
+    "page": 33,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 74234,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p034_00_indicazione.jpeg",
+    "page": 34,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 78576,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p034_01_indicazione.jpeg",
+    "page": 34,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 54906,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p034_02_indicazione.jpeg",
+    "page": 34,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 150833,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p034_03_indicazione.png",
+    "page": 34,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 19569,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p034_04_indicazione.jpeg",
+    "page": 34,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 156725,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p035_00_indicazione.jpeg",
+    "page": 35,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 112763,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p035_01_indicazione.jpeg",
+    "page": 35,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 71212,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p035_02_indicazione.jpeg",
+    "page": 35,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 109426,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p035_03_indicazione.jpeg",
+    "page": 35,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 72267,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p035_04_indicazione.png",
+    "page": 35,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 26586,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p035_05_indicazione.png",
+    "page": 35,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 55315,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p036_00_indicazione.png",
+    "page": 36,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 55933,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p036_01_indicazione.png",
+    "page": 36,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 65612,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p036_02_indicazione.png",
+    "page": 36,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 75548,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p036_03_indicazione.jpeg",
+    "page": 36,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 73317,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p036_04_indicazione.jpeg",
+    "page": 36,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 91960,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p036_05_indicazione.jpeg",
+    "page": 36,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 107098,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p037_00_indicazione.jpeg",
+    "page": 37,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 55645,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p037_01_indicazione.jpeg",
+    "page": 37,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 70846,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p037_02_indicazione.jpeg",
+    "page": 37,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 105493,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p037_03_indicazione.jpeg",
+    "page": 37,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 88152,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p037_04_indicazione.jpeg",
+    "page": 37,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 92510,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p037_05_indicazione.jpeg",
+    "page": 37,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 103417,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p037_06_indicazione.jpeg",
+    "page": 37,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 89119,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p038_00_indicazione.jpeg",
+    "page": 38,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 57102,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p038_01_indicazione.jpeg",
+    "page": 38,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 72976,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p038_02_indicazione.jpeg",
+    "page": 38,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 91964,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p038_03_indicazione.jpeg",
+    "page": 38,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 64325,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p038_04_indicazione.jpeg",
+    "page": 38,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 67272,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p038_05_indicazione.jpeg",
+    "page": 38,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 81199,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p039_00_indicazione.jpeg",
+    "page": 39,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 85857,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p039_01_indicazione.jpeg",
+    "page": 39,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 76048,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p039_02_indicazione.jpeg",
+    "page": 39,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 60963,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p039_03_indicazione.png",
+    "page": 39,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 20069,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p039_04_indicazione.jpeg",
+    "page": 39,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 75185,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p039_05_indicazione.jpeg",
+    "page": 39,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 86774,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p040_00_indicazione.jpeg",
+    "page": 40,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 87410,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p040_01_indicazione.jpeg",
+    "page": 40,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 66315,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p040_02_indicazione.jpeg",
+    "page": 40,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 75706,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p040_03_indicazione.jpeg",
+    "page": 40,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 68218,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p040_04_indicazione.png",
+    "page": 40,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 22250,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p041_00_indicazione.jpeg",
+    "page": 41,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 53390,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p041_01_indicazione.jpeg",
+    "page": 41,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 57262,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p041_02_indicazione.jpeg",
+    "page": 41,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 58950,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p041_03_indicazione.jpeg",
+    "page": 41,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 63696,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p041_04_indicazione.jpeg",
+    "page": 41,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 58658,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p041_05_indicazione.jpeg",
+    "page": 41,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 60788,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p041_06_indicazione.jpeg",
+    "page": 41,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 87328,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p042_00_indicazione.jpeg",
+    "page": 42,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 64145,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p042_01_indicazione.png",
+    "page": 42,
+    "section": "indicazione",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 38610,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p044_00_temporaneo.jpeg",
+    "page": 44,
+    "section": "temporaneo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 101423,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p044_01_temporaneo.jpeg",
+    "page": 44,
+    "section": "temporaneo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 93344,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p044_02_temporaneo.jpeg",
+    "page": 44,
+    "section": "temporaneo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 67730,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p044_03_temporaneo.jpeg",
+    "page": 44,
+    "section": "temporaneo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 93278,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p044_04_temporaneo.png",
+    "page": 44,
+    "section": "temporaneo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 74985,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p045_00_temporaneo.jpeg",
+    "page": 45,
+    "section": "temporaneo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 111466,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p045_01_temporaneo.jpeg",
+    "page": 45,
+    "section": "temporaneo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 75544,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p045_02_temporaneo.jpeg",
+    "page": 45,
+    "section": "temporaneo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 84263,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p046_00_complementare.jpeg",
+    "page": 46,
+    "section": "complementare",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 45107,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p046_01_complementare.jpeg",
+    "page": 46,
+    "section": "complementare",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 35078,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p046_02_complementare.jpeg",
+    "page": 46,
+    "section": "complementare",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 32550,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p046_03_complementare.jpeg",
+    "page": 46,
+    "section": "complementare",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 34718,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p046_04_complementare.jpeg",
+    "page": 46,
+    "section": "complementare",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 25254,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p047_00_complementare.jpeg",
+    "page": 47,
+    "section": "complementare",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 22568,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p047_01_complementare.png",
+    "page": 47,
+    "section": "complementare",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 20524,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p047_02_complementare.png",
+    "page": 47,
+    "section": "complementare",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 12979,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p047_03_complementare.png",
+    "page": 47,
+    "section": "complementare",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 24828,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p047_04_complementare.jpeg",
+    "page": 47,
+    "section": "complementare",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 55043,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p048_00_pannello_integrativo.png",
+    "page": 48,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 34139,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p048_01_pannello_integrativo.png",
+    "page": 48,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 38205,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p048_02_pannello_integrativo.png",
+    "page": 48,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 40693,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p048_03_pannello_integrativo.png",
+    "page": 48,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 23680,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p048_04_pannello_integrativo.png",
+    "page": 48,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 26214,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p049_00_pannello_integrativo.png",
+    "page": 49,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 14006,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p049_01_pannello_integrativo.png",
+    "page": 49,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 22138,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p049_02_pannello_integrativo.png",
+    "page": 49,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 33028,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p049_03_pannello_integrativo.png",
+    "page": 49,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 34900,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p049_04_pannello_integrativo.png",
+    "page": 49,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 29134,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p050_00_pannello_integrativo.png",
+    "page": 50,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 11336,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p050_01_pannello_integrativo.png",
+    "page": 50,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 28817,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p050_02_pannello_integrativo.jpeg",
+    "page": 50,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 97986,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p050_03_pannello_integrativo.png",
+    "page": 50,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 25277,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p050_04_pannello_integrativo.png",
+    "page": 50,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 21236,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p050_05_pannello_integrativo.jpeg",
+    "page": 50,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 53875,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p050_06_pannello_integrativo.jpeg",
+    "page": 50,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 133192,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p051_00_pannello_integrativo.png",
+    "page": 51,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 16089,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p051_01_pannello_integrativo.jpeg",
+    "page": 51,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 64784,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p051_02_pannello_integrativo.png",
+    "page": 51,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 23463,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p051_03_pannello_integrativo.png",
+    "page": 51,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 31274,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p051_04_pannello_integrativo.png",
+    "page": 51,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 23465,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p051_05_pannello_integrativo.png",
+    "page": 51,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 41465,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p052_00_pannello_integrativo.png",
+    "page": 52,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 25200,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p052_01_pannello_integrativo.png",
+    "page": 52,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 36064,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p052_02_pannello_integrativo.png",
+    "page": 52,
+    "section": "pannello_integrativo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 27454,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p054_00_semaforo.jpeg",
+    "page": 54,
+    "section": "semaforo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 73408,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p055_00_semaforo.jpeg",
+    "page": 55,
+    "section": "semaforo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 73408,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p055_01_semaforo.jpeg",
+    "page": 55,
+    "section": "semaforo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 58282,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p055_02_semaforo.jpeg",
+    "page": 55,
+    "section": "semaforo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 151256,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p055_03_semaforo.jpeg",
+    "page": 55,
+    "section": "semaforo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 85033,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p056_00_semaforo.png",
+    "page": 56,
+    "section": "semaforo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 46639,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p056_01_semaforo.png",
+    "page": 56,
+    "section": "semaforo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 57765,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p056_02_semaforo.png",
+    "page": 56,
+    "section": "semaforo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 36190,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p056_03_semaforo.png",
+    "page": 56,
+    "section": "semaforo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 34361,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p056_04_semaforo.png",
+    "page": 56,
+    "section": "semaforo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 43463,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p057_00_semaforo.jpeg",
+    "page": 57,
+    "section": "semaforo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 43595,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p057_01_semaforo.png",
+    "page": 57,
+    "section": "semaforo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 27864,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p057_02_semaforo.jpeg",
+    "page": 57,
+    "section": "semaforo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 38620,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p057_03_semaforo.png",
+    "page": 57,
+    "section": "semaforo",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 26905,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p058_00_orizzontale.png",
+    "page": 58,
+    "section": "orizzontale",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 3651,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p059_00_orizzontale.png",
+    "page": 59,
+    "section": "orizzontale",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 6695,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p059_01_orizzontale.jpeg",
+    "page": 59,
+    "section": "orizzontale",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 37082,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p059_02_orizzontale.jpeg",
+    "page": 59,
+    "section": "orizzontale",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 38465,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p060_00_orizzontale.png",
+    "page": 60,
+    "section": "orizzontale",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 8892,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p060_01_orizzontale.jpeg",
+    "page": 60,
+    "section": "orizzontale",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 77149,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p060_02_orizzontale.png",
+    "page": 60,
+    "section": "orizzontale",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 34479,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p060_03_orizzontale.jpeg",
+    "page": 60,
+    "section": "orizzontale",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 75056,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p061_00_orizzontale.jpeg",
+    "page": 61,
+    "section": "orizzontale",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 76703,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p061_01_orizzontale.png",
+    "page": 61,
+    "section": "orizzontale",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 7001,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p061_02_orizzontale.png",
+    "page": 61,
+    "section": "orizzontale",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 15172,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p061_03_orizzontale.png",
+    "page": 61,
+    "section": "orizzontale",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 21241,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p061_04_orizzontale.png",
+    "page": 61,
+    "section": "orizzontale",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 8594,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p062_00_orizzontale.png",
+    "page": 62,
+    "section": "orizzontale",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 24985,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p062_01_orizzontale.png",
+    "page": 62,
+    "section": "orizzontale",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 23068,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p062_02_orizzontale.jpeg",
+    "page": 62,
+    "section": "orizzontale",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 36391,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p062_03_orizzontale.png",
+    "page": 62,
+    "section": "orizzontale",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 18514,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p062_04_orizzontale.jpeg",
+    "page": 62,
+    "section": "orizzontale",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 38325,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p063_00_orizzontale.jpeg",
+    "page": 63,
+    "section": "orizzontale",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 29711,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p070_00_altro.jpeg",
+    "page": 70,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4235,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p070_01_altro.jpeg",
+    "page": 70,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4373,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p071_00_altro.jpeg",
+    "page": 71,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4105,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p071_01_altro.jpeg",
+    "page": 71,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4678,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p071_02_altro.jpeg",
+    "page": 71,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4334,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p071_03_altro.jpeg",
+    "page": 71,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4885,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p072_00_altro.jpeg",
+    "page": 72,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 5159,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p072_01_altro.jpeg",
+    "page": 72,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 5119,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p072_02_altro.jpeg",
+    "page": 72,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4234,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p072_03_altro.jpeg",
+    "page": 72,
+    "section": "altro",
+    "width": 78,
+    "height": 78,
+    "size_bytes": 4309,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p073_00_altro.jpeg",
+    "page": 73,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4495,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p073_01_altro.jpeg",
+    "page": 73,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4370,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p073_02_altro.jpeg",
+    "page": 73,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 5094,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p074_00_altro.jpeg",
+    "page": 74,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4874,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p074_01_altro.jpeg",
+    "page": 74,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4335,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p074_02_altro.jpeg",
+    "page": 74,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4767,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p074_03_altro.jpeg",
+    "page": 74,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4889,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p075_00_altro.jpeg",
+    "page": 75,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4721,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p075_01_altro.jpeg",
+    "page": 75,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4734,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p075_02_altro.jpeg",
+    "page": 75,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4543,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p075_03_altro.jpeg",
+    "page": 75,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 5720,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p076_00_altro.jpeg",
+    "page": 76,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 5115,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p076_01_altro.jpeg",
+    "page": 76,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 5018,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p076_02_altro.jpeg",
+    "page": 76,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4237,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p076_03_altro.jpeg",
+    "page": 76,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4487,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p077_00_altro.jpeg",
+    "page": 77,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4848,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p077_01_altro.jpeg",
+    "page": 77,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 3831,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p077_02_altro.jpeg",
+    "page": 77,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 5596,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p077_03_altro.jpeg",
+    "page": 77,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4250,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p078_00_altro.jpeg",
+    "page": 78,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 5564,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p078_01_altro.jpeg",
+    "page": 78,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 5154,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p078_02_altro.jpeg",
+    "page": 78,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4987,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p078_03_altro.jpeg",
+    "page": 78,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4183,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p078_04_altro.jpeg",
+    "page": 78,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4502,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p079_00_altro.jpeg",
+    "page": 79,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4712,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p079_01_altro.jpeg",
+    "page": 79,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4389,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p079_02_altro.jpeg",
+    "page": 79,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 3683,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p079_03_altro.jpeg",
+    "page": 79,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 5593,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p079_04_altro.jpeg",
+    "page": 79,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 6199,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p085_00_altro.jpeg",
+    "page": 85,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4294,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p091_00_altro.jpeg",
+    "page": 91,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 5825,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p091_01_altro.jpeg",
+    "page": 91,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 5676,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p092_00_altro.jpeg",
+    "page": 92,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 5698,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p094_00_altro.png",
+    "page": 94,
+    "section": "altro",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 24848,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p094_01_altro.png",
+    "page": 94,
+    "section": "altro",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 38969,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p094_02_altro.png",
+    "page": 94,
+    "section": "altro",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 16250,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p094_03_altro.png",
+    "page": 94,
+    "section": "altro",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 32942,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p095_00_altro.png",
+    "page": 95,
+    "section": "altro",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 34743,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p095_01_altro.png",
+    "page": 95,
+    "section": "altro",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 41552,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p095_02_altro.png",
+    "page": 95,
+    "section": "altro",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 19596,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p095_03_altro.png",
+    "page": 95,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 1452,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p095_04_altro.png",
+    "page": 95,
+    "section": "altro",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 20240,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p095_05_altro.png",
+    "page": 95,
+    "section": "altro",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 6595,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p096_00_altro.png",
+    "page": 96,
+    "section": "altro",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 19313,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p096_01_altro.png",
+    "page": 96,
+    "section": "altro",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 21105,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p096_02_altro.png",
+    "page": 96,
+    "section": "altro",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 35088,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p096_03_altro.png",
+    "page": 96,
+    "section": "altro",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 30010,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p096_04_altro.png",
+    "page": 96,
+    "section": "altro",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 34234,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p096_05_altro.png",
+    "page": 96,
+    "section": "altro",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 40810,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p097_00_altro.png",
+    "page": 97,
+    "section": "altro",
+    "width": 384,
+    "height": 384,
+    "size_bytes": 40204,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p100_00_altro.jpeg",
+    "page": 100,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 8875,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p101_00_altro.jpeg",
+    "page": 101,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 5646,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p101_01_altro.jpeg",
+    "page": 101,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 4440,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p101_02_altro.png",
+    "page": 101,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 830,
+    "ext": "png"
+  },
+  {
+    "filename": "sign_p101_03_altro.jpeg",
+    "page": 101,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 7241,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p101_04_altro.jpeg",
+    "page": 101,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 9456,
+    "ext": "jpeg"
+  },
+  {
+    "filename": "sign_p102_00_altro.jpeg",
+    "page": 102,
+    "section": "altro",
+    "width": 77,
+    "height": 77,
+    "size_bytes": 6869,
+    "ext": "jpeg"
+  }
+]

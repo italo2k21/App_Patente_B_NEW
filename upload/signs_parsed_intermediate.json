@@ -1,0 +1,1142 @@
+[
+  {
+    "category": "PERICOLO",
+    "categoryName": "Segnali di Pericolo",
+    "name": "per il Codice della strada, la segnaletica comprende:",
+    "description": "1. la segnaletica verticale, costituita da tutti i cartelli stradali (oggetto della presente e delle prossime 7 lezioni); 2. la segnaletica orizzontale, costituita da segni e strisce tracciate sulla pavimentazione",
+    "page": 6,
+    "shape": "triangolare (vertice in alto)",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "PERICOLO",
+    "categoryName": "Segnali di Pericolo",
+    "name": "strada);",
+    "description": "4. segnaletica orizzontale, che ha il grado più basso di priorità. I segnali verticali, dei quali iniziamo a trattare in modo specifico, si dividono in: 1. segnali di pericolo (trattati in questa lezione), 2. segnali di prescrizione, a loro volta suddivisi in tre categorie:",
+    "page": 6,
+    "shape": "triangolare (vertice in alto)",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "PERICOLO",
+    "categoryName": "Segnali di Pericolo",
+    "name": "STRADA DEFORMATA",
+    "description": "Indica a 150 metri una strada in cattivo stato, dissestata o con pavimentazione irregolare (asfalto rovinato, buche, fossi) dove bisogna rallentare per evitare sbandamenti e sollecitazioni alle sospensioni (ammortizzatori). Dal momento che la visibilità è presente (infatti si vede se viene un altro veicolo di fronte) il sor- passo è consentito. Il segnale può essere integrato con il pannello di \"Estesa\" (fig. 122) o con il \"Limite Massimo di Velocità\" (fig. 58) e, se a fondo giallo, è posto in p",
+    "page": 6,
+    "shape": "triangolare (vertice in alto)",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "PERICOLO",
+    "categoryName": "Segnali di Pericolo",
+    "name": "DOSSO",
+    "description": "Indica una strada in salita seguita da una discesa (variazione di pendenza della strada) dove manca la visibilità, pertanto sono vietati: il sorpasso sul tratto in salita, la sosta, l'inversione di marcia e la retromarcia. Se la strada è a senso u- nico oppure a doppio senso con 4 corsie (2 per ogni senso di marcia) il sorpasso si può effettuare anche sul tratto in salita. Come comportamento bisogna dimi- nuire la velocità e spostarsi il più possibile al margine destro della carreggiata se la st",
+    "page": 7,
+    "shape": "triangolare (vertice in alto)",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "PERICOLO",
+    "categoryName": "Segnali di Pericolo",
+    "name": "CUNETTA",
+    "description": "Indica una strada in discesa seguita da una salita, dove la visibilità è presente (infatti si vede se viene un veicolo di fronte), pertanto il sorpasso è consentito, con moderazione, anche su strade a doppio senso con 2 sole corsie. Il pericolo è anche dovuto alla presenza di acqua che si può accumulare in caso di pioggia (pericolo di aquaplaning). Occorre: moderare la velocità per evitare eccessive sollecitazioni e danni alle sospensioni (ammortizzatori) e per non perdere il con- trollo del vei",
+    "page": 7,
+    "shape": "triangolare (vertice in alto)",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "PERICOLO",
+    "categoryName": "Segnali di Pericolo",
+    "name": "incrocio con cambiamento di direzione).",
+    "description": "CURVA A SINISTRA Essendo un tratto di strada non rettilineo, dove solitamente manca la visibilità, sono vietati: il sorpasso, la sosta, l'inversione di marcia e la retromarcia. Se la curva si trova in una strada a senso unico oppure a doppio senso con 4 corsie (2 per ogni senso di marcia) il sorpasso si può effettuare. Come comportamento bi- sogna diminuire la velocità (in relazione alla visibilità, al raggio della curva e allo stato dei pneumatici) e spostarsi il più possibile al margine destro",
+    "page": 7,
+    "shape": "triangolare (vertice in alto)",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "PERICOLO",
+    "categoryName": "Segnali di Pericolo",
+    "name": "zione presuppone la presenza di un incrocio).",
+    "description": "DOPPIA CURVA, LA PRIMA A SINISTRA Essendo un tratto di strada dove solitamente manca la visibilità sono vietati: il sorpasso, la sosta, l'inversione di marcia e la retromarcia. Se la curva si trova in una strada a senso unico oppure a doppio senso con 4 corsie (2 per ogni senso di marcia) il sorpasso si può effettuare. Come comportamento bisogna diminuire la velocità (in relazione alla visibilità, al raggio della curva e al carico del veicolo) e spostarsi il più possibile al margine destro della",
+    "page": 8,
+    "shape": "triangolare (vertice in alto)",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "PERICOLO",
+    "categoryName": "Segnali di Pericolo",
+    "name": "PASSAGGIO A LIVELLO SENZA BARRIERE",
+    "description": "Bisogna moderare la velocità (in relazione alla visibilità del passaggio a livello) e fermarsi se ci sono due luci rosse lampeggianti accese, il dispositivo acustico a campana in funzione o cavalletti a strisce bianche e rosse (fig. 276) che sbarra- no i binari. Sono vietati: il sorpasso, la sosta, l'inversione di marcia e la retro- marcia. Il segnale viene posto sul primo dei \"Pannelli Distanziometrici\" a tre bar- re rosse (fig. 13) e deve essere seguito dalla \"Croce di S. Andrea\" (fig. 10) se ",
+    "page": 8,
+    "shape": "triangolare (vertice in alto)",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "PERICOLO",
+    "categoryName": "Segnali di Pericolo",
+    "name": "PANNELLI DISTANZIOMETRICI",
+    "description": "Si trovano in tutti i passaggi a livello (con barriere, senza barriere, con semibar- riere) ed indicano che ci stiamo avvicinando alla linea ferroviaria. Quello con tre barre si trova a 150 metri dai binari (o dal ponte mobile), quello con due barre si trova a 100 metri dai binari, quello con una sola barra si trova a 50 metri dai bi- nari. ATTRAVERSAMENTO TRANVIARIO Posto vicino agli incroci (urbani ed extraurbani) indica di dare la precedenza al- l'eventuale tram in attraversamento (in quanto ",
+    "page": 9,
+    "shape": "triangolare (vertice in alto)",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "PERICOLO",
+    "categoryName": "Segnali di Pericolo",
+    "name": "attenzione a non tamponare i veicoli che si arrestano per dare la precedenza ai",
+    "description": "pedoni e non sorpassare i veicoli che rallentano per far attraversare i pedoni. È sbagliato dire che il segnale indica un viale pedonale (fig. 108) o un luogo fre- quentato da bambini (fig. 25). ATTRAVERSAMENTO CICLABILE Si trova (su alcune strade urbane ed extraurbane) 150 metri prima delle strisce ciclabili (fig. 520 e 521), in prossimità di un luogo dal quale sboccano ciclisti sul- la strada o la traversano. Sono vietati: il sorpasso, la fermata e la sosta; bisogna moderare la velocità e se o",
+    "page": 9,
+    "shape": "triangolare (vertice in alto)",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "PERICOLO",
+    "categoryName": "Segnali di Pericolo",
+    "name": "SALITA RIPIDA CON PENDENZA DEL 10 %",
+    "description": "Bisogna inserire una marcia inferiore per avere maggiore potenza nell'affrontare la salita. Abbassando la frizione il veicolo tende a tornare indietro. Da notare che in salita non aumenta lo spazio di frenatura del veicolo. STRETTOIA SIMMETRICA Indica un restringimento della carreggiata o della strada da ambedue i lati (ad esempio su di un ponte) e quindi probabili difficoltà di incrocio con veicoli prove- nienti dal senso opposto; se a fondo giallo è posto in presenza di un cantiere stradale. S",
+    "page": 9,
+    "shape": "triangolare (vertice in alto)",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "PERICOLO",
+    "categoryName": "Segnali di Pericolo",
+    "name": "STRETTOIA ASIMMETRICA A SINISTRA",
+    "description": "Indica un restringimento della carreggiata solo da un lato (per frana, lavori in corso, ecc.) e quindi probabili difficoltà di incrocio con veicoli provenienti dal senso opposto; se a fondo giallo è posto in presenza di un cantiere stradale. So- no vietati: il sorpasso, la sosta, l'inversione di marcia e la retromarcia. Compor- tamento: bisogna moderare la velocità e se un veicolo ha già impegnato per primo la strettoia occorre fermarsi. È sbagliato dire che il segnale presegnala una confluenza ",
+    "page": 10,
+    "shape": "triangolare (vertice in alto)",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "PERICOLO",
+    "categoryName": "Segnali di Pericolo",
+    "name": "Bisogna moderare la velocità e fermarsi se ci sono una o due luci rosse lampeg-",
+    "description": "gianti accese. Può essere integrato con il primo dei pannelli distanziometrici (so- lo quello con tre barre di fig. 13) e con un pannello indicante gli orari di manovra o di funzionamento del ponte. È sbagliato dire che presegnala un'area portuale. BANCHINA PERICOLOSA Indica una banchina pericolosa perché cedevole, profonda o non praticabile, per- tanto non bisogna stringersi troppo a destra. È sbagliato dire che il segnale indi- ca la presenza di pietrisco sulla pavimentazione (fig. 31) o una s",
+    "page": 10,
+    "shape": "triangolare (vertice in alto)",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "PERICOLO",
+    "categoryName": "Segnali di Pericolo",
+    "name": "vimento improvviso dei bambini, anche a quelli che si trovano sul marciapiede e",
+    "description": "non sorpassare veicoli che si sono fermati per lasciare attraversare i bambini. ATTENZIONE AGLI ANIMALI DOMESTICI VAGANTI (LIBERI) Presegnala la possibilità di trovare sulla strada animali vaganti (liberi), quindi la probabile presenza o attraversamento di animali domestici. Invita a fare atten- zione agli animali sulla carreggiata e comporta di rallentare o fermarsi e a non suonare se gli animali sulla strada danno segno di spavento. Il segnale non indi- ca la possibile presenza di veicoli a tr",
+    "page": 10,
+    "shape": "triangolare (vertice in alto)",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "PERICOLO",
+    "categoryName": "Segnali di Pericolo",
+    "name": "ATTENZIONE AGLI ANIMALI SELVATICI VAGANTI (LIBERI)",
+    "description": "Presegnala la possibilità di trovare improvvisamente sulla carreggiata animali vaganti (liberi), quindi la probabile presenza o l'attraversamento di animali sel- vatici. Comporta di rallentare o fermarsi e di non suonare se gli animali danno segno di spavento. DOPPIO SENSO DI CIRCOLAZIONE Indica che la strada, che precedentemente era a senso unico, adesso diventa a doppio senso (cioè vengono veicoli di fronte); pertanto bisogna fare maggiore attenzione, specie quando si effettua un sorpasso. Se ",
+    "page": 11,
+    "shape": "triangolare (vertice in alto)",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "PERICOLO",
+    "categoryName": "Segnali di Pericolo",
+    "name": "o che al prossimo incrocio è vietata la svolta a destra.",
+    "description": "SBOCCO SU MOLO O SU ARGINE Indica che la strada finisce, con pericolo di caduta in acqua. Si può trovare nei moli d'imbarco, nelle banchine portuali, nei fiumi o canali; fare attenzione so- prattutto di notte o quando si effettuano manovre di retromarcia, per non cadere in acqua. È sbagliato dire che il segnale indica un ponte mobile, interrotto o le- vatoio. MATERIALE INSTABILE SULLA STRADA Indica la presenza di pietrisco (graniglia o materiale minuto) sulla strada (ad e- sempio, lasciato cader",
+    "page": 11,
+    "shape": "triangolare (vertice in alto)",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "PERICOLO",
+    "categoryName": "Segnali di Pericolo",
+    "name": "CADUTA MASSI DA DESTRA",
+    "description": "Presegnala il pericolo di caduta di massi da destra, cioè un tratto di strada ove esiste il pericolo di caduta e quindi di presenza di pietre sulla carreggiata. Consi- glia di rallentare per evitare l'impatto con massi caduti sulla carreggiata.",
+    "page": 11,
+    "shape": "triangolare (vertice in alto)",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "PERICOLO",
+    "categoryName": "Segnali di Pericolo",
+    "name": "PREAVVISO DI SEMAFORO VERTICALE",
+    "description": "Bisogna moderare la velocità per la successiva presenza di un semaforo vertica- le; al centro (al posto del cerchio giallo) può avere una luce gialla lampeggiante (e non fissa), come segnalazione di pericolo; è a fondo giallo se posto prima di un cantiere stradale. È sbagliato dire che il segnale preavvisa la presenza del se- gnale di \"Stop\" (fig. 41). PREAVVISO DI SEMAFORO ORIZZONTALE Bisogna moderare la velocità per la successiva presenza di un semaforo orizzon- tale; al centro (al posto del c",
+    "page": 12,
+    "shape": "triangolare (vertice in alto)",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "PERICOLO",
+    "categoryName": "Segnali di Pericolo",
+    "name": "FORTE VENTO LATERALE",
+    "description": "Si trova nei ponti, viadotti, all'uscita delle gallerie, dove bisogna moderare la ve- locità, tenere bene lo sterzo per essere pronti in caso di sbandamento. Il pericolo è maggiore per i veicoli tendonati (specie se scarichi), furgonati, che trainano rimorchi o con bagagli voluminosi sopra il tetto (perché il vento esercita una maggiore forza ribaltante); per questi veicoli vige l'obbligo di rallentare e all'oc- correnza fermarsi. PERICOLO DI INCENDIO Si trova vicino a zone ad alto rischio d'inc",
+    "page": 12,
+    "shape": "triangolare (vertice in alto)",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "PRECEDENZA",
+    "categoryName": "Segnali di Precedenza",
+    "name": "segnale di divieto.",
+    "description": "DARE PRECEDENZA Prescrive di dare la precedenza ai veicoli circolanti sulla strada che si incrocia o su cui ci si immette (sia da destra che da sinistra). Viene posto su strada secon- daria (urbana o extraurbana) che non ha diritto di precedenza (come sulle ram- pe di raccordo per l'immissione in autostrada); viene installato a circa 25 metri prima dell'incrocio; su strade extraurbane è preceduto dal segnale \"preavviso di dare precedenza\" fig. 42 (e non dal \"preavviso di fermarsi e dare preceden",
+    "page": 14,
+    "shape": "varia (triangolare, ottagonale, rettangolare, circolare)",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "PRECEDENZA",
+    "categoryName": "Segnali di Precedenza",
+    "name": "denza e si può incontrare prima di un incrocio a forma di \"T\". È sbagliato dire",
+    "description": "che il segnale è un \"preavviso di fermarsi e dare precedenza\" (fig. 43) oppure che all'incrocio dobbiamo obbligatoriamente fermarci. FERMARSI E DARE PRECEDENZA (STOP) Occorre obbligatoriamente fermarsi in corrispondenza della striscia trasversale, anche se non c'è nessuno, e dare la precedenza ai veicoli provenienti sia da de- stra che da sinistra (e non nei sensi unici alternati, cioè ai veicoli provenienti di fronte). Viene posto circa 25 metri prima dell'incrocio, specie quando esso non è pie",
+    "page": 14,
+    "shape": "varia (triangolare, ottagonale, rettangolare, circolare)",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "PRECEDENZA",
+    "categoryName": "Segnali di Precedenza",
+    "name": "PREAVVISO DI FERMARSI E DARE PRECEDENZA (STOP)",
+    "description": "Preavvisa che a 320 metri troviamo il segnale di \"Stop\" (fig. 41), pertanto biso- gna iniziare a moderare la velocità per essere pronti a fermarsi obbligatoriamen- te 320 metri dopo. INTERSEZIONE CON PRECEDENZA A DESTRA Presegnala un incrocio in cui vige la regola generale di dare la precedenza solo a destra. Il segnale non è impiegato su strade che godono del diritto di precedenza e di norma si trova 150 metri prima dell'incrocio. Prescrive di procedere a veloci- tà particolarmente moderata, da",
+    "page": 15,
+    "shape": "varia (triangolare, ottagonale, rettangolare, circolare)",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "PRECEDENZA",
+    "categoryName": "Segnali di Precedenza",
+    "name": "INTERSEZIONE A \"T\" CON DIRITTO DI PRECEDENZA A DESTRA",
+    "description": "Presegnala un incrocio a \"T\" (a forma di \"T\" girata) con una strada secondaria che si immette da destra. Non indica una immissione con corsia di accelerazione, né una confluenza (figg. 50 e 51) e non è posto quindi sulle rampe di accesso delle autostrade. Usare la massima prudenza ed accertarsi che i veicoli prove- nienti dalla strada subordinata (di minore importanza) di destra diano la prece- denza; è consentito svoltare a destra ma è vietato sostare o fermarsi in corri- spondenza dell'interse",
+    "page": 15,
+    "shape": "varia (triangolare, ottagonale, rettangolare, circolare)",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "PRECEDENZA",
+    "categoryName": "Segnali di Precedenza",
+    "name": "entrano veicoli (e se questi non rispettano il segnale di \"Dare Precedenza\" che",
+    "description": "trovano sulla rampa di raccordo, possono creare pericolo). È vietato svoltare a destra, in quanto la corsia di accelerazione è a senso unico e serve solo per en- trare in autostrada. Il segnale è collocato, di norma, a 150 metri dalla confluen- za (incrocio). È sbagliato dire che il segnale viene preceduto (quindi sulla stessa",
+    "page": 15,
+    "shape": "varia (triangolare, ottagonale, rettangolare, circolare)",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "PRECEDENZA",
+    "categoryName": "Segnali di Precedenza",
+    "name": "strada) dal segnale di \"Dare Precedenza\" (che invece viene posto sulla strada",
+    "description": "d'immissione laterale). CONFLUENZA A SINISTRA Si trova dentro le strade extraurbane principali (o su carreggiate a senso unico) per indicare ai veicoli, che già circolano sulla strada principale, di ridurre la velo- cità perché più avanti c'è una corsia di accelerazione dove entrano veicoli (e se questi non rispettano il segnale di \"Dare Precedenza\" che trovano sulla rampa di raccordo laterale, possono creare pericolo). È vietato svoltare a sinistra, in quan- to la corsia di accelerazione è a se",
+    "page": 16,
+    "shape": "varia (triangolare, ottagonale, rettangolare, circolare)",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "PRECEDENZA",
+    "categoryName": "Segnali di Precedenza",
+    "name": "tostrada.",
+    "description": "FINE DEL DIRITTO DI PRECEDENZA Indica (sia su strade urbane che extraurbane) che la strada non ha più il diritto di precedenza (infatti vengono modificate le precedenti norme di precedenza agli incroci), quindi dopo il segnale bisogna di norma dare la precedenza ai veicoli provenienti da destra (ritorna la norma generale), a meno che vi sia un segnale \"Dare Precedenza\" o \"Stop\" (figg. 40 e 41; in questo caso bisogna dare prece- denza sia a destra che a sinistra); ci invita a maggiore prudenza pe",
+    "page": 16,
+    "shape": "varia (triangolare, ottagonale, rettangolare, circolare)",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "PRECEDENZA",
+    "categoryName": "Segnali di Precedenza",
+    "name": "ce la precedenza se il semaforo è a luce verde oppure se il semaforo è a luce",
+    "description": "rossa, ma il vigile urbano invita a passare.",
+    "page": 16,
+    "shape": "varia (triangolare, ottagonale, rettangolare, circolare)",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "PRECEDENZA",
+    "categoryName": "Segnali di Precedenza",
+    "name": "DIRITTO DI PRECEDENZA NEI SENSI UNICI ALTERNATI",
+    "description": "Il segnale si trova sulle strade a doppio senso in presenza di strettoie, quando una parte della strada è interrotta (per lavori o frana) e due veicoli che procedo- no in senso contrario non possono passare insieme (nella strettoia finisce tempo- raneamente il doppio senso di circolazione ed inizia il senso unico alternato). Chi incontra il segnale deve moderare la velocità e verificare che i veicoli di fronte siano disposti a dare la precedenza. È sbagliato dire di tenere bene la destra per con",
+    "page": 17,
+    "shape": "varia (triangolare, ottagonale, rettangolare, circolare)",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "DIVIETO",
+    "categoryName": "Segnali di Divieto",
+    "name": "limite (circolari e bianchi) e di quelli di parcheggio.",
+    "description": "DIVIETO DI TRANSITO Indica il divieto di entrare nella strada in cui è posto nei due sensi (da ambedue i lati), infatti dall'altro lato della strada si troverà un altro segnale uguale a que- sto. Vieta il transito a tutti i veicoli (comprese le biciclette, i motocicli, le macchi- ne agricole, i quadricicli). Possono entrare solamente i pedoni. Senza pannello integrativo il segnale vale 24 ore su 24. DIVIETO DI TRANSITO PER AUTOTRENI ED AUTOARTICOLATI Il segnale indica il divieto di transito per ",
+    "page": 18,
+    "shape": "circolare",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "DIVIETO",
+    "categoryName": "Segnali di Divieto",
+    "name": "DIVIETO DI SORPASSO",
+    "description": "Si possono sorpassare solamente i veicoli senza motore (biciclette, veicoli a braccia, carrozze a cavalli, veicoli a trazione animale), i motocicli ed i ciclomoto- ri. Due autoveicoli, anche se non superano la linea continua, non si possono sor- passare tra di loro; chi guida un motociclo non può sorpassare un'autovettura. Il segnale può essere integrato con il pannello di \"continuazione\" (fig. 129); si può trovare sia su strade urbane che extraurbane; consente il transito di tutti i veico- li (",
+    "page": 18,
+    "shape": "circolare",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "DIVIETO",
+    "categoryName": "Segnali di Divieto",
+    "name": "DIVIETO DI SORPASSO PER GLI AUTOCARRI CHE SUPERANO 3,5 T.",
+    "description": "Vieta ai soli veicoli merci (autocarri, autotreni, autoarticolati) che superano 3,5 t. (massa a pieno carico indicata sulla carta di circolazione) di sorpassare qualsiasi veicolo, mentre consente il sorpasso a tutti gli altri veicoli, compresi autobus ed autocaravan (camper), anche se superano 3,5 t. (perché trasportano persone); consente ad un autocarro di massa pari a 3,5 t. di sorpassare qualsiasi veicolo (il divieto è per chi supera tale massa); consente ad un'autovettura o ad un'autoca- rav",
+    "page": 19,
+    "shape": "circolare",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "DIVIETO",
+    "categoryName": "Segnali di Divieto",
+    "name": "DISTANZIAMENTO MINIMO OBBLIGATORIO DI 70 METRI",
+    "description": "Prescrive ai veicoli di circolare mantenendo tra di loro una distanza di almeno 70 metri. Vieta pertanto di seguire il veicolo che precede a una distanza inferiore a quella indicata poiché obbliga a rispettare il distanziamento minimo indicato. Consente quindi ad un veicolo di marciare a distanza di 80 metri da quello che lo precede, ma vieta al veicolo che segue di circolare a meno di 70 metri da quello che lo precede e vale anche per i motocicli. È sbagliato dire che il segnale obbli- ga un ve",
+    "page": 19,
+    "shape": "circolare",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "DIVIETO",
+    "categoryName": "Segnali di Divieto",
+    "name": "FINE DEL LIMITE MASSIMO DI VELOCITÀ DI 50 KM/H",
+    "description": "È un segnale di fine prescrizione che indica la fine del limite massimo di velocità (e non la fine del limite minimo di velocità); si può circolare a velocità inferiore o superiore a quella indicata dal segnale, senza però oltrepassare il limite generale vigente per quel tipo di strada (ad esempio, se posto in autostrada, non si può superare la velocità di 130 Km/h). DIVIETO DI SEGNALAZIONI ACUSTICHE Vieta di usare il dispositivo di segnalazione acustica (clacson o trombe), tranne in caso di per",
+    "page": 19,
+    "shape": "circolare",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "DIVIETO",
+    "categoryName": "Segnali di Divieto",
+    "name": "DIVIETO DI TRANSITO AI PEDONI",
+    "description": "Vieta il transito (24 ore su 24) ai pedoni e quindi non consente ai pedoni di per- correre quella strada. Consente il transito a tutti i veicoli (compresi gli autoveico- li, i motocicli, i ciclisti, i quadricicli e i ciclomotori). Si può trovare in autostrada e nelle gallerie stradali (ma non all'imbocco di una passerella pedonale o vicino a parchi giochi e divertimenti). DIVIETO DI TRANSITO AI VEICOLI A BRACCIA Vieta il transito ai veicoli a braccia e quindi non consente ai carretti a mano di p",
+    "page": 20,
+    "shape": "circolare",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "DIVIETO",
+    "categoryName": "Segnali di Divieto",
+    "name": "DIVIETO DI TRANSITO AI VELOCIPEDI (BICICLETTE)",
+    "description": "Vieta il transito (24 ore su 24) alle biciclette (chiamate anche velocipedi) e quin- di non consente ai ciclisti di percorrere quella strada. Consente il transito ai pe- doni e a tutti gli altri veicoli (compresi i quadricicli, i ciclomotori, i motocicli). DIVIETO DI TRANSITO AI MOTOCICLI Vieta il transito a tutti i motocicli (non solo quelli che superano 125 cm3 di cilin- drata o ai motociclisti che circolano con o senza il casco protettivo). Consente il transito a tutti gli altri veicoli (comp",
+    "page": 20,
+    "shape": "circolare",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "DIVIETO",
+    "categoryName": "Segnali di Divieto",
+    "name": "DIVIETO DI TRANSITO AGLI AUTOBUS",
+    "description": "Vieta il transito agli autobus (anche quelli turistici e gli scuolabus) e quindi non consente agli autobus o pullman di percorrere quella strada. Consente il transito ai pedoni e a tutti gli altri veicoli (compresi gli autocarri, le autocaravan, le auto- vetture, i motocicli). È sbagliato dire che il segnale si riferisce in generale a tutti gli autoveicoli (veicoli a motore con almeno 4 ruote) che superano 3,5 t.",
+    "page": 20,
+    "shape": "circolare",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "DIVIETO",
+    "categoryName": "Segnali di Divieto",
+    "name": "DIVIETO DI TRANSITO AGLI AUTOCARRI CHE SUPERANO 3,5 T.",
+    "description": "Vieta il transito agli autoveicoli per trasporto di cose (veicoli merci): autocarri, autotreni, autoarticolati, con massa a pieno carico superiore a 3,5 t.. Consente il transito di autobus e di autocaravan (camper) anche con massa a pieno carico superiore a 3,5 t. (in quanto sono veicoli destinati al trasporto di persone). Può essere integrato da pannello con un diverso valore della massa consentita al transito (valore inferiore o superiore a 3,5 t.). È sbagliato dire che il divieto si riferisce",
+    "page": 21,
+    "shape": "circolare",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "DIVIETO",
+    "categoryName": "Segnali di Divieto",
+    "name": "DIVIETO DI TRANSITO ALLE MACCHINE AGRICOLE",
+    "description": "Vieta il transito (24 ore su 24) alle macchine agricole (sia gommate che cingola- te), alle trattrici agricole ed ai rimorchi agricoli; mentre consente il transito agli altri tipi di veicoli, comprese le macchine operatrici (sgombraneve, ecc.), i qua- dricicli, i motocicli ed i trattori stradali per semirimorchi (parte anteriore dell'au- toarticolato). È sbagliato dire che il segnale si trova soltanto sulle strade dirette alle aziende agricole o che consente il transito ai rimorchi agricoli fino",
+    "page": 21,
+    "shape": "circolare",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "DIVIETO",
+    "categoryName": "Segnali di Divieto",
+    "name": "DIVIETO DI TRANSITO AI VEICOLI CHE TRASPORTANO PRODOTTI SUSCETTIBI-",
+    "description": "LI DI CONTAMINARE L'ACQUA Vieta il transito ai veicoli (compresi i rimorchi) che trasportano sostanze che possono inquinare l'acqua (ad esempio: petrolio), mentre consente il transito ai veicoli che trasportano materiale esplosivo (perché non è inquinante) e alle au- tocisterne vuote o che trasportano acqua (ad esempio: le innaffiatrici stradali). DIVIETO DI TRANSITO A TUTTI I VEICOLI AVENTI LARGHEZZA SUPERIORE A 2,30 METRI Indica la larghezza massima dei veicoli ammessi al transito (non indica ",
+    "page": 22,
+    "shape": "circolare",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "DIVIETO",
+    "categoryName": "Segnali di Divieto",
+    "name": "METRI",
+    "description": "Indica l'altezza massima, misurata dal piano stradale (e non dal piano del casso- ne), dei veicoli che possono transitare; consente il transito di una macchina agri- cola alta 3,50 m., ma vieta il transito degli autoveicoli alti 3,60 m.; può trovarsi sia nei centri abitati che fuori, solitamente dove la strada passa sotto un ponte (non sopra una ferrovia). È sbagliato dire che il segnale indica l'altezza del pas- saggio (infatti indica l'altezza massima dei veicoli ammessi a transitare) e che va",
+    "page": 22,
+    "shape": "circolare",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "DIVIETO",
+    "categoryName": "Segnali di Divieto",
+    "name": "DIVIETO DI TRANSITO A TUTTI I VEICOLI AVENTI MASSA PER ASSE SUPERIORE",
+    "description": "A 6,5 T. Vieta il transito a tutti i veicoli (compresi autobus e autoveicoli con ruote gemel- late = doppie) che hanno una massa per asse superiore a 6,5 t.; vieta il transito ai veicoli aventi sull'asse più caricato (solitamente quello posteriore) una massa superiore a quella indicata. Il segnale fa riferimento alla massa effettiva al mo- mento del transito (e non alla massa complessiva a pieno carico indicata sulla carta di circolazione); consente il transito di autocarri aventi massa per asse",
+    "page": 23,
+    "shape": "circolare",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "DIVIETO",
+    "categoryName": "Segnali di Divieto",
+    "name": "PASSO CARRABILE",
+    "description": "Indica la zona per l'accesso dei veicoli alle proprietà laterali alla strada (sbocco di un passo carrabile, cancello, stradella privata, ecc.). Vieta la sosta nel luogo dove è posto 24 ore su 24, mentre consente la fermata purché il veicolo non sia d'intralcio. SOSTA CONSENTITA A PARTICOLARI CATEGORIE È un segnale composito che consente la sosta e il parcheggio ad una particolare categoria di veicoli (in questo caso ai veicoli al servizio di persone invalide muni- te dell'apposito contrassegno);",
+    "page": 23,
+    "shape": "circolare",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "DIVIETO",
+    "categoryName": "Segnali di Divieto",
+    "name": "REGOLAZIONE FLESSIBILE DELLA SOSTA IN CENTRO ABITATO",
+    "description": "È un segnale composito che consente la sosta o il parcheggio in alcune ore (dalle ore 9 alle 17 e dalle ore 20 alle 7) e la vieta in altre (dalle ore 7 alle 9 e dalle 17 alle 20); rappresenta perciò una regolazione della sosta; non è necessario espor- re il disco orario (in quanto gli orari sono riportati sul pannello); la fermata è consentita in tutte le 24 ore. DIVIETO DI FERMATA Vieta, sia di giorno che di notte, la sosta e la fermata o comunque qualsiasi vo- lontaria temporanea sospensione d",
+    "page": 24,
+    "shape": "circolare",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "DIVIETO",
+    "categoryName": "Segnali di Divieto",
+    "name": "PARCHEGGIO",
+    "description": "Indica un parcheggio autorizzato, cioè un'area attrezzata ed organizzata per so- stare per tempo indeterminato (24 ore su 24), salvo diversa indicazione (e non una zona di sosta con i limiti orari dei centri urbani). Può essere integrato con un pannello indicante: la distanza (fig. 121); l'orario (fig. 123) e le tariffe; la limita- zione nel tempo (fig. 124 e fig. 125); le categorie di veicoli per le quali l'area di parcheggio è esclusa (fig. 127) o è riservata (fig. 126); la disposizione dei ve",
+    "page": 24,
+    "shape": "circolare",
+    "colorScheme": "fondo bianco, bordo rosso, simbolo nero",
+    "imageFile": null
+  },
+  {
+    "category": "OBBLIGO",
+    "categoryName": "Segnali di Obbligo",
+    "name": "parte, a specifiche categorie di utenti (pedoni, biciclette o quadrupedi).",
+    "description": "Sono circolari e hanno tutti colore blu con disegni bianchi, ad eccezione dei segnali che obbligano a fermarsi che assomigliano ai segnali di divieto. DIREZIONE OBBLIGATORIA DIRITTO È un segnale di direzione obbligatoria che indica l'unica direzione consentita; si trova nella vicinanza di un incrocio (sia su strade a senso unico che a doppio senso) ed obbliga a proseguire soltanto diritto, vieta pertanto di svoltare a de- stra e a sinistra. Non esclude la possibilità che possono venire veicoli d",
+    "page": 26,
+    "shape": "circolare",
+    "colorScheme": "fondo blu, simbolo bianco",
+    "imageFile": null
+  },
+  {
+    "category": "OBBLIGO",
+    "categoryName": "Segnali di Obbligo",
+    "name": "cessario svoltare abbandonando la strada di provenienza).",
+    "description": "DIREZIONE OBBLIGATORIA A DESTRA È un segnale di direzione obbligatoria che indica l'unica direzione consentita; si trova nella vicinanza di un incrocio (sia su strade a senso unico che a doppio senso) ed obbliga a svoltare soltanto a destra, vieta pertanto di proseguire dirit- to e di svoltare a sinistra. È sbagliato dire che il segnale indica una curva o un passaggio obbligatorio (il passaggio obbligatorio, fig. 102, presuppone la presen- za di un ostacolo da cui occorre spostarsi e non di un i",
+    "page": 26,
+    "shape": "circolare",
+    "colorScheme": "fondo blu, simbolo bianco",
+    "imageFile": null
+  },
+  {
+    "category": "OBBLIGO",
+    "categoryName": "Segnali di Obbligo",
+    "name": "starsi e non di un incrocio ove invece è necessario svoltare abbandonando la",
+    "description": "strada di provenienza).",
+    "page": 26,
+    "shape": "circolare",
+    "colorScheme": "fondo blu, simbolo bianco",
+    "imageFile": null
+  },
+  {
+    "category": "OBBLIGO",
+    "categoryName": "Segnali di Obbligo",
+    "name": "PREAVVISO DI DEVIAZIONE OBBLIGATORIA PER AUTOCARRI IN TRANSITO",
+    "description": "Il segnale preavvisa un percorso obbligatorio (deviazione a destra) per la cate- goria di veicoli rappresentata in figura (autocarri di massa superiore a 3,5 t.); preavvisa quindi un divieto a proseguire diritto e a svoltare a sinistra per i veicoli indicati in figura. È sbagliato dire che il segnale indica un itinerario preferenziale (facoltativo), o una direzione consigliata, o che vale per tutti gli autocarri (si rife- risce invece solo agli autocarri che superano 3,5 t.). PREAVVISO DI DIREZI",
+    "page": 27,
+    "shape": "circolare",
+    "colorScheme": "fondo blu, simbolo bianco",
+    "imageFile": null
+  },
+  {
+    "category": "OBBLIGO",
+    "categoryName": "Segnali di Obbligo",
+    "name": "DIREZIONI CONSENTITE DESTRA E SINISTRA",
+    "description": "Indica le uniche direzioni consentite; si trova nella vicinanza di un incrocio (sia su strade a senso unico che a doppio senso) ed obbliga a svoltare a destra ovve- ro (oppure) a sinistra, vieta pertanto di proseguire diritto, di svoltare unicamente a destra o unicamente a sinistra. È sbagliato dire che il segnale indica l'inizio del- la circolazione per file parallele (disporsi su due file), una biforcazione (incrocio) pericoloso o un passaggio consentito a destra e sinistra (il passaggio, fig.",
+    "page": 27,
+    "shape": "circolare",
+    "colorScheme": "fondo blu, simbolo bianco",
+    "imageFile": null
+  },
+  {
+    "category": "OBBLIGO",
+    "categoryName": "Segnali di Obbligo",
+    "name": "pericoloso, un semaforo o un passaggio consentito (il passaggio presuppone la",
+    "description": "presenza di un ostacolo da aggirare spostandosi e non di un incrocio ove invece è necessario svoltare abbandonando la strada di provenienza). PASSAGGIO OBBLIGATORIO A SINISTRA Obbliga i conducenti a passare a sinistra di un ostacolo (cantiere stradale, salva- gente, spartitraffico, isola di traffico). Il segnale significa che non è consentito superare l'ostacolo a destra (ma di passare a sinistra, lasciando l'ostacolo a de- stra). È sbagliato dire che il segnale obbliga a svoltare (fig. 94; la s",
+    "page": 27,
+    "shape": "circolare",
+    "colorScheme": "fondo blu, simbolo bianco",
+    "imageFile": null
+  },
+  {
+    "category": "OBBLIGO",
+    "categoryName": "Segnali di Obbligo",
+    "name": "PASSAGGIO OBBLIGATORIO A DESTRA",
+    "description": "Obbliga i conducenti a passare a destra di un ostacolo (cantiere stradale, salva- gente, spartitraffico, isola di traffico). Il segnale significa che non è consentito superare l'ostacolo a sinistra (ma di passare a destra, lasciando l'ostacolo a sini- stra). È sbagliato dire che il segnale obbliga a svoltare (fig. 95; la svolta presup- pone la presenza di un incrocio ove bisogna abbandonare la strada di provenien- za). PASSAGGI CONSENTITI Indica al conducente gli unici passaggi consentiti; conse",
+    "page": 28,
+    "shape": "circolare",
+    "colorScheme": "fondo blu, simbolo bianco",
+    "imageFile": null
+  },
+  {
+    "category": "OBBLIGO",
+    "categoryName": "Segnali di Obbligo",
+    "name": "ROTATORIA",
+    "description": "È un segnale di prescrizione che indica la presenza di un incrocio nel quale la cir- colazione è regolata a rotatoria ed obbliga perciò i conducenti a circolare secon- do il verso indicato dalle frecce. Può essere posto subito prima dello sbocco su una piazza o su un'area dove è prescritta la circolazione rotatoria. Sulle strade extraurbane è preceduto dal segnale triangolare di preavviso (fig. 29). È sbaglia- to dire che il segnale è collocato su colonnina luminosa posta al centro dell'incro- c",
+    "page": 28,
+    "shape": "circolare",
+    "colorScheme": "fondo blu, simbolo bianco",
+    "imageFile": null
+  },
+  {
+    "category": "OBBLIGO",
+    "categoryName": "Segnali di Obbligo",
+    "name": "se posto in autostrada non si può superare la velocità di 130 Km/h).",
+    "description": "CATENE DA NEVE OBBLIGATORIE Obbliga, subito dopo il segnale (e non dal prossimo chilometro), a montare le catene (non basta averle a bordo) sulle ruote motrici (anteriori o posteriori, a seconda del tipo di veicolo) o i pneumatici da neve e vieta il transito ai veicoli che ne sono sprovvisti. Il segnale si trova su strade innevate o ghiacciate ove occorre procedere con particolare prudenza. È sbagliato dire che è vietata la cir- colazione ai veicoli muniti di pneumatici con battistrada inferiore",
+    "page": 28,
+    "shape": "circolare",
+    "colorScheme": "fondo blu, simbolo bianco",
+    "imageFile": null
+  },
+  {
+    "category": "OBBLIGO",
+    "categoryName": "Segnali di Obbligo",
+    "name": "PERCORSO PEDONALE",
+    "description": "Indica un percorso, un viale o un'area destinati al transito dei pedoni. È sbagliato dire che il segnale indica un attraversamento pedonale (figg. 15, 218) oppure un percorso pedonale e ciclabile (figg. 112, 113). FINE DEL PERCORSO PEDONALE Indica la fine del percorso, del viale o dell'area destinati al transito dei pedoni (e non la fine dell'area esclusa al transito di pedoni o dell'attraversamento pedona- le). Anche se il segnale indica la fine di una prescrizione, non vieta il transito ai ped",
+    "page": 29,
+    "shape": "circolare",
+    "colorScheme": "fondo blu, simbolo bianco",
+    "imageFile": null
+  },
+  {
+    "category": "OBBLIGO",
+    "categoryName": "Segnali di Obbligo",
+    "name": "FINE PISTA CICLABILE",
+    "description": "Indica la fine del percorso, del viale o dell'area riservati esclusivamente alle bici- clette (e non la fine dell'area esclusa al transito delle biciclette o dell'attraversa- mento ciclabile). Anche se il segnale indica la fine di una prescrizione, non vieta il transito ai velocipedi (biciclette), infatti, dopo il segnale, possono continuare a transitare le biciclette, insieme a tutti gli altri utenti della strada (veicoli, animali e pedoni). PISTA CICLABILE CONTIGUA (ACCANTO) AL MARCIAPIEDE Ind",
+    "page": 29,
+    "shape": "circolare",
+    "colorScheme": "fondo blu, simbolo bianco",
+    "imageFile": null
+  },
+  {
+    "category": "OBBLIGO",
+    "categoryName": "Segnali di Obbligo",
+    "name": "sbagliato dire che il segnale indica la fine dell'area riservata promiscuamente",
+    "description": "(insieme) a pedoni e biciclette. PERCORSO UNICO PEDONALE E CICLABILE Indica l'inizio o il proseguimento (se integrato con l'apposito pannello \"continua- zione\" fig. 129) di un percorso pedonale e ciclabile, cioè una pista, un itinerario, un viale, un'area, una corsia riservati alla circolazione promiscua (insieme) di pedoni e di biciclette. È vietata la circolazione dei veicoli a motore. È sbagliato dire che il segnale indica un viale pedonale a fianco e parallelo ad un percorso per ciclisti.",
+    "page": 29,
+    "shape": "circolare",
+    "colorScheme": "fondo blu, simbolo bianco",
+    "imageFile": null
+  },
+  {
+    "category": "OBBLIGO",
+    "categoryName": "Segnali di Obbligo",
+    "name": "FINE DEL PERCORSO PEDONALE E CICLABILE",
+    "description": "Indica la fine di un percorso pedonale e ciclabile, cioè la fine di una pista, un iti- nerario, un viale, un'area, una corsia riservati alla circolazione promiscua (insie- me) di pedoni e di biciclette. È consentito il transito ai pedoni e ai velocipedi (bi- ciclette) anche dopo il segnale. È sbagliato dire che il segnale indica la fine di un viale pedonale a fianco e parallelo ad un percorso per ciclisti. PERCORSO RISERVATO AI QUADRUPEDI DA SOMA E DA SELLA Indica un percorso o passaggio riserva",
+    "page": 30,
+    "shape": "circolare",
+    "colorScheme": "fondo blu, simbolo bianco",
+    "imageFile": null
+  },
+  {
+    "category": "OBBLIGO",
+    "categoryName": "Segnali di Obbligo",
+    "name": "ALT-DOGANA",
+    "description": "Segnala un varco doganale presso la frontiera con un paese extracomunitario, cioè non facente parte della comunità europea (CEE). Obbliga a fermarsi per il controllo doganale da parte degli agenti di dogana (anche se non si hanno og- getti o merci da dichiarare). È sbagliato dire che il segnale indica la presenza di un commissariato di polizia di frontiera. CONFINE DI STATO TRA PAESI DELLA COMUNITÀ EUROPEA Indica un valico di confine tra l'Italia ed uno Stato membro della CEE (Paese a- derente a",
+    "page": 30,
+    "shape": "circolare",
+    "colorScheme": "fondo blu, simbolo bianco",
+    "imageFile": null
+  },
+  {
+    "category": "OBBLIGO",
+    "categoryName": "Segnali di Obbligo",
+    "name": "ALT-POLIZIA",
+    "description": "È un segnale mobile che viene posizionato nella vicinanza di un posto di blocco istituito da organi di polizia e ripetuto nel punto di arresto. Bisogna obbligato- riamente fermarsi anche se non viene mostrata la \"paletta\" (quindi non solo in caso di segnalazione da parte degli agenti). È sbagliato dire che bisogna dare la precedenza ai mezzi della polizia oppure che bisogna fermarsi al confine di Sta- to, al varco doganale o alla stazione autostradale.",
+    "page": 30,
+    "shape": "circolare",
+    "colorScheme": "fondo blu, simbolo bianco",
+    "imageFile": null
+  },
+  {
+    "category": "OBBLIGO",
+    "categoryName": "Segnali di Obbligo",
+    "name": "ALT-STAZIONE",
+    "description": "Presegnala l'obbligo di arrestarsi presso gli accessi autostradali controllati (sta- zioni autostradali o caselli) per le operazioni di pagamento del pedaggio. È sba- gliato dire che il segnale indica la vicinanza di una stazione ferroviaria, un pontile d'imbarco di navi traghetto o un posto di blocco.",
+    "page": 31,
+    "shape": "circolare",
+    "colorScheme": "fondo blu, simbolo bianco",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "Verde: nelle autostrade o nelle strade che vi conducono (Esempio: fig. 230).",
+    "description": "• Blu: nelle strade extraurbane o nelle strade che vi conducono (Esempio: fig. 194). • Bianco: nelle strade urbane (Esempio: fig. 174). • Giallo: nei segnali temporanei per cantieri stradali (Esempio: fig. 283). • Marrone: per località di interesse turistico, storico, culturale, ecologico, ecc. (Esem- pio: fig. 217). • Nero: per stabilimenti industriali (Non ci sono esempi nei quiz). • Arancio: per i segnali che indicano la fermata dello scuolabus (fig. 219) e un posteg- gio per taxi (fig. 272).",
+    "page": 32,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "SENSO UNICO FRONTALE",
+    "description": "Indica l'inizio di una strada a senso unico e quindi un senso unico frontale. Indica che la strada può essere percorsa solo nel senso indicato dal segnale e che dal senso opposto è vietato l'accesso, mentre è ammesso svoltare a destra o a sini- stra. È sbagliato dire che il segnale indica l'inizio o la fine di un senso unico al- ternato o che si ha la precedenza rispetto a chi viene in senso contrario. PREAVVISO DI DIRAMAZIONE URBANA È un segnale con funzione di preavviso di diramazione (incroci",
+    "page": 32,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "strada urbana a senso unico, che è posto sempre su strade urbane a due o più",
+    "description": "corsie per senso di marcia o che preavvisa la presenza di più incroci urbani rav- vicinati (a breve distanza).",
+    "page": 32,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "SEGNALE DI PREAVVISO DI INTERSEZIONI RAVVICINATE URBANE",
+    "description": "Indica la presenza di due incroci successivi ravvicinati (a breve distanza): al pri- mo incrocio è vietato svoltare a sinistra (per la presenza del segnale \"Senso Vie- tato\") e si svolta a destra per via Gemona; al secondo incrocio (in fondo) si svol- ta a destra per il centro della città e per Trieste mentre si svolta a sinistra per l'ospedale o per l'Austria. È sbagliato dire che il segnale serve per preselezionare il traffico (non è un segnale di preselezione, fig. 172, ma di preavviso), che ",
+    "page": 33,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "SEGNALE DI PREAVVISO DI INTERSEZIONE URBANA, CON DIVIETO DI TRANSI-",
+    "description": "TO PER UNA CATEGORIA DI VEICOLI SU UN RAMO DELL'INTERSEZIONE È un preavviso di incrocio urbano con limitazione di transito; preavvisa una limi- tazione di transito sulla strada diretta a Pescara. Vieta agli autocarri di massa superiore a 3,5 t. di proseguire diritto per il centro di Avezzano (quindi non vale per tutti gli autocarri); consente agli autobus e alle autovetture di continuare di- ritto; preavvisa di svoltare a sinistra all'incrocio urbano per raggiungere l'auto- strada Roma-L'Aquila.",
+    "page": 33,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "PREAVVISO DI DIRAMAZIONE AUTOSTRADALE",
+    "description": "È un segnale con funzione di preavviso di diramazione che consente la scelta preventiva della direzione da seguire. È un segnale di preavviso autostradale che indica due determinate destinazioni; si deve proseguire diritto per andare a Bo- logna e svoltare a sinistra per l'aeroporto di Linate. SEGNALE DI PRESELEZIONE EXTRAURBANO È un segnale di preselezione su strada extraurbana suddivisa in due corsie; pre- avvisa una zona di preselezione con destinazioni diverse; indica le destinazioni delle c",
+    "page": 33,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "SEGNALE DI PRESELEZIONE URBANO",
+    "description": "Viene posto in sostituzione del segnale di preavviso di incrocio e indica una pre- selezione di canalizzazione urbana; nelle strade urbane a più corsie consente di predisporsi nelle corsie di canalizzazione (fig. 574); consente la scelta preventiva della corsia da occupare in relazione alla propria destinazione. Indica ai condu- centi diretti al centro della città di occupare la corsia di destra, ai conducenti di- retti a Terni di predisporsi nella corsia di sinistra. PROGRESSIVA DISTANZIOMETRIC",
+    "page": 34,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "gnala in autostrada le progressive diramazioni.",
+    "description": "INIZIO CENTRO ABITATO Indica l'inizio di un centro abitato e quindi identifica la località raggiunta; è posto all'inizio del centro abitato lungo tutte le strade d'ingresso alla località segnalata. Ha valore per segnalare l'inizio del limite massimo di velocità di 50 km/h e per segnalare l'inizio del divieto di usare segnalazioni acustiche. Barrato trasversal- mente in rosso indica la fine del centro abitato (fig. 183). È sbagliato dire che il segnale indica i confini territoriali della provinci",
+    "page": 34,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "SEGNALE DI CONFERMA AUTOSTRADALE",
+    "description": "Posto su un'autostrada, riporta le località con le relative distanze chilometriche in ordine di raggiungimento lungo l'itinerario. Se il colore di fondo è blu, indica che si percorre una strada extraurbana. È sbagliato dire che le località sono rag- giungibili (tutte) dal prossimo casello d'uscita, o che preavvisa diramazioni auto- stradali con le relative distanze chilometriche (il segnale non è di diramazione fig. 173, ma di conferma autostradale); così come, in autostrada, non indica i chilom",
+    "page": 35,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "SEGNALE DI IDENTIFICAZIONE STRADA STATALE",
+    "description": "Il segnale identifica il tipo di strada percorsa. In questo caso, indica che la strada su cui viaggiamo è una strada statale e, precisamente, la strada statale n. 2. Può integrare un segnale di direzione (fig. 198). È sbagliato dire che il segnale indica il numero di una strada di scorrimento o la fine di una strada statale. SEGNALE DI IDENTIFICAZIONE STRADA COMUNALE Identifica il tipo di strada percorsa (in questo caso, la strada comunale n. 19) e può quindi trovarsi in un tratto di strada che ",
+    "page": 35,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "ZONA A TRAFFICO LIMITATO",
+    "description": "Indica l'inizio di un'area in cui l'accesso e la circolazione dei veicoli possono esse- re limitate nel tempo e/o a particolari categorie di veicoli. Nel pannello integrati- vo (aggiuntivo) sono indicate le limitazioni (orarie) od eccezioni (categorie auto- rizzate alla circolazione). In questo caso è consentito il transito solo ai veicoli di persone invalide, a Polizia, ambulanza e Vigili del Fuoco (se in servizio urgente di emergenza) e ai veicoli per il carico e lo scarico merci (solo in dete",
+    "page": 36,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "NEVE)",
+    "description": "Presegnala lo stato temporaneo della transitabilità invernale su strade di monta- gna ed è impiegato quando è necessario imporre limitazioni di transito sulla strada. Presegnala pertanto limitazioni di percorribilità sull'itinerario indicato, cioè che la strada si può percorrere solo con catene montate o con pneumatici da neve. È posto all'inizio ed alle intersezioni (incroci) lungo il percorso in salita ed indica che è possibile raggiungere il passo dello Stelvio. TRANSITABILITÀ (TRATTO TERMINA",
+    "page": 36,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "INVERSIONE DI MARCIA",
+    "description": "Indica la presenza di una struttura (cavalcavia o sottopassaggio) che consente di invertire il senso di marcia e tornare indietro su strada a carreggiate separate. Se posto sulle autostrade deve essere a fondo verde. È sbagliato dire che il se- gnale indica l'inizio di una strada extraurbana principale (fig. 194), un itinerario preferenziale (una strada alternativa o diversa per raggiungere una determinata località), che si riferisce solo ai veicoli a motore (si riferisce a tutti i veicoli, com-",
+    "page": 36,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "PRONTO SOCCORSO",
+    "description": "È un segnale di localizzazione situato in corrispondenza di un posto di primo soc- corso sanitario: indica l'ingresso o la direzione per entrare nel pronto soccorso. È sbagliato dire che il segnale indica una rimessa (garage) per autoambulanze o un posto di pronto intervento (con il termine generico \"pronto intervento\" non si intende il pronto intervento medico, ma i Carabinieri, la Polizia, ecc.).",
+    "page": 37,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "OSPEDALE",
+    "description": "È un segnale di localizzazione posto in corrispondenza della sede di un ospedale: indica l'ingresso o la direzione da seguire per entrarvi. SEGNALE DI LOCALIZZAZIONE TERRITORIALE (NOME FIUME) Indica il nome del fiume in vicinanza del ponte che lo attraversa. In questo caso segnala che siamo in prossimità del fiume Arno. È sbagliato dire che il segnale indica un corso d'acqua soggetto a straripamento (quindi un luogo soggetto a inondazione, fig. 135) o che il fiume non è protetto da argini. PREAV",
+    "page": 37,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "ATTRAVERSAMENTO CICLABILE",
+    "description": "Indica l'attraversamento della carreggiata da parte di una pista ciclabile. Il se- gnale viene posto direttamente sulle strisce di attraversamento ciclabile (figg. 520, 521) e sulle strade extraurbane viene preceduto, 150 metri prima, dal se- gnale triangolare di preavviso (fig. 16). Comporta di moderare la velocità perché possiamo trovare ciclisti che attraversano la carreggiata. È sbagliato dire che il segnale indica l'inizio di una pista ciclabile (fig. 110), una pista ciclabile vicino al mar",
+    "page": 37,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "SCUOLABUS",
+    "description": "Posto sul bordo del marciapiede indica la fermata di uno scuolabus; posto all'e- sterno di un autobus segnala che esso è adibito al trasporto di scolari. È sbaglia- to dire che il segnale indica la presenza di una scuola, di parchi giochi per bam- bini o giardini pubblici (fig. 25).",
+    "page": 37,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "FERMATA AUTOBUS",
+    "description": "Indica i punti di fermata degli autobus di pubblico trasporto extraurbani, quindi il luogo dove attendere tali autobus; può essere posto in corrispondenza di apposi- ta piazzola di fermata. Lungo le strade urbane indica fermate di autobus di linee extraurbane (cioè la fermata di un autobus che effettua un servizio di linea fuori città). Può essere dotato di un pannello quadrato per informazioni integrative (ad esempio: l'indicazione degli orari degli autobus extraurbani). Non può essere posto in",
+    "page": 38,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "S.O.S.",
+    "description": "Localizza un apparecchio o un dispositivo di chiamata stradale per soccorso e as- sistenza che funziona 24 ore su 24. È sbagliato dire che il segnale indica una po- stazione mobile di soccorso per infortunati. STRADA SENZA USCITA È posto all'inizio di una strada senza uscita per i veicoli (compresi i motocicli); è comunque consentito il transito di tutti i veicoli, ricordando però che la strada è senza sbocco per i veicoli stessi, quindi per uscire bisogna fare retromarcia o in- versione di marc",
+    "page": 38,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "curve pericolose e può essere integrato con pannello indicante la lunghezza del",
+    "description": "tratto interessato (fig. 122). Se barrato in rosso indica la fine della sua validità, mentre deve essere a fondo verde se installato su un'autostrada. Non può esse- re abbinato con il pannello integrativo di \"Corsia\" (fig. 142) per avere un'applica- zione limitata ad una o più corsie della carreggiata. È sbagliato dire che il segna- le indica un limite minimo di velocità (fig. 105) o che vieta la circolazione ai vei- coli che sviluppano una velocità massima inferiore a 60 km/h.",
+    "page": 38,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "STRADA RISERVATA AI VEICOLI A MOTORE",
+    "description": "Indica l'inizio di una strada (e non di una corsia) riservata a tutti i veicoli a mo- tore (autovetture, motocicli, quadricicli, autotreni, ecc.), mentre vieta il transito ai veicoli senza motore (biciclette, carretti, ecc.), quindi sostituisce i segnali di divieto riferiti ai veicoli senza motore. Se barrato in rosso indica la fine della sua validità. È sbagliato dire che vieta la marcia per file parallele o che è un segnale di prescrizione (è invece un segnale di indicazione; quelli di prescri",
+    "page": 39,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "PONTE",
+    "description": "Può indicare l'inizio di un cavalcavia, di un ponte o di un viadotto. Può essere in- tegrato da pannello che ne indica la lunghezza (fig. 122). È sbagliato dire che il segnale prescrive il divieto di sorpasso, che indica l'inizio di una galleria (fig. 230) o che si sta per transitare sotto un ponte. SVOLTA A SINISTRA INDIRETTA Indica che al prossimo incrocio non è possibile svoltare a sinistra, pertanto sug- gerisce, ai conducenti che intendono svoltare a sinistra, l'itinerario possibile per pot",
+    "page": 39,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "di un posto di primo intervento o di un'officina per autoriparazioni.",
+    "description": "USO CORSIE È un segnale di indicazione installato su strade extraurbane a senso unico con due corsie ed indica come utilizzare le singole corsie di una carreggiata: consen- te la circolazione dei motocicli e delle autovetture su ambedue le corsie, indica che la corsia di sinistra è vietata agli autocarri che superano la massa a pieno carico di 3,5 t.. È sbagliato dire che il segnale non consente il transito ai veicoli di massa totale superiore a 3,5 t. o la manovra di sorpasso a tutti i veicoli ",
+    "page": 39,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "USO CORSIE",
+    "description": "Indica le velocità minime obbligatorie su determinate corsie, obbligando i veicoli che non raggiungono le velocità indicate a spostarsi sulle corsie più a destra. Ad esempio, consente ad un veicolo che marcia a 80 km/h di percorrere la corsia centrale o quella a destra, ma non quella a sinistra; è posto su autostrade; se di colore blu può essere posto su una strada extraurbana principale. È sbagliato di- re che il segnale indica la velocità massima su ciascuna corsia (indica invece la velocità m",
+    "page": 40,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "VARIAZIONE CORSIE DISPONIBILI (IN AUMENTO)",
+    "description": "Indica variazione del numero delle corsie disponibili nel senso di marcia; indica un aumento da una a due corsie. È posto su strade extraurbane. Se integrativo con il pannello di \"distanza\" (fig. 121), diventa un segnale di preavviso. È sba- gliato dire che il segnale preavvisa l'obbligo di svoltare a destra o di spostarsi in ogni caso sulla destra, che presegnala una corsia di decelerazione posta sulla destra, che consente il sorpasso solo sulla destra o che indica l'approssimarsi di un cavalca",
+    "page": 40,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "ASSISTENZA MECCANICA",
+    "description": "Indica un'officina per assistenza meccanica, cioè la possibilità di far riparare il proprio veicolo, lungo una strada extraurbana. Pertanto a breve distanza è pos- sibile trovare un'officina di riparazione veicoli. È sbagliato dire che il segnale in- dica uno stabilimento meccanico nelle vicinanze (cioè una fabbrica dove costrui- scono pezzi meccanici), un'area di sosta da utilizzare per riparare il proprio vei- colo (esiste invece un locale adibito ad officina) o un self-service di riparazione ",
+    "page": 41,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "TELEFONO",
+    "description": "Indica che siamo in prossimità di un apparecchio telefonico pubblico a disposi- zione degli automobilisti, collocato a breve distanza su strade extraurbane, quin- di la possibilità di telefonare da un telefono pubblico. È sbagliato dire che il se- gnale indica un posto di assistenza telefonica (ad esempio: il servizio per la se- gnalazione dei guasti alla linea telefonica) o la vicinanza di una centrale telefoni- ca (la centrale non è un apparecchio da cui poter telefonare).",
+    "page": 41,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "RIFORNIMENTO",
+    "description": "Indica che nelle vicinanze vi è un posto di distribuzione carburante (un posto o una stazione di rifornimento, una pompa di benzina o un distributore di carbu- rante); indica la possibilità di rifornimento carburante a breve distanza. È sba- gliato dire che nelle vicinanze vi è un posto di rifornimento per autoveicoli in servizio pubblico; si tratta infatti di un distributore di carburante per tutti i veico- li. DISTRIBUTORE CARBURANTE Indica che nelle vicinanze c'è una stazione di rifornimento,",
+    "page": 41,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "CAMPEGGIO",
+    "description": "Indica la vicinanza di una struttura (zona, area, terreno) attrezzata ed autorizza- ta per campeggio con tende o per la sosta di caravan (roulotte) ed autocaravan (camper). È sbagliato dire che il segnale indica una strada riservata ai caravan e ai veicoli da campeggio o una zona turistica e panoramica. AUTO AL SEGUITO Si trova nelle vicinanze di una stazione ferroviaria ed indica l'accesso per le auto da caricare su treno con vagone letto o cuccette (per usufruire del servizio di trasporto \"aut",
+    "page": 41,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "INDICAZIONE",
+    "categoryName": "Segnali di Indicazione",
+    "name": "AREA ATTREZZATA CON IMPIANTI DI SCARICO",
+    "description": "Indica un'area attrezzata per la sosta ed il parcheggio di autocaravan (camper) che interessa tutti i veicoli dotati di impianti igienico-sanitari (autobus, camper, roulotte). Tale area è attrezzata con impianti di scarico atti a raccogliere le ac- que delle autocaravan. Il segnale indica pertanto impianti che consentono lo sca- rico dei residui organici e delle acque chiare e luride (sporche). Se di colore ver- de è installato in un'area di servizio autostradale. È sbagliato dire che il segnale",
+    "page": 42,
+    "shape": "quadrangolare (rettangolo o quadrato)",
+    "colorScheme": "fondo varia (verde, blu, bianco, marrone)",
+    "imageFile": null
+  },
+  {
+    "category": "TEMPORANEO",
+    "categoryName": "Segnali Temporanei e di Cantiere",
+    "name": "LAVORI",
+    "description": "Indica di moderare la velocità e, se occorre fermarsi, per non investire gli operai al lavoro sulla strada o eventuali depositi di materiali (sabbia, pietrisco) e mac- chinari. Il segnale può essere integrato con il pannello di \"Estesa\" (fig. 122). È sbagliato dire che obbliga a dare la precedenza ai veicoli che escono dal cantiere o agli addetti ai lavori. PREAVVISO DI SEMAFORO TEMPORANEO Preavvisa, sia su strade urbane che extraurbane, la successiva presenza di un semaforo temporaneo (ad esemp",
+    "page": 44,
+    "shape": "varia",
+    "colorScheme": "fondo giallo",
+    "imageFile": null
+  },
+  {
+    "category": "TEMPORANEO",
+    "categoryName": "Segnali Temporanei e di Cantiere",
+    "name": "DIREZIONE OBBLIGATORIA PER AUTOTRENI ED AUTOARTICOLATI",
+    "description": "È posto in prossimità di un cantiere stradale ed ha carattere temporaneo, per la- vori in corso; segnala direzione obbligatoria solo per particolari categorie di vei- coli (autotreni ed autoarticolati). È sbagliato dire che il segnale indica una dire- zione consigliata (facoltativa) o che vale per tutti i veicoli. PREAVVISO DI DEVIAZIONE È un preavviso di deviazione temporanea di itinerario. Procedendo verso Novara non si può proseguire diritto perché la strada è interrotta per lavori in corso. ",
+    "page": 44,
+    "shape": "varia",
+    "colorScheme": "fondo giallo",
+    "imageFile": null
+  },
+  {
+    "category": "TEMPORANEO",
+    "categoryName": "Segnali Temporanei e di Cantiere",
+    "name": "PREAVVISO DI DEVIAZIONE",
+    "description": "È installato in prossimità di un'intersezione (incrocio) che precede un cantiere stradale e indica una limitazione temporanea di transito lungo un tronco di stra- da. Vieta a tutti i veicoli (compresi gli autobus) di massa superiore a 7 t. diretti a Lucca di proseguire diritto e indica loro il percorso sostitutivo (alternativo). Tutti gli autoveicoli di massa a pieno carico inferiore o uguale a 7 t. possono prosegui- re su ambedue gli itinerari. È sbagliato dire che è vietato il sorpasso ai mezz",
+    "page": 45,
+    "shape": "varia",
+    "colorScheme": "fondo giallo",
+    "imageFile": null
+  },
+  {
+    "category": "COMPLEMENTARE",
+    "categoryName": "Segnali Complementari",
+    "name": "BARRIERE NORMALI",
+    "description": "Segnalano i limiti (bordi o confini) dei cantieri di lavoro in corso, delimitando frontalmente l'area di un cantiere stradale. Possono anche sostituire nei passaggi a livello le barriere mobili quando queste sono in avaria (guaste). Invitano i con- ducenti ad essere particolarmente prudenti, arrestandosi ove ricorra il caso. È sbagliato dire che vietano la sosta lungo i margini della strada dove sono poste.",
+    "page": 46,
+    "shape": "varia",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "COMPLEMENTARE",
+    "categoryName": "Segnali Complementari",
+    "name": "CONO",
+    "description": "Viene posto in presenza di lavori di breve durata, quando si verifica un incidente, per delimitare incanalamenti, deviazioni o separazione provvisoria dei sensi di marcia (ad esempio: quando vengono rifatte le strisce a terra). È sbagliato dire che si trova solo su strade extraurbane, in curva o che indica ostacoli permanen- ti sulla carreggiata. DELINEATORI NORMALI DI MARGINE PER STRADE A DOPPIO SENSO Sono segnali complementari utilizzati come indicatori normali di margine nelle strade a doppio",
+    "page": 46,
+    "shape": "varia",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "COMPLEMENTARE",
+    "categoryName": "Segnali Complementari",
+    "name": "DELINEATORI PER GALLERIE A SENSO UNICO",
+    "description": "Sono segnali complementari posti all'ingresso delle gallerie a senso unico ed uti- lizzati come indicatori di margine, obbligatori nelle gallerie non rettilinee (con curve). Si possono trovare anche in presenza di strettoie o deviazioni permanen- ti della carreggiata. È sbagliato dire che si trovano al centro della carreggiata, negli incroci a forma di \"T\", nelle strade di montagna con tornanti (curve perico- lose) o che vengono usati nelle gallerie per delimitare le corsie (servono invece nelle",
+    "page": 46,
+    "shape": "varia",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "COMPLEMENTARE",
+    "categoryName": "Segnali Complementari",
+    "name": "DELINEATORE PER STRADE DI MONTAGNA",
+    "description": "È un segnale complementare posto ai margini della carreggiata su strade di montagna soggette ad innevamento; è impiegato per rendere individuabile il tracciato stradale in condizioni di alto innevamento. È sbagliato dire che si trova al centro della carreggiata, negli incroci a forma di \"T\" o che viene usato per de- limitare le corsie (serve invece nelle strade di montagna a evidenziare i margini o bordi della carreggiata). DELINEATORE DI CURVA STRETTA O DI TORNANTE È usato, su strade extraurban",
+    "page": 47,
+    "shape": "varia",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "COMPLEMENTARE",
+    "categoryName": "Segnali Complementari",
+    "name": "cantieri stradali.",
+    "description": "DELINEATORE PER INTERSEZIONE (INCROCIO) A \"T\" Segnala un incrocio a forma di \"T\" ed è posto trasversalmente alla strada che si sta percorrendo. Ha punte di freccia orientate verso le direzioni possibili: indica quindi la necessità di svoltare a destra o a sinistra. Se di colore bianco e rosso si usa per segnalare deviazioni temporanee. È sbagliato dire che si trova 150 metri prima dell'incrocio (viene invece posto direttamente nella deviazione), che indica la presenza di ostacoli (gli ostacoli v",
+    "page": 47,
+    "shape": "varia",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "PANNELLO_INTEGRATIVO",
+    "categoryName": "Pannelli Integrativi",
+    "name": "DISTANZA",
+    "description": "Ciascuno dei pannelli integra (completa) il segnale sovrastante, indicando la di- stanza, espressa in metri o in chilometri, tra il segnale sotto cui è posto ed il punto di inizio del pericolo, della prescrizione o dell'indicazione. Posto sotto il se- gnale di \"Strettoia\" (fig. 19) indica la distanza dall'inizio della strettoia. È sba- gliato dire che è un pannello distanziometrico, fig. 13, (in quanto è un pannello integrativo) o che indica la lunghezza del tratto di strada pericoloso (come ad ",
+    "page": 48,
+    "shape": "rettangolare",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "PANNELLO_INTEGRATIVO",
+    "categoryName": "Pannelli Integrativi",
+    "name": "ESTESA",
+    "description": "Ciascuno dei pannelli indica la lunghezza, espressa in metri o in chilometri, del tratto stradale pericoloso o nel quale si applica la prescrizione; integra quindi l'indicazione di pericolo o la prescrizione del segnale soprastante, indicandone l'inizio e precisandone l'estensione (cioè la lunghezza). Se posto sotto il segnale di \"Strettoia\" (fig. 19) indica la lunghezza del tratto di strada con strettoia; sotto il segnale di \"Doppia Curva\" (fig. 6), indica la lunghezza di un tratto di strada co",
+    "page": 48,
+    "shape": "rettangolare",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "PANNELLO_INTEGRATIVO",
+    "categoryName": "Pannelli Integrativi",
+    "name": "FASCE ORARIE DEI GIORNI LAVORATIVI",
+    "description": "Indica la fascia oraria di validità del segnale, limitata ai giorni lavorativi, cioè che la prescrizione è limitata nei giorni lavorativi alla fascia oraria indicata. Posto sotto il segnale \"Divieto di Transito\" (fig. 54) indica che la prescrizione vale nei giorni lavorativi; posto sotto il segnale \"Divieto di Sosta\" (fig. 84) indica che la prescrizione non vale nei giorni festivi (in quanto vale nei giorni lavorativi); po- sto sotto il segnale \"Parcheggio\" (fig. 86) ne indica l'orario e la limi",
+    "page": 48,
+    "shape": "rettangolare",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "PANNELLO_INTEGRATIVO",
+    "categoryName": "Pannelli Integrativi",
+    "name": "LIMITAZIONE",
+    "description": "Indica che la validità del segnale è limitata solo al veicolo raffigurato; può inte- grare un segnale di obbligo o di divieto (ma non integra segnali di pericolo o quello di località, fig. 207). Posto sotto il segnale \"Divieto di Sosta\" (fig. 84), \"Senso Vietato\" (fig. 55) o sotto quello \"Divieto di Transito\" (fig. 54) indica che la sosta o l'accesso sono vietati solo agli autoarticolati e che invece gli altri vei- coli possono sostare o transitare; mentre se posto sotto il segnale di \"Parcheg- ",
+    "page": 49,
+    "shape": "rettangolare",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "PANNELLO_INTEGRATIVO",
+    "categoryName": "Pannelli Integrativi",
+    "name": "ECCEZIONE",
+    "description": "Indica una eccezione, cioè che la validità del segnale non è riferita al veicolo raf- figurato; può integrare un segnale di obbligo o di divieto. Posto sotto il segnale \"Divieto di Sosta\" (fig. 84), \"Senso Vietato\" (fig. 55) o sotto quello \"Divieto di Transito\" (fig. 54) indica che il divieto di sosta o di accesso è riferito a tutti i vei- coli, tranne agli autobus, che invece possono liberamente sostare o transitare; mentre se posto sotto il segnale di \"Parcheggio\" (fig. 86) indica che il dirit",
+    "page": 49,
+    "shape": "rettangolare",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "PANNELLO_INTEGRATIVO",
+    "categoryName": "Pannelli Integrativi",
+    "name": "INIZIO",
+    "description": "Indica il punto di inizio del pericolo, della prescrizione o dell'indicazione. Ad e- sempio, può integrare i segnali \"Caduta massi\" (fig. 32), \"Materiale Instabile sul- la Strada\" (fig. 31), \"Divieto di Sosta\" (fig. 84), \"Parcheggio\" (fig. 86), per indi- care il punto di inizio di validità del segnale cui è applicato. Sotto il segnale \"Per- corso Pedonale\" (fig. 108) indica l'inizio del viale riservato ai pedoni e quindi che da quel punto non è consentito il transito ai veicoli. È sbagliato dire",
+    "page": 49,
+    "shape": "rettangolare",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "PANNELLO_INTEGRATIVO",
+    "categoryName": "Pannelli Integrativi",
+    "name": "CONTINUAZIONE",
+    "description": "Indica che il pericolo, la prescrizione o l'indicazione sussistono (continuano a va- lere) sia prima che dopo il segnale. Ad esempio, può integrare i segnali \"Divieto di Sosta\" (fig. 84), \"Divieto di Fermata\" (fig. 85), \"Divieto di Sorpasso\" (fig. 56), \"Limite Massimo di Velocità\" (fig. 58), \"Doppio Senso di Circolazione\" (fig. 28), \"Strada Sdrucciolevole\" (fig. 24), per indicare la continuazione del segnale sotto il quale è applicato. È sbagliato dire che il pannello si può trovare sotto il seg",
+    "page": 49,
+    "shape": "rettangolare",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "PANNELLO_INTEGRATIVO",
+    "categoryName": "Pannelli Integrativi",
+    "name": "FINE",
+    "description": "Indica il termine (quindi la cessazione) del pericolo, della prescrizione o dell'indi- cazione. Ad esempio, può integrare i segnali \"Strada Deformata\" (fig. 1), \"Dop- pia Curva\" (fig. 6), \"Strada Sdrucciolevole\" (fig. 24), \"Lavori in Corso\" (fig. 275), \"Divieto di Sosta\" (fig. 84), \"Divieto di Fermata\" (fig. 85), per segnalare il punto dove finisce la validità del segnale sotto il quale è applicato.",
+    "page": 49,
+    "shape": "rettangolare",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "PANNELLO_INTEGRATIVO",
+    "categoryName": "Pannelli Integrativi",
+    "name": "SEGNALE DI CORSIA",
+    "description": "Indica la corsia alla quale il segnale sovrastante si riferisce, limitando ad essa la validità del segnale stesso. Posto in alto sulla carreggiata può indicare la corsia da seguire per raggiungere la località indicata o la direzione di un particolare iti- nerario (vedasi, ad esempio, la fig. 181). SEGNI ORIZZONTALI IN RIFACIMENTO Posto sotto il segnale \"Altri Pericoli\" (fig. 39), indica la temporanea mancanza della segnaletica orizzontale (le strisce e i segni dipinti sulla pavimentazione), oppu",
+    "page": 50,
+    "shape": "rettangolare",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "PANNELLO_INTEGRATIVO",
+    "categoryName": "Pannelli Integrativi",
+    "name": "INCIDENTE",
+    "description": "Posto sotto il segnale \"Altri Pericoli\" (fig. 39), indica il rallentamento della circo- lazione a causa di veicoli incidentati sulla carreggiata. Preavvisa di moderare la velocità e consiglia, ove possibile, la scelta di un percorso alternativo (se lo tro- viamo sull'autostrada conviene uscire al prossimo casello). È sbagliato dire che il pannello indica un deposito per veicoli incidentati o un tratto di strada di notevo- le pericolosità, con elevata probabilità di provocare incidenti (segnala i",
+    "page": 50,
+    "shape": "rettangolare",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "PANNELLO_INTEGRATIVO",
+    "categoryName": "Pannelli Integrativi",
+    "name": "meno 20 metri dalle macchine sgombraneve in funzione. È sbagliato dire che il",
+    "description": "pannello si trova sotto il segnale \"Lavori in Corso\" (fig. 275), oppure che indica la presenza di una pala meccanica (fig. 137) o di una macchina operatrice per la pulizia della strada (fig. 145). ZONA SOGGETTA AD ALLAGAMENTO Indica che in particolari condizioni atmosferiche quali, ad esempio, violenti ac- quazzoni, il tratto di strada che stiamo percorrendo è soggetto ad allagamenti. Può segnalare una strada presso un canale che, in caso di pioggia intensa, può straripare allagando la carreggia",
+    "page": 50,
+    "shape": "rettangolare",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "PANNELLO_INTEGRATIVO",
+    "categoryName": "Pannelli Integrativi",
+    "name": "CODA",
+    "description": "Indica la possibilità di incontrare traffico in rallentamento o fermo in colonna, con il pericolo di tamponare i veicoli fermi a causa dell'intasamento. Posto presso un casello autostradale, può consigliare la scelta di un percorso alternativo o l'u- scita dall'autostrada per evitare probabili rallentamenti. È sbagliato dire che il pannello indica di disporsi su due file parallele o che si trova nei caselli per indi- care l'entrata dell'autostrada (si trova invece in autostrada per indicare un c",
+    "page": 50,
+    "shape": "rettangolare",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "PANNELLO_INTEGRATIVO",
+    "categoryName": "Pannelli Integrativi",
+    "name": "MEZZI DI LAVORO IN AZIONE",
+    "description": "Indica la presenza di cantieri stradali con escavatori e pale meccaniche in azione che possono intralciare il traffico, quindi la presenza di macchine operatrici al la- voro sulla strada. Invita a moderare la velocità e ad usare particolare prudenza. Può anche indicare il pericolo rappresentato dall'uscita di autocarri in prossimità di cantieri. È sbagliato dire che il segnale indica la presenza di uno sgombraneve (fig. 134) o di una corsia riservata alle macchine operatrici. STRADA SDRUCCIOLEVO",
+    "page": 51,
+    "shape": "rettangolare",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "PANNELLO_INTEGRATIVO",
+    "categoryName": "Pannelli Integrativi",
+    "name": "AUTOCARRI IN RALLENTAMENTO",
+    "description": "Indica un tratto di strada con variazione di pendenza in salita dove gli autocarri, a causa del loro eccessivo peso, procedono a velocità ridotta (in lento movimen- to); pertanto i veicoli devono tenere una velocità prudenziale per evitare colli- sioni (incidenti), adattandosi alla velocità moderata dei veicoli pesanti che pre- cedono. È sbagliato dire che il pannello segnala la presenza di autocarri in ma- novra o in sosta per il carico merci o di fare attenzione perché vi sono veicoli in- cide",
+    "page": 51,
+    "shape": "rettangolare",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "PANNELLO_INTEGRATIVO",
+    "categoryName": "Pannelli Integrativi",
+    "name": "TORNANTE",
+    "description": "Indica la vicinanza di una o più curve strette, cioè a raggio ridotto (tornanti), particolarmente pericolose e con visibilità limitata, oppure può indicare una serie di tornanti, precisando quanti sono. Può integrare il segnale di \"Curva a Destra\" (fig. 4) o di \"Curva a Sinistra\" (fig. 5) o quello di \"Doppia Curva\" (figg. 6 e 7).",
+    "page": 51,
+    "shape": "rettangolare",
+    "colorScheme": "varia",
+    "imageFile": null
+  },
+  {
+    "category": "PANNELLO_INTEGRATIVO",
+    "categoryName": "Pannelli Integrativi",
+    "name": "NUMERO DEL TORNANTE",
+    "description": "In una serie di curve strette e di particolare pericolosità (tornanti), ne indica il numero progressivo. È sbagliato dire che il pannello indica il numero complessivo (totale) delle curve; indica invece soltanto che siano all'inizio (cioè al primo) di una serie di tornanti, senza specificare quanti sono. PULIZIA MECCANICA DELLA STRADA Posto nei tratti di strada ove vengono effettuate operazioni di pulizia meccanica della strada, sotto il segnale \"Divieto di Sosta\" (fig. 84), indica la periodicit",
+    "page": 52,
+    "shape": "rettangolare",
+    "colorScheme": "varia",
+    "imageFile": null
+  }
+]

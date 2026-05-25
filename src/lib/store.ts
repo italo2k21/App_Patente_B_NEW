@@ -22,7 +22,7 @@ export interface QuizState {
   finished: boolean;
 }
 
-export type Screen = 'home' | 'quiz' | 'results' | 'study' | 'settings' | 'gameover';
+export type Screen = 'home' | 'quiz' | 'results' | 'study' | 'settings' | 'gameover' | 'dictionary';
 
 interface AppState {
   // Language
@@ -106,7 +106,7 @@ export const useAppStore = create<AppState>()(
         })),
 
       // Progress
-      progress: { answered: 0, correct: 0, total: 52 },
+      progress: { answered: 0, correct: 0, total: 700 },
       recordAnswer: (correct) =>
         set((s) => ({
           progress: {
@@ -216,7 +216,7 @@ export const useAppStore = create<AppState>()(
           streak: 1,
           lives: 5,
           bookmarks: [],
-          progress: { answered: 0, correct: 0, total: 52 },
+          progress: { answered: 0, correct: 0, total: 700 },
           stars: {},
           quiz: null,
           screen: 'home',
