@@ -96,27 +96,29 @@ export default function QuizScreen() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      {/* Flag bar */}
-      <div className="h-1.5 bg-gradient-to-r from-[#009246] via-white to-[#CE2B37] flex-shrink-0" />
+      {/* Italian Flag Bar - prominent */}
+      <div className="h-3 bg-gradient-to-r from-[#009246] via-white to-[#CE2B37] flex-shrink-0 relative">
+        <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[#c9a84c] via-[#f0d678] to-[#c9a84c]" />
+      </div>
 
-      {/* Top bar */}
-      <nav className="bg-white dark:bg-[#1a1a2e] border-b border-[#e8e8e8] dark:border-[#333] px-3 sm:px-4 py-3 flex items-center justify-between sticky top-0 z-50 shadow-sm">
+      {/* Top bar - gradient blue */}
+      <nav className="bg-gradient-to-r from-[#1cb0f6] via-[#1899d6] to-[#1cb0f6] dark:from-[#0a1628] dark:via-[#1a1a2e] dark:to-[#0a1628] px-3 sm:px-4 py-3 flex items-center justify-between sticky top-0 z-50 shadow-lg">
         <button
-          className="flex items-center gap-1 text-[#3c3c3c] dark:text-[#e0e0e0] font-extrabold text-xs sm:text-sm"
+          className="flex items-center gap-1 text-white font-extrabold text-xs sm:text-sm"
           onClick={() => setScreen('home')}
         >
           ← <span className="hidden sm:inline">{t('quiz_back', lang)}</span>
         </button>
-        <div className="text-sm sm:text-lg font-black">{t('quiz_mode_sim', lang)}</div>
-        <div className="flex gap-0.5 bg-[#f1f1f1] dark:bg-[#2a2a3e] p-0.5 rounded-full border border-[#e5e5e5] dark:border-[#333]">
+        <div className="text-sm sm:text-lg font-black text-white">{t('quiz_mode_sim', lang)}</div>
+        <div className="flex gap-0.5 bg-white/20 p-0.5 rounded-full border border-white/30">
           <button
-            className={`px-2 py-1 rounded-full text-[10px] sm:text-xs font-extrabold transition-all ${lang === 'it' ? 'bg-white dark:bg-[#1a1a2e] text-[#1cb0f6] shadow-sm' : 'text-[#afafaf]'}`}
+            className={`px-2 py-1 rounded-full text-[10px] sm:text-xs font-extrabold transition-all ${lang === 'it' ? 'bg-white text-[#1cb0f6] shadow-sm' : 'text-white/70'}`}
             onClick={() => setLang('it')}
           >
             🇮🇹
           </button>
           <button
-            className={`px-2 py-1 rounded-full text-[10px] sm:text-xs font-extrabold transition-all ${lang === 'es' ? 'bg-white dark:bg-[#1a1a2e] text-[#1cb0f6] shadow-sm' : 'text-[#afafaf]'}`}
+            className={`px-2 py-1 rounded-full text-[10px] sm:text-xs font-extrabold transition-all ${lang === 'es' ? 'bg-white text-[#1cb0f6] shadow-sm' : 'text-white/70'}`}
             onClick={() => setLang('es')}
           >
             🇪🇸
@@ -125,7 +127,7 @@ export default function QuizScreen() {
       </nav>
 
       {/* Quiz meta */}
-      <div className="bg-white dark:bg-[#1a1a2e] border-b border-[#e8e8e8] dark:border-[#333] px-3 sm:px-4 py-3">
+      <div className="bg-gradient-to-r from-[#f8fbff] to-[#f0f4f8] dark:from-[#0f0f1a] dark:to-[#1a1a2e] border-b border-[#e0e8f0] dark:border-[#333] px-3 sm:px-4 py-3">
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2">
             <div className="text-xs sm:text-sm font-black text-[#3c3c3c] dark:text-[#e0e0e0]">
@@ -169,9 +171,9 @@ export default function QuizScreen() {
       </div>
 
       {/* Quiz body */}
-      <div className="flex-1 px-3 sm:px-5 py-4 sm:py-5 max-w-[640px] mx-auto w-full pb-28 sm:pb-32">
-        {/* Question card */}
-        <div className="bg-white dark:bg-[#1a1a2e] rounded-2xl p-4 sm:p-6 border border-[#e5e5e5] dark:border-[#333] shadow-[0_3px_0_#e5e5e5] dark:shadow-[0_3px_0_#333] mb-5 text-left">
+      <div className="flex-1 bg-gradient-to-b from-[#f0f4f8] to-[#e8eef5] dark:from-[#0f0f1a] dark:to-[#0a0a18] px-3 sm:px-5 py-4 sm:py-5 max-w-[640px] mx-auto w-full pb-28 sm:pb-32">
+        {/* Question card - glass morphism */}
+        <div className="glass dark:bg-[rgba(26,26,46,0.75)] rounded-2xl p-4 sm:p-6 shadow-[0_3px_0_#e0e8f0] dark:shadow-[0_3px_0_#333] mb-5 text-left">
           <div className="text-base sm:text-lg font-extrabold leading-relaxed text-[#3c3c3c] dark:text-[#e0e0e0] mb-4 sm:mb-5">
             {questionText}
           </div>
@@ -245,8 +247,8 @@ export default function QuizScreen() {
         </div>
       )}
 
-      {/* Bottom nav */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-[#1a1a2e] border-t border-[#e8e8e8] dark:border-[#333] p-3 sm:p-5 z-50 flex gap-2 sm:gap-3 items-center justify-center safe-bottom">
+      {/* Bottom nav - frosted glass */}
+      <div className="fixed bottom-0 left-0 right-0 glass dark:bg-[rgba(26,26,46,0.85)] border-t border-white/20 dark:border-white/5 p-3 sm:p-5 z-50 flex gap-2 sm:gap-3 items-center justify-center safe-bottom">
         <div className="max-w-[640px] w-full flex gap-2 sm:gap-3 items-center">
           <button
             onClick={() => toggleBookmark(q.current)}

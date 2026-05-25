@@ -597,28 +597,30 @@ export default function DictionaryScreen() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#f5f5f5] dark:bg-[#0f0f1a]">
-      {/* Flag bar */}
-      <div className="h-1 bg-gradient-to-r from-[#009246] via-white to-[#CE2B37] flex-shrink-0" />
+    <div className="flex flex-col min-h-screen bg-gradient-to-b from-[#f0f4f8] to-[#e8eef5] dark:from-[#0f0f1a] dark:to-[#0a0a18]">
+      {/* Italian Flag Bar - prominent */}
+      <div className="h-3 bg-gradient-to-r from-[#009246] via-white to-[#CE2B37] flex-shrink-0 relative">
+        <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[#c9a84c] via-[#f0d678] to-[#c9a84c]" />
+      </div>
 
-      {/* Top bar */}
-      <nav className="bg-white dark:bg-[#1a1a2e] border-b border-[#e0e0e0] dark:border-[#333] px-4 py-3 flex items-center justify-between sticky top-0 z-50 shadow-sm">
+      {/* Top bar - gradient blue */}
+      <nav className="bg-gradient-to-r from-[#1cb0f6] via-[#1899d6] to-[#1cb0f6] dark:from-[#0a1628] dark:via-[#1a1a2e] dark:to-[#0a1628] px-4 py-3 flex items-center justify-between sticky top-0 z-50 shadow-lg">
         <button
-          className="flex items-center gap-1 text-[#3c3c3c] dark:text-[#e0e0e0] font-extrabold text-sm"
+          className="flex items-center gap-1 text-white font-extrabold text-sm"
           onClick={() => setScreen('home')}
         >
           ← <span>{t('quiz_back', lang)}</span>
         </button>
-        <div className="text-lg font-black text-[#3c3c3c] dark:text-[#e0e0e0]">{t('dict_title', lang)}</div>
-        <div className="flex gap-1 bg-[#f1f1f1] dark:bg-[#2a2a3e] p-1 rounded-full border border-[#e5e5e5] dark:border-[#333]">
+        <div className="text-lg font-black text-white">{t('dict_title', lang)}</div>
+        <div className="flex gap-1 bg-white/20 p-1 rounded-full border border-white/30">
           <button
-            className={`px-2 py-1 rounded-full text-xs font-extrabold transition-all ${lang === 'it' ? 'bg-white dark:bg-[#1a1a2e] text-[#1cb0f6] shadow-sm' : 'text-[#afafaf]'}`}
+            className={`px-2 py-1 rounded-full text-xs font-extrabold transition-all ${lang === 'it' ? 'bg-white text-[#1cb0f6] shadow-sm' : 'text-white/70'}`}
             onClick={() => setLang('it')}
           >
             🇮🇹
           </button>
           <button
-            className={`px-2 py-1 rounded-full text-xs font-extrabold transition-all ${lang === 'es' ? 'bg-white dark:bg-[#1a1a2e] text-[#1cb0f6] shadow-sm' : 'text-[#afafaf]'}`}
+            className={`px-2 py-1 rounded-full text-xs font-extrabold transition-all ${lang === 'es' ? 'bg-white text-[#1cb0f6] shadow-sm' : 'text-white/70'}`}
             onClick={() => setLang('es')}
           >
             🇪🇸
@@ -628,7 +630,7 @@ export default function DictionaryScreen() {
 
       {/* Learning Progress Bar */}
       {!loading && (
-        <div className="bg-white dark:bg-[#1a1a2e] px-4 py-2.5 border-b border-[#e0e0e0] dark:border-[#333]">
+        <div className="bg-gradient-to-r from-[#f8fbff] to-[#f0f4f8] dark:from-[#0f0f1a] dark:to-[#1a1a2e] px-4 py-2.5 border-b border-[#e0e8f0] dark:border-[#333]">
           <div className="flex items-center justify-between mb-1.5">
             <span className="text-[11px] font-extrabold text-[#999] dark:text-[#aaa]">
               📊 {t('dict_learned_progress', lang)}
@@ -654,7 +656,7 @@ export default function DictionaryScreen() {
       )}
 
       {/* View mode toggle - 3 modes */}
-      <div className="bg-white dark:bg-[#1a1a2e] px-4 py-2.5 border-b border-[#e0e0e0] dark:border-[#333] flex items-center gap-2">
+      <div className="bg-gradient-to-r from-[#f8fbff] to-[#f0f4f8] dark:from-[#0f0f1a] dark:to-[#1a1a2e] px-4 py-2.5 border-b border-[#e0e8f0] dark:border-[#333] flex items-center gap-2">
         <button
           onClick={() => setViewMode('grid')}
           className={`flex-1 py-2 rounded-xl text-xs font-extrabold transition-all ${
@@ -704,8 +706,8 @@ export default function DictionaryScreen() {
         />
       ) : viewMode === 'grid' ? (
         <>
-          {/* Sticky search bar */}
-          <div className="sticky top-[108px] z-40 bg-white dark:bg-[#1a1a2e] px-4 py-3 border-b border-[#e0e0e0] dark:border-[#333] shadow-sm">
+          {/* Sticky search bar - glass morphism */}
+          <div className="sticky top-[108px] z-40 glass dark:bg-[rgba(26,26,46,0.85)] px-4 py-3 border-b border-[#e0e8f0] dark:border-[#333] shadow-sm">
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#afafaf]">🔍</span>
               <input
@@ -714,13 +716,13 @@ export default function DictionaryScreen() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t('dict_search', lang)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-[#e5e5e5] dark:border-[#444] bg-[#f9f9f9] dark:bg-[#2a2a3e] text-sm font-bold text-[#3c3c3c] dark:text-[#e0e0e0] placeholder:text-[#c0c0c0] focus:outline-none focus:border-[#1cb0f6] focus:bg-white dark:focus:bg-[#1a1a2e] transition-all"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-[#1cb0f6]/20 dark:border-[#1cb0f6]/30 bg-white/50 dark:bg-[rgba(26,26,46,0.5)] text-sm font-bold text-[#3c3c3c] dark:text-[#e0e0e0] placeholder:text-[#c0c0c0] focus:outline-none focus:border-[#1cb0f6] focus:bg-white dark:focus:bg-[#1a1a2e] transition-all shadow-inner"
               />
             </div>
           </div>
 
           {/* Category filter with sign count badges */}
-          <div className="bg-white dark:bg-[#1a1a2e] px-4 py-3 border-b border-[#e0e0e0] dark:border-[#333]">
+          <div className="bg-gradient-to-r from-[#f8fbff] to-[#f0f4f8] dark:from-[#0f0f1a] dark:to-[#1a1a2e] px-4 py-3 border-b border-[#e0e8f0] dark:border-[#333]">
             <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
               <button
                 onClick={() => handleCategoryChange('ALL')}

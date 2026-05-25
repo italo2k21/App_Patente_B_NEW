@@ -10,14 +10,14 @@ import { SettingsScreen, GameOverScreen } from '@/components/quiz/SettingsScreen
 
 function LoadingScreen() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-white dark:bg-[#0f0f1a]">
-      <div className="text-5xl mb-4 animate-bounce">🚗</div>
-      <div className="text-base font-black text-[#3c3c3c] dark:text-[#e0e0e0] mb-2">Quiz Patente B</div>
-      <div className="text-sm text-[#afafaf] font-bold">Caricamento...</div>
-      <div className="mt-4 flex gap-1">
-        <div className="w-2 h-2 rounded-full bg-[#1cb0f6] animate-bounce" style={{ animationDelay: '0ms' }} />
-        <div className="w-2 h-2 rounded-full bg-[#1cb0f6] animate-bounce" style={{ animationDelay: '150ms' }} />
-        <div className="w-2 h-2 rounded-full bg-[#1cb0f6] animate-bounce" style={{ animationDelay: '300ms' }} />
+    <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-b from-[#1cb0f6] to-[#1899d6] dark:from-[#0a1628] dark:to-[#0f0f1a]">
+      <div className="text-6xl mb-4 animate-float">🚗</div>
+      <div className="text-xl font-black text-white mb-2">Quiz Patente B</div>
+      <div className="text-sm text-white/70 font-bold">Caricamento...</div>
+      <div className="mt-4 flex gap-1.5">
+        <div className="w-2.5 h-2.5 rounded-full bg-[#009246] animate-bounce" style={{ animationDelay: '0ms' }} />
+        <div className="w-2.5 h-2.5 rounded-full bg-white animate-bounce" style={{ animationDelay: '150ms' }} />
+        <div className="w-2.5 h-2.5 rounded-full bg-[#CE2B37] animate-bounce" style={{ animationDelay: '300ms' }} />
       </div>
     </div>
   );
@@ -34,7 +34,7 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-white dark:bg-[#0f0f1a]">
+    <main className="min-h-screen bg-gradient-to-b from-[#f0f4f8] to-[#e8eef5] dark:from-[#0f0f1a] dark:to-[#0a0a18]">
       {screen === 'home' && <HomeScreen />}
       {screen === 'quiz' && <QuizScreen />}
       {screen === 'results' && <ResultsScreen />}

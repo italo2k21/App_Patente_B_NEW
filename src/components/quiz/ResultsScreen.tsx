@@ -59,14 +59,28 @@ export default function ResultsScreen() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen">
-      {/* Flag bar */}
-      <div className="h-1.5 bg-gradient-to-r from-[#009246] via-white to-[#CE2B37] flex-shrink-0" />
+    <div className={`flex flex-col min-h-screen ${passed ? 'bg-gradient-to-b from-[#e8f5e9] via-[#f0f4f8] to-white dark:from-[#0f0f1a]' : 'bg-gradient-to-b from-[#fff3f3] via-[#f0f4f8] to-white dark:from-[#0f0f1a]'}`}>
+      {/* Italian Flag Bar - prominent */}
+      <div className="h-3 bg-gradient-to-r from-[#009246] via-white to-[#CE2B37] flex-shrink-0 relative">
+        <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[#c9a84c] via-[#f0d678] to-[#c9a84c]" />
+      </div>
+
+      {/* Top bar - gradient blue */}
+      <nav className="bg-gradient-to-r from-[#1cb0f6] via-[#1899d6] to-[#1cb0f6] dark:from-[#0a1628] dark:via-[#1a1a2e] dark:to-[#0a1628] px-3 sm:px-4 py-3 flex items-center justify-between sticky top-0 z-50 shadow-lg">
+        <button
+          className="flex items-center gap-1 text-white font-extrabold text-xs sm:text-sm"
+          onClick={() => setScreen('home')}
+        >
+          ← <span>{t('quiz_back', lang)}</span>
+        </button>
+        <div className="text-sm sm:text-lg font-black text-white">{t('quiz_mode_sim', lang)}</div>
+        <div className="w-12" />
+      </nav>
 
       <div className="flex-1 px-4 sm:px-5 py-5 sm:py-6 max-w-[580px] mx-auto w-full">
         {/* Score ring */}
         <div className="text-center py-4 sm:py-5">
-          <div className="relative w-[120px] h-[120px] sm:w-[140px] sm:h-[140px] mx-auto mb-4 sm:mb-5">
+          <div className={`relative w-[120px] h-[120px] sm:w-[140px] sm:h-[140px] mx-auto mb-4 sm:mb-5 ${passed ? 'animate-pulse-glow rounded-full' : ''}`}>
             <svg viewBox="0 0 140 140" className="transform -rotate-90" width="100%" height="100%">
               <circle cx="70" cy="70" r={radius} fill="none" stroke="#e5e5e5" strokeWidth="10" />
               <circle
@@ -80,7 +94,7 @@ export default function ResultsScreen() {
               />
             </svg>
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
-              <div className="text-3xl sm:text-4xl font-black text-[#3c3c3c] dark:text-[#e0e0e0]">{pct}%</div>
+              <div className="text-3xl sm:text-4xl font-black text-[#1a1a2e] dark:text-[#e0e0e0]">{pct}%</div>
               <div className="text-xs sm:text-sm text-[#afafaf] font-extrabold">{correctCount}/{total}</div>
             </div>
           </div>
@@ -98,24 +112,24 @@ export default function ResultsScreen() {
           </p>
         </div>
 
-        {/* Stats grid */}
+        {/* Stats grid - glass morphism */}
         <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-5 sm:mb-6">
-          <div className="bg-white dark:bg-[#1a1a2e] rounded-2xl p-3 sm:p-3.5 text-center border border-[#e5e5e5] dark:border-[#333] shadow-[0_3px_0_#e5e5e5] dark:shadow-[0_3px_0_#333]">
+          <div className="glass dark:bg-[rgba(26,26,46,0.75)] rounded-2xl p-3 sm:p-3.5 text-center shadow-[0_3px_0_#e0e8f0] dark:shadow-[0_3px_0_#333]">
             <div className="text-xl sm:text-2xl font-black text-[#58cc02]">{correctCount}</div>
             <div className="text-[9px] sm:text-[11px] text-[#afafaf] mt-1 font-extrabold uppercase">{t('result_correct', lang)}</div>
           </div>
-          <div className="bg-white dark:bg-[#1a1a2e] rounded-2xl p-3 sm:p-3.5 text-center border border-[#e5e5e5] dark:border-[#333] shadow-[0_3px_0_#e5e5e5] dark:shadow-[0_3px_0_#333]">
+          <div className="glass dark:bg-[rgba(26,26,46,0.75)] rounded-2xl p-3 sm:p-3.5 text-center shadow-[0_3px_0_#e0e8f0] dark:shadow-[0_3px_0_#333]">
             <div className="text-xl sm:text-2xl font-black text-[#ff4b4b]">{errorCount}</div>
             <div className="text-[9px] sm:text-[11px] text-[#afafaf] mt-1 font-extrabold uppercase">{t('result_errors', lang)}</div>
           </div>
-          <div className="bg-white dark:bg-[#1a1a2e] rounded-2xl p-3 sm:p-3.5 text-center border border-[#e5e5e5] dark:border-[#333] shadow-[0_3px_0_#e5e5e5] dark:shadow-[0_3px_0_#333]">
-            <div className="text-xl sm:text-2xl font-black text-[#3c3c3c] dark:text-[#e0e0e0]">{minutes}:{seconds.toString().padStart(2, '0')}</div>
+          <div className="glass dark:bg-[rgba(26,26,46,0.75)] rounded-2xl p-3 sm:p-3.5 text-center shadow-[0_3px_0_#e0e8f0] dark:shadow-[0_3px_0_#333]">
+            <div className="text-xl sm:text-2xl font-black text-[#1a1a2e] dark:text-[#e0e0e0]">{minutes}:{seconds.toString().padStart(2, '0')}</div>
             <div className="text-[9px] sm:text-[11px] text-[#afafaf] mt-1 font-extrabold uppercase">{t('result_time', lang)}</div>
           </div>
         </div>
 
         {/* Question dot grid */}
-        <div className="bg-white dark:bg-[#1a1a2e] rounded-2xl p-3 sm:p-4 border border-[#e5e5e5] dark:border-[#333] mb-5 shadow-sm">
+        <div className="glass dark:bg-[rgba(26,26,46,0.75)] rounded-2xl p-3 sm:p-4 mb-5 shadow-sm">
           <div className="text-[11px] sm:text-[13px] font-black text-[#afafaf] uppercase tracking-wider mb-2.5 text-left">
             {t('result_questions', lang)}
           </div>

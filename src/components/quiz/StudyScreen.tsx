@@ -23,27 +23,29 @@ export default function StudyScreen() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      {/* Flag bar */}
-      <div className="h-1.5 bg-gradient-to-r from-[#009246] via-white to-[#CE2B37] flex-shrink-0" />
+      {/* Italian Flag Bar - prominent */}
+      <div className="h-3 bg-gradient-to-r from-[#009246] via-white to-[#CE2B37] flex-shrink-0 relative">
+        <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[#c9a84c] via-[#f0d678] to-[#c9a84c]" />
+      </div>
 
-      {/* Top bar */}
-      <nav className="bg-white dark:bg-[#1a1a2e] border-b border-[#e8e8e8] dark:border-[#333] px-3 sm:px-4 py-3 flex items-center justify-between sticky top-0 z-50 shadow-sm">
+      {/* Top bar - gradient blue */}
+      <nav className="bg-gradient-to-r from-[#1cb0f6] via-[#1899d6] to-[#1cb0f6] dark:from-[#0a1628] dark:via-[#1a1a2e] dark:to-[#0a1628] px-3 sm:px-4 py-3 flex items-center justify-between sticky top-0 z-50 shadow-lg">
         <button
-          className="flex items-center gap-1 text-[#3c3c3c] dark:text-[#e0e0e0] font-extrabold text-xs sm:text-sm"
+          className="flex items-center gap-1 text-white font-extrabold text-xs sm:text-sm"
           onClick={() => setScreen('home')}
         >
           ← <span>{t('quiz_back', lang)}</span>
         </button>
-        <div className="text-sm sm:text-lg font-black">{t('study_title', lang)}</div>
-        <div className="flex gap-0.5 bg-[#f1f1f1] dark:bg-[#2a2a3e] p-0.5 rounded-full border border-[#e5e5e5] dark:border-[#333]">
+        <div className="text-sm sm:text-lg font-black text-white">{t('study_title', lang)}</div>
+        <div className="flex gap-0.5 bg-white/20 p-0.5 rounded-full border border-white/30">
           <button
-            className={`px-2 py-1 rounded-full text-[10px] sm:text-xs font-extrabold transition-all ${lang === 'it' ? 'bg-white dark:bg-[#1a1a2e] text-[#1cb0f6] shadow-sm' : 'text-[#afafaf]'}`}
+            className={`px-2 py-1 rounded-full text-[10px] sm:text-xs font-extrabold transition-all ${lang === 'it' ? 'bg-white text-[#1cb0f6] shadow-sm' : 'text-white/70'}`}
             onClick={() => setLang('it')}
           >
             🇮🇹
           </button>
           <button
-            className={`px-2 py-1 rounded-full text-[10px] sm:text-xs font-extrabold transition-all ${lang === 'es' ? 'bg-white dark:bg-[#1a1a2e] text-[#1cb0f6] shadow-sm' : 'text-[#afafaf]'}`}
+            className={`px-2 py-1 rounded-full text-[10px] sm:text-xs font-extrabold transition-all ${lang === 'es' ? 'bg-white text-[#1cb0f6] shadow-sm' : 'text-white/70'}`}
             onClick={() => setLang('es')}
           >
             🇪🇸
@@ -51,15 +53,16 @@ export default function StudyScreen() {
         </div>
       </nav>
 
-      <div className="flex-1 px-4 sm:px-5 py-4 max-w-[640px] mx-auto w-full">
-        <h2 className="text-sm sm:text-base font-black text-[#3c3c3c] dark:text-[#e0e0e0] tracking-wide mb-4 sm:mb-6 text-left">
+      <div className="flex-1 bg-gradient-to-b from-[#f0f4f8] to-[#e8eef5] dark:from-[#0f0f1a] dark:to-[#0a0a18] px-4 sm:px-5 py-4 max-w-[640px] mx-auto w-full">
+        <h2 className="text-lg sm:text-xl font-black text-[#1a1a2e] dark:text-[#e0e0e0] tracking-wide mb-4 sm:mb-6 text-left flex items-center gap-2">
+          <span className="w-1 h-6 bg-gradient-to-b from-[#009246] via-white to-[#CE2B37] rounded-full" />
           {t('study_select', lang)}
         </h2>
 
         {/* Roadmap nodes - responsive grid on larger screens, winding on mobile */}
         <div className="flex flex-col items-center py-3 relative max-w-[400px] mx-auto">
           {/* Central line */}
-          <div className="absolute top-0 bottom-0 left-1/2 w-1.5 sm:w-2 bg-[#e5e5e5] dark:bg-[#333] -translate-x-1/2 z-0 rounded" />
+          <div className="absolute top-0 bottom-0 left-1/2 w-1.5 sm:w-2 bg-gradient-to-b from-[#1cb0f6]/30 via-[#58cc02]/30 to-[#e5e5e5] dark:from-[#1cb0f6]/20 dark:via-[#58cc02]/20 dark:to-[#333] -translate-x-1/2 z-0 rounded" />
 
           {CATS.map((cat, idx) => {
             const catStars = stars[cat.id] ?? 0;
@@ -81,6 +84,8 @@ export default function StudyScreen() {
                       ? 'bg-[#e5e5e5] dark:bg-[#2a2a3e] border-[#ccc] dark:border-[#444] shadow-[0_5px_0_#bbb] dark:shadow-[0_5px_0_#333] cursor-not-allowed'
                       : isCompleted
                       ? 'bg-[#58cc02] border-[#a8e6c0] shadow-[0_5px_0_#46a302] text-white active:translate-y-1.5 active:shadow-none'
+                      : isActive
+                      ? 'bg-[#1cb0f6] border-[#bce6f9] shadow-[0_5px_0_#1899d6] text-white active:translate-y-1.5 active:shadow-none animate-pulse-glow'
                       : 'bg-[#1cb0f6] border-[#bce6f9] shadow-[0_5px_0_#1899d6] text-white active:translate-y-1.5 active:shadow-none'
                   }`}
                 >
@@ -89,7 +94,7 @@ export default function StudyScreen() {
                   </span>
 
                   {/* Label above */}
-                  <span className="absolute -top-6 bg-[#3c3c3c] text-white text-[8px] sm:text-[10px] font-black px-2 py-0.5 rounded-lg whitespace-nowrap shadow-md uppercase tracking-wide">
+                  <span className="absolute -top-6 bg-[#1a1a2e] dark:bg-[#2a2a3e] text-white text-[8px] sm:text-[10px] font-black px-2 py-0.5 rounded-lg whitespace-nowrap shadow-md uppercase tracking-wide">
                     {lang === 'it' ? cat.it : cat.es}
                   </span>
 
