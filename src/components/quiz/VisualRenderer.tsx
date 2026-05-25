@@ -2,221 +2,44 @@
 
 import type { VisualData } from '@/lib/data/questions';
 
-// ── Road Sign SVG ──────────────────────────────────────
-function RoadSignSVG({ name }: { name: string }) {
-  const signMap: Record<string, { shape: string; bg: string; border: string; content: React.ReactNode }> = {
-    stop: {
-      shape: 'octagon',
-      bg: '#ff4b4b',
-      border: '#ea2b2b',
-      content: (
-        <text x="50" y="56" textAnchor="middle" fill="white" fontSize="18" fontWeight="900" fontFamily="sans-serif">
-          STOP
-        </text>
-      ),
-    },
-    dare_precedenza: {
-      shape: 'triangle-down',
-      bg: 'white',
-      border: '#ff4b4b',
-      content: (
-        <text x="50" y="62" textAnchor="middle" fill="#333" fontSize="8" fontWeight="800" fontFamily="sans-serif">
-          PRECEDENZA
-        </text>
-      ),
-    },
-    obbligo_dx: {
-      shape: 'circle',
-      bg: '#1cb0f6',
-      border: '#1899d6',
-      content: (
-        <path d="M45 35 L65 50 L45 65" fill="white" stroke="white" strokeWidth="4" strokeLinejoin="round" />
-      ),
-    },
-    ciclabile: {
-      shape: 'circle',
-      bg: '#1cb0f6',
-      border: '#1899d6',
-      content: (
-        <g transform="translate(28, 25) scale(0.7)">
-          <circle cx="15" cy="30" r="12" fill="none" stroke="white" strokeWidth="3" />
-          <circle cx="45" cy="30" r="12" fill="none" stroke="white" strokeWidth="3" />
-          <path d="M15 30 L30 10 L40 30 M30 10 L35 10" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
-        </g>
-      ),
-    },
-    obbligo_doppio: {
-      shape: 'circle',
-      bg: '#1cb0f6',
-      border: '#1899d6',
-      content: (
-        <g>
-          <path d="M30 35 L50 50 L30 65" fill="none" stroke="white" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M70 35 L50 50 L70 65" fill="none" stroke="white" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-        </g>
-      ),
-    },
-    autostrada: {
-      shape: 'circle',
-      bg: '#1cb0f6',
-      border: '#1899d6',
-      content: (
-        <text x="50" y="58" textAnchor="middle" fill="white" fontSize="28" fontWeight="900" fontFamily="sans-serif">
-          A
-        </text>
-      ),
-    },
-    divieto_accesso: {
-      shape: 'circle',
-      bg: 'white',
-      border: '#ff4b4b',
-      content: (
-        <rect x="30" y="44" width="40" height="8" fill="#ff4b4b" rx="2" />
-      ),
-    },
-    divieto_moto: {
-      shape: 'circle',
-      bg: 'white',
-      border: '#ff4b4b',
-      content: (
-        <g transform="translate(28, 25) scale(0.65)">
-          <circle cx="15" cy="30" r="10" fill="none" stroke="#333" strokeWidth="3" />
-          <circle cx="45" cy="30" r="10" fill="none" stroke="#333" strokeWidth="3" />
-          <path d="M15 30 L25 12 L35 30 M25 12 L30 12" fill="none" stroke="#333" strokeWidth="2.5" strokeLinecap="round" />
-        </g>
-      ),
-    },
-    divieto_camion: {
-      shape: 'circle',
-      bg: 'white',
-      border: '#ff4b4b',
-      content: (
-        <g transform="translate(22, 26) scale(0.6)">
-          <rect x="5" y="15" width="40" height="22" rx="3" fill="#333" />
-          <rect x="48" y="22" width="18" height="15" rx="2" fill="#555" />
-          <circle cx="18" cy="40" r="5" fill="#333" stroke="white" strokeWidth="2" />
-          <circle cx="55" cy="40" r="5" fill="#333" stroke="white" strokeWidth="2" />
-        </g>
-      ),
-    },
-    pericolo_generico: {
-      shape: 'triangle-up',
-      bg: 'white',
-      border: '#ff4b4b',
-      content: (
-        <text x="50" y="60" textAnchor="middle" fill="#ff4b4b" fontSize="28" fontWeight="900" fontFamily="sans-serif">
-          !
-        </text>
-      ),
-    },
-    curva_dx: {
-      shape: 'triangle-up',
-      bg: 'white',
-      border: '#ff4b4b',
-      content: (
-        <g>
-          <path d="M40 65 Q40 35 60 35" fill="none" stroke="#333" strokeWidth="4" strokeLinecap="round" />
-          <path d="M55 28 L63 36 L55 44" fill="#333" />
-        </g>
-      ),
-    },
-    bambini: {
-      shape: 'triangle-up',
-      bg: 'white',
-      border: '#ff4b4b',
-      content: (
-        <g transform="translate(32, 30) scale(0.65)">
-          <circle cx="12" cy="8" r="6" fill="#333" />
-          <rect x="6" y="16" width="12" height="20" rx="3" fill="#333" />
-          <circle cx="32" cy="8" r="6" fill="#333" />
-          <rect x="26" y="16" width="12" height="20" rx="3" fill="#333" />
-        </g>
-      ),
-    },
-    discesa: {
-      shape: 'triangle-up',
-      bg: 'white',
-      border: '#ff4b4b',
-      content: (
-        <g>
-          <line x1="30" y1="45" x2="70" y2="60" stroke="#333" strokeWidth="4" />
-          <path d="M62 58 L72 62 L66 52" fill="#333" />
-        </g>
-      ),
-    },
-    divieto_sorpasso: {
-      shape: 'circle',
-      bg: 'white',
-      border: '#ff4b4b',
-      content: (
-        <g transform="translate(20, 28) scale(0.55)">
-          <rect x="0" y="5" width="30" height="20" rx="4" fill="#1cb0f6" />
-          <rect x="35" y="5" width="30" height="20" rx="4" fill="#ff4b4b" />
-        </g>
-      ),
-    },
-    triangolo_emergenza: {
-      shape: 'triangle-up',
-      bg: '#ff4b4b',
-      border: '#ff9600',
-      content: (
-        <text x="50" y="60" textAnchor="middle" fill="white" fontSize="18" fontWeight="900" fontFamily="sans-serif">
-          ▲
-        </text>
-      ),
-    },
-  };
+// ── Road Sign Image (uses real official sign images from the dictionary) ──
+// Maps the internal quiz sign names to the actual image files from the PDF manual
+const SIGN_IMAGE_MAP: Record<string, string> = {
+  stop: 'sign_p014_02_precedenza.jpeg',
+  dare_precedenza: 'sign_p014_00_precedenza.jpeg',
+  obbligo_dx: 'sign_p026_02_obbligo.jpeg',
+  ciclabile: 'sign_p029_02_obbligo.jpeg',
+  obbligo_doppio: 'sign_p027_02_obbligo.jpeg',
+  autostrada: 'sign_p035_02_indicazione.jpeg',
+  divieto_accesso: 'sign_p018_00_divieto.jpeg',
+  divieto_moto: 'sign_p020_04_divieto.jpeg',
+  divieto_camion: 'sign_p021_00_divieto.jpeg',
+  pericolo_generico: 'sign_p012_05_pericolo.jpeg',
+  curva_dx: 'sign_p007_02_pericolo.jpeg',
+  bambini: 'sign_p010_05_pericolo.jpeg',
+  discesa: 'sign_p009_04_pericolo.jpeg',
+  divieto_sorpasso: 'sign_p018_03_divieto.jpeg',
+  triangolo_emergenza: 'sign_p050_02_pannello_integrativo.jpeg',
+};
 
-  const sign = signMap[name];
-  if (!sign) {
+function RoadSignImage({ name }: { name: string }) {
+  const imageFile = SIGN_IMAGE_MAP[name];
+  if (!imageFile) {
     return (
       <div className="w-20 h-20 rounded-full bg-gray-200 flex items-center justify-center text-xs text-gray-500">
         ?
       </div>
     );
   }
-
-  const renderShape = () => {
-    switch (sign.shape) {
-      case 'circle':
-        return (
-          <svg viewBox="0 0 100 100" width="85" height="85">
-            <circle cx="50" cy="50" r="46" fill={sign.bg} stroke={sign.border} strokeWidth="6" />
-            {sign.content}
-          </svg>
-        );
-      case 'triangle-up':
-        return (
-          <svg viewBox="0 0 100 100" width="85" height="85">
-            <polygon points="50,6 96,90 4,90" fill={sign.bg} stroke={sign.border} strokeWidth="6" />
-            {sign.content}
-          </svg>
-        );
-      case 'triangle-down':
-        return (
-          <svg viewBox="0 0 100 100" width="85" height="85">
-            <polygon points="50,94 4,10 96,10" fill={sign.bg} stroke={sign.border} strokeWidth="6" />
-            {sign.content}
-          </svg>
-        );
-      case 'octagon':
-        return (
-          <svg viewBox="0 0 100 100" width="85" height="85">
-            <polygon
-              points="35,4 65,4 96,35 96,65 65,96 35,96 4,65 4,35"
-              fill={sign.bg}
-              stroke={sign.border}
-              strokeWidth="4"
-            />
-            {sign.content}
-          </svg>
-        );
-      default:
-        return null;
-    }
-  };
-
-  return <div className="drop-shadow-md">{renderShape()}</div>;
+  return (
+    <div className="drop-shadow-md">
+      <img
+        src={`/signs/${imageFile}`}
+        alt={name}
+        className="w-[85px] h-[85px] object-contain"
+      />
+    </div>
+  );
 }
 
 // ── Speed Disc ─────────────────────────────────────────
@@ -347,8 +170,8 @@ export function VisualRenderer({ visual, lang }: { visual: VisualData; lang: 'it
       return (
         <div className="flex justify-center items-center gap-3 flex-wrap">
           {visual.signs.map((s, i) => (
-            <div key={i} className="flex flex-col items-center gap-1.5">
-              <RoadSignSVG name={s.name} />
+            <div key={`${s.name}_${i}`} className="flex flex-col items-center gap-1.5">
+              <RoadSignImage name={s.name} />
               <span className="text-[11px] text-[#afafaf] font-extrabold text-center max-w-[100px]">
                 {lang === 'it' ? s.lit : s.les}
               </span>
