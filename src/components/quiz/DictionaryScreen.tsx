@@ -117,7 +117,7 @@ function generateOptions(correct: Sign, allSigns: Sign[]): { options: Sign[]; co
   const wrongPool = [...sameCategory.sort(() => Math.random() - 0.5), ...otherCategory.sort(() => Math.random() - 0.5)];
   const wrongOpts = wrongPool.slice(0, 3);
   const allOpts = [correct, ...wrongOpts].sort(() => Math.random() - 0.5);
-  return { options: allOpts, correctIdx: allOpts.findIndex((o) => o.name === correct.name) };
+  return { options: allOpts, correctIdx: allOpts.findIndex((o) => o.name === correct.name && o.category === correct.category) };
 }
 
 function SignQuizMode({ signs, lang, onBack }: { signs: Sign[]; lang: 'it' | 'es'; onBack: () => void }) {
@@ -303,7 +303,7 @@ function SignQuizMode({ signs, lang, onBack }: { signs: Sign[]; lang: 'it' | 'es
             }
             return (
               <button
-                key={opt.name}
+                key={`${opt.name}_${opt.category}`}
                 onClick={() => handleSelect(idx)}
                 className={btnClass}
               >
@@ -783,7 +783,7 @@ export default function DictionaryScreen() {
 
                   return (
                     <div
-                      key={sign.name}
+                      key={`${sign.name}_${sign.category}`}
                       className={`rounded-2xl overflow-hidden border-2 transition-all cursor-pointer relative ${
                         isLearned
                           ? `border-[#58cc02] bg-[#f0fff0] shadow-[0_2px_0_#58cc02]`
