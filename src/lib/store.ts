@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { persist, createJSONStorage } from 'zustand/middleware';
 import type { Question } from '@/lib/data/questions';
 
 export interface QuizAnswer {
@@ -45,6 +45,12 @@ interface AppState {
   bookmarks: number[];
   toggleBookmark: (idx: number) => void;
 
+  // Learned signs
+  learnedSigns: string[];
+  markSignLearned: (name: string) => void;
+  signQuizScore: number;
+  addSignQuizScore: (n: number) => void;
+
   // Progress
   progress: { answered: number; correct: number; total: number };
   recordAnswer: (correct: boolean) => void;
@@ -68,6 +74,10 @@ interface AppState {
 
   // Reset progress
   resetProgress: () => void;
+
+  // Hydration tracking
+  _hasHydrated: boolean;
+  setHasHydrated: (state: boolean) => void;
 }
 
 export const useAppStore = create<AppState>()(
@@ -104,6 +114,17 @@ export const useAppStore = create<AppState>()(
             ? s.bookmarks.filter((i) => i !== idx)
             : [...s.bookmarks, idx],
         })),
+
+      // Learned signs
+      learnedSigns: [],
+      markSignLearned: (name) =>
+        set((s) => ({
+          learnedSigns: s.learnedSigns.includes(name)
+            ? s.learnedSigns
+            : [...s.learnedSigns, name],
+        })),
+      signQuizScore: 0,
+      addSignQuizScore: (n) => set((s) => ({ signQuizScore: s.signQuizScore + n })),
 
       // Progress
       progress: { answered: 0, correct: 0, total: 700 },
@@ -216,11 +237,17 @@ export const useAppStore = create<AppState>()(
           streak: 1,
           lives: 5,
           bookmarks: [],
+          learnedSigns: [],
+          signQuizScore: 0,
           progress: { answered: 0, correct: 0, total: 700 },
           stars: {},
           quiz: null,
           screen: 'home',
         }),
+
+      // Hydration tracking
+      _hasHydrated: false,
+      setHasHydrated: (state) => set({ _hasHydrated: state }),
     }),
     {
       name: 'patente-b-storage',
@@ -231,9 +258,15 @@ export const useAppStore = create<AppState>()(
         streak: state.streak,
         lives: state.lives,
         bookmarks: state.bookmarks,
+        learnedSigns: state.learnedSigns,
+        signQuizScore: state.signQuizScore,
         progress: state.progress,
         stars: state.stars,
       }),
+      storage: createJSONStorage(() => localStorage),
+      onRehydrateStorage: () => (state) => {
+        state?.setHasHydrated(true);
+      },
     }
   )
 );

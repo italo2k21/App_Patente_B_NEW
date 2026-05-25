@@ -162,6 +162,48 @@ export const T: Translations = {
   dict_studying: { it: 'Sto studiando', es: 'Estoy estudiando' },
   dict_progress: { it: '{known} di {total} imparati', es: '{known} de {total} aprendidos' },
 
+  // Sign Quiz Mode
+  dict_quiz_mode: { it: 'Quiz Segnali', es: 'Quiz de Señales' },
+  dict_quiz_mode_desc: { it: 'Indovina il significato del segnale tra 4 opzioni', es: 'Adivina el significado de la señal entre 4 opciones' },
+  dict_quiz_start: { it: 'Inizia Quiz', es: 'Iniciar Quiz' },
+  dict_quiz_question: { it: 'Quale è il significato di questo segnale?', es: '¿Cuál es el significado de esta señal?' },
+  dict_quiz_correct: { it: 'Corretto! 🎉', es: '¡Correcto! 🎉' },
+  dict_quiz_wrong: { it: 'Sbagliato 😅', es: 'Incorrecto 😅' },
+  dict_quiz_answer_was: { it: 'La risposta corretta era:', es: 'La respuesta correcta era:' },
+  dict_quiz_next: { it: 'Avanti', es: 'Siguiente' },
+  dict_quiz_results: { it: 'Risultati Quiz', es: 'Resultados del Quiz' },
+  dict_quiz_score: { it: 'Hai ottenuto {n}/{total}!', es: '¡Obtuviste {n}/{total}!' },
+  dict_quiz_xp_earned: { it: '+{n} XP guadagnati!', es: '¡+{n} XP ganados!' },
+  dict_quiz_retry: { it: 'Riprova', es: 'Reintentar' },
+  dict_quiz_back_dict: { it: 'Torna al Dizionario', es: 'Volver al Diccionario' },
+  dict_quiz_of: { it: '{n} di {total}', es: '{n} de {total}' },
+
+  // Learning Progress
+  dict_learned_progress: { it: 'Progresso apprendimento', es: 'Progreso de aprendizaje' },
+  dict_learned_pct: { it: '{pct}% imparati', es: '{pct}% aprendidos' },
+  dict_sign_learned: { it: 'Imparato ✓', es: 'Aprendido ✓' },
+  dict_sign_not_learned: { it: 'Da imparare', es: 'Por aprender' },
+  dict_mark_learned: { it: 'Segna come imparato', es: 'Marcar como aprendido' },
+
+  // Spanish descriptions toggle
+  dict_show_spanish: { it: 'Mostrar en Español', es: 'Mostrar en Español' },
+  dict_show_italian: { it: 'Mostra in Italiano', es: 'Mostrar en Italiano' },
+  dict_description_es: { it: 'Descrizione (ES)', es: 'Descripción (ES)' },
+  dict_description_it: { it: 'Descrizione (IT)', es: 'Descripción (IT)' },
+
+  // Enhanced Dictionary UI
+  dict_grid_view: { it: 'Griglia', es: 'Cuadrícula' },
+  dict_card_view: { it: 'Flashcard', es: 'Flashcard' },
+  dict_quiz_view: { it: 'Quiz', es: 'Quiz' },
+  dict_close: { it: 'Chiudi', es: 'Cerrar' },
+  dict_total_signs: { it: '{n} segnali totali', es: '{n} señales totales' },
+
+  // Home - Continue section
+  home_continue: { it: 'Continua da dove sei rimasto', es: 'Continúa donde te quedaste' },
+  home_continue_desc: { it: 'Hai già iniziato ad allenarti. Riprendi!', es: 'Ya empezaste a entrenar. ¡Continúa!' },
+  home_signs_learned: { it: 'Segnali imparati', es: 'Señales aprendidas' },
+  home_sign_quiz_score: { it: 'Miglior punteggio Quiz Segnali', es: 'Mejor puntuación Quiz Señales' },
+
   // Misc
   loading: { it: 'Caricamento...', es: 'Cargando...' },
   no_saved: { it: 'Nessuna domanda salvata', es: 'Ninguna pregunta guardada' },
