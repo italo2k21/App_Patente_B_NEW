@@ -8,11 +8,36 @@ function t(key: string, lang: 'it' | 'es'): string {
   return T[key]?.[lang] ?? key;
 }
 
+/** Get the localized name for a sign */
+function signName(sign: Sign, lang: 'it' | 'es'): string {
+  return lang === 'es' && sign.name_es ? sign.name_es : sign.name;
+}
+
+/** Get the localized description for a sign */
+function signDesc(sign: Sign, lang: 'it' | 'es'): string {
+  return lang === 'es' && sign.description_es ? sign.description_es : sign.description;
+}
+
+/** Get the localized shape for a sign */
+function signShape(sign: Sign, lang: 'it' | 'es'): string {
+  return lang === 'es' && sign.shape_es ? sign.shape_es : sign.shape;
+}
+
+/** Get the localized color scheme for a sign */
+function signColors(sign: Sign, lang: 'it' | 'es'): string {
+  return lang === 'es' && sign.colorScheme_es ? sign.colorScheme_es : sign.colorScheme;
+}
+
 interface Sign {
   category: string;
   categoryName: string;
   name: string;
   description: string;
+  name_es?: string;
+  description_es?: string;
+  categoryName_es?: string;
+  shape_es?: string;
+  colorScheme_es?: string;
   page: number;
   imageFile: string;
   shape: string;
@@ -26,6 +51,8 @@ interface SignCategory {
   code: string;
   name: string;
   description: string;
+  name_es?: string;
+  description_es?: string;
   shape: string;
   colorScheme: string;
   signCount: number;
@@ -284,7 +311,7 @@ function SignQuizMode({ signs, lang, onBack }: { signs: Sign[]; lang: 'it' | 'es
                   <span className="w-6 h-6 rounded-full border-2 border-current flex items-center justify-center text-[11px] font-black flex-shrink-0">
                     {String.fromCharCode(65 + idx)}
                   </span>
-                  <span className="line-clamp-2">{opt.name}</span>
+                  <span className="line-clamp-2">{signName(opt, lang)}</span>
                 </span>
               </button>
             );
@@ -299,7 +326,7 @@ function SignQuizMode({ signs, lang, onBack }: { signs: Sign[]; lang: 'it' | 'es
             </div>
             {selected !== correctIdx && (
               <div className="text-center text-xs text-[#777] font-bold mb-3">
-                {t('dict_quiz_answer_was', lang)} <span className="text-[#3c3c3c]">{quizSigns[currentQ].name}</span>
+                {t('dict_quiz_answer_was', lang)} <span className="text-[#3c3c3c]">{signName(quizSigns[currentQ], lang)}</span>
               </div>
             )}
             <button
@@ -360,7 +387,7 @@ function SignDetailModal({ sign, lang, onClose, isLearned, onMarkLearned }: {
         {/* Content */}
         <div className="p-6">
           {/* Name */}
-          <h3 className="text-lg font-black text-[#3c3c3c] mb-3">{sign.name}</h3>
+          <h3 className="text-lg font-black text-[#3c3c3c] mb-3">{signName(sign, lang)}</h3>
 
           {/* Description */}
           <div className="mb-4">
@@ -368,25 +395,49 @@ function SignDetailModal({ sign, lang, onClose, isLearned, onMarkLearned }: {
               {t('dict_description', lang)}
             </div>
             <div className="text-sm text-[#555] leading-relaxed font-medium">
-              {sign.description}
+              {signDesc(sign, lang)}
             </div>
           </div>
 
-          {/* Spanish toggle */}
-          <button
-            onClick={() => setShowSpanish(!showSpanish)}
-            className="flex items-center gap-2 text-xs font-extrabold text-[#1cb0f6] mb-3 hover:underline"
-          >
-            {showSpanish ? '🇮🇹' : '🇪🇸'} {showSpanish ? t('dict_show_italian', lang) : t('dict_show_spanish', lang)}
-          </button>
-          {showSpanish && (
-            <div className="mb-4 p-3 rounded-xl bg-[#f0f7ff] border border-[#bce6f9]">
-              <div className="text-[11px] font-extrabold text-[#1cb0f6] uppercase tracking-wider mb-1.5">
-                🇪🇸 {t('dict_description_es', lang)}
-              </div>
-              <div className="text-sm text-[#555] leading-relaxed font-medium">
-                {ES_DESCRIPTION_MAP[sign.category] || sign.description}
-              </div>
+          {/* Toggle to see original language */}
+          {lang === 'es' && sign.description_es && sign.description !== sign.description_es && (
+            <div className="mb-4">
+              <button
+                onClick={() => setShowSpanish(!showSpanish)}
+                className="flex items-center gap-2 text-xs font-extrabold text-[#1cb0f6] mb-3 hover:underline"
+              >
+                {showSpanish ? '🇪🇸' : '🇮🇹'} {showSpanish ? t('dict_show_spanish', lang) : t('dict_show_italian', lang)}
+              </button>
+              {showSpanish && (
+                <div className="p-3 rounded-xl bg-[#f0f7ff] border border-[#bce6f9]">
+                  <div className="text-[11px] font-extrabold text-[#1cb0f6] uppercase tracking-wider mb-1.5">
+                    🇮🇹 {t('dict_description_it', lang)}
+                  </div>
+                  <div className="text-sm text-[#555] leading-relaxed font-medium">
+                    {sign.description}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+          {lang === 'it' && sign.description_es && (
+            <div className="mb-4">
+              <button
+                onClick={() => setShowSpanish(!showSpanish)}
+                className="flex items-center gap-2 text-xs font-extrabold text-[#1cb0f6] mb-3 hover:underline"
+              >
+                {showSpanish ? '🇮🇹' : '🇪🇸'} {showSpanish ? t('dict_show_italian', lang) : t('dict_show_spanish', lang)}
+              </button>
+              {showSpanish && (
+                <div className="p-3 rounded-xl bg-[#f0f7ff] border border-[#bce6f9]">
+                  <div className="text-[11px] font-extrabold text-[#1cb0f6] uppercase tracking-wider mb-1.5">
+                    🇪🇸 {t('dict_description_es', lang)}
+                  </div>
+                  <div className="text-sm text-[#555] leading-relaxed font-medium">
+                    {sign.description_es}
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
@@ -396,13 +447,13 @@ function SignDetailModal({ sign, lang, onClose, isLearned, onMarkLearned }: {
               <div className="text-[10px] font-extrabold text-[#999] uppercase tracking-wider mb-0.5">
                 {t('dict_shape', lang)}
               </div>
-              <div className="text-xs text-[#555] font-bold">{sign.shape}</div>
+              <div className="text-xs text-[#555] font-bold">{signShape(sign, lang)}</div>
             </div>
             <div className="bg-[#f9f9f9] rounded-xl p-2.5 border border-[#e5e5e5]">
               <div className="text-[10px] font-extrabold text-[#999] uppercase tracking-wider mb-0.5">
                 {t('dict_colors', lang)}
               </div>
-              <div className="text-xs text-[#555] font-bold">{sign.colorScheme}</div>
+              <div className="text-xs text-[#555] font-bold">{signColors(sign, lang)}</div>
             </div>
           </div>
 
@@ -478,7 +529,10 @@ export default function DictionaryScreen() {
         (s) =>
           s.name.toLowerCase().includes(query) ||
           s.description.toLowerCase().includes(query) ||
-          s.categoryName.toLowerCase().includes(query)
+          s.categoryName.toLowerCase().includes(query) ||
+          (s.name_es && s.name_es.toLowerCase().includes(query)) ||
+          (s.description_es && s.description_es.toLowerCase().includes(query)) ||
+          (s.categoryName_es && s.categoryName_es.toLowerCase().includes(query))
       );
     }
     return result;
@@ -763,7 +817,7 @@ export default function DictionaryScreen() {
                       {/* Info */}
                       <div className="p-2.5 pt-0">
                         <div className="text-[11px] sm:text-xs font-black text-[#3c3c3c] leading-tight mb-1 line-clamp-2">
-                          {sign.name}
+                          {signName(sign, lang)}
                         </div>
                         <span className={`inline-block px-2 py-0.5 rounded-full text-[9px] font-extrabold border ${colors.badge}`}>
                           {CATEGORY_ICONS[sign.category]}
@@ -831,7 +885,7 @@ export default function DictionaryScreen() {
                     style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
                   >
                     <div className="text-sm font-extrabold text-[#afafaf] uppercase tracking-wider mb-4">
-                      {currentFlashcard.name}
+                      {signName(currentFlashcard, lang)}
                     </div>
                     {currentFlashcard.imageFile ? (
                       <img
@@ -859,34 +913,36 @@ export default function DictionaryScreen() {
                     }}
                   >
                     <div className="text-base font-black text-[#3c3c3c] mb-3 text-center">
-                      {currentFlashcard.name}
+                      {signName(currentFlashcard, lang)}
                     </div>
                     <div className="flex-1 overflow-y-auto">
                       <div className="text-sm text-[#555] leading-relaxed font-medium">
-                        {currentFlashcard.description}
+                        {signDesc(currentFlashcard, lang)}
                       </div>
 
-                      {/* Spanish description toggle */}
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setShowSpanishDesc(!showSpanishDesc);
-                        }}
-                        className="flex items-center gap-1 text-[11px] font-extrabold text-[#1cb0f6] mt-3 hover:underline"
-                      >
-                        {showSpanishDesc ? '🇮🇹' : '🇪🇸'} {showSpanishDesc ? t('dict_show_italian', lang) : t('dict_show_spanish', lang)}
-                      </button>
+                      {/* Toggle to see other language */}
+                      {(lang === 'es' ? currentFlashcard.description !== currentFlashcard.description_es : !!currentFlashcard.description_es) && (
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setShowSpanishDesc(!showSpanishDesc);
+                          }}
+                          className="flex items-center gap-1 text-[11px] font-extrabold text-[#1cb0f6] mt-3 hover:underline"
+                        >
+                          {showSpanishDesc ? (lang === 'es' ? '🇪🇸' : '🇮🇹') : (lang === 'es' ? '🇮🇹' : '🇪🇸')} {showSpanishDesc ? (lang === 'es' ? 'Español' : 'Italiano') : (lang === 'es' ? 'Italiano' : 'Español')}
+                        </button>
+                      )}
                       {showSpanishDesc && (
                         <div className="mt-2 p-2.5 rounded-xl bg-[#f0f7ff] border border-[#bce6f9]">
                           <div className="text-[11px] text-[#555] leading-relaxed font-medium">
-                            {ES_DESCRIPTION_MAP[currentFlashcard.category] || currentFlashcard.description}
+                            {lang === 'es' ? currentFlashcard.description : (currentFlashcard.description_es || currentFlashcard.description)}
                           </div>
                         </div>
                       )}
                     </div>
                     <div className="mt-3 pt-3 border-t border-[#e5e5e5]">
                       <div className="text-[10px] text-[#bbb] font-bold">
-                        {t('dict_shape', lang)}: {currentFlashcard.shape}
+                        {t('dict_shape', lang)}: {signShape(currentFlashcard, lang)}
                       </div>
                     </div>
                   </div>
