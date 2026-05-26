@@ -46,7 +46,7 @@ function CircularProgress({ value, max, size = 80, strokeWidth = 6, color = '#58
 }
 
 export default function HomeScreen() {
-  const { lang, setLang, setScreen, startQuiz, xp, streak, lives, progress, bookmarks, settings, learnedSigns, signQuizScore } = useAppStore();
+  const { lang, setLang, setScreen, startQuiz, xp, streak, lives, progress, bookmarks, settings, learnedSigns, signQuizScore, isAuthenticated, user } = useAppStore();
   const { theme, setTheme } = useTheme();
 
   const accuracyPct = progress.answered > 0 ? Math.round((progress.correct / progress.answered) * 100) : 0;
@@ -117,6 +117,15 @@ export default function HomeScreen() {
           >
             {theme === 'dark' ? '☀️' : '🌙'}
           </button>
+          {isAuthenticated && (
+            <button
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/20 border border-white/30 flex items-center justify-center text-base active:scale-95 transition-all"
+              onClick={() => setScreen('profile')}
+              title={t('home_profile', lang)}
+            >
+              👤
+            </button>
+          )}
           <button
             className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/20 border border-white/30 flex items-center justify-center text-base active:scale-95 transition-all"
             onClick={() => setScreen('settings')}
@@ -141,6 +150,37 @@ export default function HomeScreen() {
           <span className="text-xs sm:text-sm font-extrabold text-[#1a1a2e] dark:text-[#e0e0e0]">{t('hearts_count', lang).replace('{n}', String(lives)).replace('{max}', '5')}</span>
         </div>
       </div>
+
+      {/* Auth Banner - Welcome or Register prompt */}
+      {isAuthenticated && user ? (
+        <div className="bg-gradient-to-r from-[#e8f7ff] to-[#d7ffb8] dark:from-[#1a2a3e] dark:to-[#1a3020] px-4 py-2.5 border-b border-[#bce6f9] dark:border-[#1a3a4e]">
+          <div className="flex items-center justify-between max-w-[720px] mx-auto">
+            <div className="text-xs font-extrabold text-[#3c3c3c] dark:text-[#e0e0e0]">
+              {t('home_welcome', lang).replace('{name}', user.displayName || user.username)}
+            </div>
+            <button
+              onClick={() => setScreen('profile')}
+              className="text-[10px] font-extrabold text-[#1cb0f6] hover:underline flex items-center gap-1"
+            >
+              👤 {t('home_profile', lang)}
+            </button>
+          </div>
+        </div>
+      ) : !isAuthenticated ? (
+        <div className="bg-gradient-to-r from-[#fff3e0] to-[#ffe0b2] dark:from-[#2a2010] dark:to-[#2a2515] px-4 py-2.5 border-b border-[#ffb74d] dark:border-[#6a4a20]">
+          <div className="flex items-center justify-between max-w-[720px] mx-auto">
+            <div className="text-xs font-extrabold text-[#8a6a3a] dark:text-[#c0a060]">
+              {t('home_register_prompt', lang)}
+            </div>
+            <button
+              onClick={() => setScreen('login')}
+              className="text-[10px] font-extrabold bg-[#1cb0f6] text-white px-3 py-1.5 rounded-xl border border-[#1899d6] shadow-[0_2px_0_#1899d6] active:translate-y-0.5 active:shadow-none transition-all"
+            >
+              {t('home_register_btn', lang)}
+            </button>
+          </div>
+        </div>
+      ) : null}
 
       {/* Continue where you left off */}
       {hasProgress && (

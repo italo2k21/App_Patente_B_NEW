@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { useAppStore } from '@/lib/store';
 import HomeScreen from '@/components/quiz/HomeScreen';
 import QuizScreen from '@/components/quiz/QuizScreen';
@@ -7,6 +8,8 @@ import ResultsScreen from '@/components/quiz/ResultsScreen';
 import StudyScreen from '@/components/quiz/StudyScreen';
 import DictionaryScreen from '@/components/quiz/DictionaryScreen';
 import { SettingsScreen, GameOverScreen } from '@/components/quiz/SettingsScreen';
+import AuthScreen from '@/components/quiz/AuthScreen';
+import ProfileScreen from '@/components/quiz/ProfileScreen';
 
 function LoadingScreen() {
   return (
@@ -26,15 +29,59 @@ function LoadingScreen() {
 export default function Home() {
   const screen = useAppStore((s) => s.screen);
   const hasHydrated = useAppStore((s) => s._hasHydrated);
+  const isAuthenticated = useAppStore((s) => s.isAuthenticated);
+  const isLoadingAuth = useAppStore((s) => s.isLoadingAuth);
+  const token = useAppStore((s) => s.token);
+  const setUser = useAppStore((s) => s.setUser);
+  const setIsLoadingAuth = useAppStore((s) => s.setIsLoadingAuth);
+  const loadFromServer = useAppStore((s) => s.loadFromServer);
+  const logout = useAppStore((s) => s.logout);
+
+  // Verify token on app load
+  useEffect(() => {
+    if (!hasHydrated) return;
+
+    async function verifyAuth() {
+      if (token) {
+        try {
+          const res = await fetch('/api/auth/me', {
+            headers: { 'Authorization': `Bearer ${token}` },
+          });
+          if (res.ok) {
+            const data = await res.json();
+            setUser(data.user, token);
+            await loadFromServer();
+          } else {
+            // Token invalid, clear auth
+            logout();
+          }
+        } catch {
+          // Network error - keep token, try later
+          setIsLoadingAuth(false);
+        }
+      } else {
+        // No token, show login/home
+        setIsLoadingAuth(false);
+      }
+    }
+
+    verifyAuth();
+  }, [hasHydrated, token, setUser, setIsLoadingAuth, loadFromServer, logout]);
 
   // Don't render app screens until Zustand has rehydrated from localStorage
-  // This prevents hydration mismatches between server and client
   if (!hasHydrated) {
+    return <LoadingScreen />;
+  }
+
+  // Show loading while verifying auth
+  if (isLoadingAuth && token) {
     return <LoadingScreen />;
   }
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-[#f0f4f8] to-[#e8eef5] dark:from-[#0f0f1a] dark:to-[#0a0a18]">
+      {screen === 'login' && <AuthScreen />}
+      {screen === 'profile' && <ProfileScreen />}
       {screen === 'home' && <HomeScreen />}
       {screen === 'quiz' && <QuizScreen />}
       {screen === 'results' && <ResultsScreen />}

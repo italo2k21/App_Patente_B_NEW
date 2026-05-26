@@ -8,7 +8,7 @@ function t(key: string, lang: 'it' | 'es'): string {
 }
 
 export function SettingsScreen() {
-  const { lang, setScreen, settings, toggleSetting, resetProgress } = useAppStore();
+  const { lang, setScreen, settings, toggleSetting, resetProgress, isAuthenticated, user, logout } = useAppStore();
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -68,6 +68,29 @@ export function SettingsScreen() {
         >
           {t('settings_reset', lang)}
         </button>
+
+        {/* Auth section */}
+        <div className="mt-4">
+          {isAuthenticated && user ? (
+            <button
+              onClick={() => {
+                if (confirm(t('settings_logout_confirm', lang))) {
+                  logout();
+                }
+              }}
+              className="w-full inline-flex items-center justify-center gap-2 font-black uppercase rounded-2xl py-3 sm:py-3.5 px-4 sm:px-5 text-[13px] sm:text-[15px] transition-all border-2 border-[#e5e5e5] dark:border-[#333] bg-white dark:bg-[#1a1a2e] shadow-[0_3px_0_#e5e5e5] dark:shadow-[0_3px_0_#333] text-[#3c3c3c] dark:text-[#e0e0e0] active:translate-y-1 active:shadow-none"
+            >
+              {t('settings_logout', lang)}
+            </button>
+          ) : (
+            <button
+              onClick={() => setScreen('login')}
+              className="w-full inline-flex items-center justify-center gap-2 font-black uppercase rounded-2xl py-3 sm:py-3.5 px-4 sm:px-5 text-[13px] sm:text-[15px] transition-all border-2 border-[#1cb0f6] bg-[#1cb0f6] shadow-[0_3px_0_#1899d6] text-white active:translate-y-1 active:shadow-none"
+            >
+              {t('settings_login', lang)}
+            </button>
+          )}
+        </div>
 
         <div className="text-center pt-2 pb-6">
           <div className="h-0.5 bg-gradient-to-r from-[#009246] via-white to-[#CE2B37] mx-auto mb-3 max-w-[200px] rounded-full" />

@@ -22,7 +22,13 @@ export interface QuizState {
   finished: boolean;
 }
 
-export type Screen = 'home' | 'quiz' | 'results' | 'study' | 'settings' | 'gameover' | 'dictionary';
+export type Screen = 'home' | 'quiz' | 'results' | 'study' | 'settings' | 'gameover' | 'dictionary' | 'login' | 'profile';
+
+export interface AuthUser {
+  id: string;
+  username: string;
+  displayName: string | null;
+}
 
 interface AppState {
   // Language
@@ -74,6 +80,22 @@ interface AppState {
 
   // Reset progress
   resetProgress: () => void;
+
+  // Auth state
+  user: AuthUser | null;
+  token: string | null;
+  isAuthenticated: boolean;
+  isLoadingAuth: boolean;
+
+  // Auth actions
+  setUser: (user: AuthUser, token: string) => void;
+  logout: () => void;
+  setIsLoadingAuth: (loading: boolean) => void;
+
+  // Sync actions
+  syncToServer: () => Promise<void>;
+  loadFromServer: () => Promise<void>;
+  saveQuizHistory: (mode: string, totalQuestions: number, correctAnswers: number, errors: number, timeTaken: number, passed: boolean) => Promise<void>;
 
   // Hydration tracking
   _hasHydrated: boolean;
@@ -223,6 +245,35 @@ export const useAppStore = create<AppState>()(
         if (passRate >= 0.8) {
           set((s) => ({ streak: s.streak + 1 }));
         }
+
+        // If authenticated, save quiz history and sync progress
+        const state = get();
+        if (state.isAuthenticated && state.token) {
+          const elapsed = Math.round((Date.now() - q.startTime) / 1000);
+          const correctAnswers = q.answers.filter((a) => a.correct).length;
+          const errors = q.answers.filter((a) => !a.correct).length;
+          const passed = errors <= 4;
+
+          // Save quiz history (fire and forget)
+          fetch('/api/quiz-history', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${state.token}`,
+            },
+            body: JSON.stringify({
+              mode: q.mode,
+              totalQuestions: q.questions.length,
+              correctAnswers,
+              errors,
+              timeTaken: elapsed,
+              passed,
+            }),
+          }).catch(() => {});
+
+          // Sync progress to server
+          state.syncToServer();
+        }
       },
       resetQuiz: () => set({ quiz: null }),
 
@@ -245,6 +296,104 @@ export const useAppStore = create<AppState>()(
           screen: 'home',
         }),
 
+      // Auth state
+      user: null,
+      token: null,
+      isAuthenticated: false,
+      isLoadingAuth: true,
+
+      // Auth actions
+      setUser: (user, token) => set({ user, token, isAuthenticated: true, isLoadingAuth: false }),
+      logout: () => {
+        set({
+          user: null,
+          token: null,
+          isAuthenticated: false,
+          isLoadingAuth: false,
+        });
+        // Call logout API to clear cookie
+        fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
+      },
+      setIsLoadingAuth: (loading) => set({ isLoadingAuth: loading }),
+
+      // Sync to server
+      syncToServer: async () => {
+        const state = get();
+        if (!state.isAuthenticated || !state.token) return;
+
+        try {
+          await fetch('/api/progress/sync', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${state.token}`,
+            },
+            body: JSON.stringify({
+              xp: state.xp,
+              streak: state.streak,
+              lives: state.lives,
+              progress: state.progress,
+              learnedSigns: state.learnedSigns,
+              signQuizScore: state.signQuizScore,
+              stars: state.stars,
+              bookmarks: state.bookmarks,
+            }),
+          });
+        } catch {
+          // Silent fail - will retry later
+        }
+      },
+
+      // Load from server
+      loadFromServer: async () => {
+        const state = get();
+        if (!state.isAuthenticated || !state.token) return;
+
+        try {
+          const res = await fetch('/api/progress/load', {
+            headers: { 'Authorization': `Bearer ${state.token}` },
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data.progress) {
+              const p = data.progress;
+              // Merge server progress into local state (server wins if both exist)
+              set({
+                xp: p.xp,
+                streak: p.streak,
+                lives: p.lives,
+                progress: { answered: p.answered, correct: p.correct, total: p.total },
+                learnedSigns: p.learnedSigns,
+                signQuizScore: p.signQuizScore,
+                stars: p.stars,
+                bookmarks: p.bookmarks,
+              });
+            }
+          }
+        } catch {
+          // Silent fail - use local data
+        }
+      },
+
+      // Save quiz history
+      saveQuizHistory: async (mode, totalQuestions, correctAnswers, errors, timeTaken, passed) => {
+        const state = get();
+        if (!state.isAuthenticated || !state.token) return;
+
+        try {
+          await fetch('/api/quiz-history', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${state.token}`,
+            },
+            body: JSON.stringify({ mode, totalQuestions, correctAnswers, errors, timeTaken, passed }),
+          });
+        } catch {
+          // Silent fail
+        }
+      },
+
       // Hydration tracking
       _hasHydrated: false,
       setHasHydrated: (state) => set({ _hasHydrated: state }),
@@ -262,6 +411,8 @@ export const useAppStore = create<AppState>()(
         signQuizScore: state.signQuizScore,
         progress: state.progress,
         stars: state.stars,
+        user: state.user,
+        token: state.token,
       }),
       storage: createJSONStorage(() => localStorage),
       onRehydrateStorage: () => (state) => {
