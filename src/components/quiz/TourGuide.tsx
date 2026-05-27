@@ -170,9 +170,10 @@ export default function TourGuide() {
     }
   }, [step]);
 
-  // Calculate target position
+  // Calculate target position (client-only, guarded by active flag)
   const updatePosition = useCallback(() => {
     if (!active || !currentStep || !mountedRef.current) return;
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
     try {
       const el = document.querySelector(currentStep.target);
@@ -378,8 +379,8 @@ export default function TourGuide() {
         style={{
           top: targetRect.top - padding - 4,
           left: targetRect.left - padding - 4,
-          width: 12,
-          height: 12,
+          width: '12px',
+          height: '12px',
         }}
       >
         <div className="w-3 h-3 rounded-full bg-[#1cb0f6]" />

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import { useAppStore } from '@/lib/store';
 import HomeScreen from '@/components/quiz/HomeScreen';
 import QuizScreen from '@/components/quiz/QuizScreen';
@@ -10,7 +11,10 @@ import DictionaryScreen from '@/components/quiz/DictionaryScreen';
 import { SettingsScreen, GameOverScreen } from '@/components/quiz/SettingsScreen';
 import AuthScreen from '@/components/quiz/AuthScreen';
 import ProfileScreen from '@/components/quiz/ProfileScreen';
-import TourGuide from '@/components/quiz/TourGuide';
+
+// TourGuide uses document.querySelector, window.addEventListener, getBoundingClientRect, etc.
+// It MUST be loaded client-only to prevent SSR crashes.
+const TourGuide = dynamic(() => import('@/components/quiz/TourGuide'), { ssr: false });
 
 function LoadingScreen() {
   return (
