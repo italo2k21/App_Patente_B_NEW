@@ -10,6 +10,7 @@ import DictionaryScreen from '@/components/quiz/DictionaryScreen';
 import { SettingsScreen, GameOverScreen } from '@/components/quiz/SettingsScreen';
 import AuthScreen from '@/components/quiz/AuthScreen';
 import ProfileScreen from '@/components/quiz/ProfileScreen';
+import TourGuide from '@/components/quiz/TourGuide';
 
 function LoadingScreen() {
   return (
@@ -89,6 +90,7 @@ export default function Home() {
       {screen === 'dictionary' && <DictionaryScreen />}
       {screen === 'settings' && <SettingsScreen />}
       {screen === 'gameover' && <GameOverScreen />}
+      <TourGuide />
     </main>
   );
 }

@@ -274,4 +274,11 @@ export const T: Translations = {
   settings_logout: { it: 'Esci dall\'account', es: 'Cerrar sesión' },
   settings_login: { it: 'Accedi', es: 'Iniciar sesión' },
   settings_logout_confirm: { it: 'Vuoi uscire dal tuo account?', es: '¿Quieres cerrar tu sesión?' },
+
+  // Tour Guide
+  tour_btn_title: { it: 'Guida Interattiva', es: 'Guía Interactiva' },
+  tour_welcome_title: { it: '🧭 Benvenuto nella Guida!', es: '🧭 ¡Bienvenido a la Guía!' },
+  tour_welcome_desc: { it: 'Ti guideremo attraverso tutte le funzionalità dell\'app. Scoprirai come cambiare lingua, usare i diversi modi di studio e molto altro!', es: 'Te guiaremos por todas las funciones de la app. ¡Descubrirás cómo cambiar idioma, usar los diferentes modos de estudio y mucho más!' },
+  tour_complete_title: { it: '🎉 Tour Completato!', es: '🎉 ¡Tour Completado!' },
+  tour_complete_desc: { it: 'Ora conosci tutte le funzionalità! Inizia con una Simulazione Esame per testare le tue conoscenze. Buono studio!', es: '¡Ahora conoces todas las funciones! Comienza con una Simulación de Examen para probar tus conocimientos. ¡Buen estudio!' },
 };

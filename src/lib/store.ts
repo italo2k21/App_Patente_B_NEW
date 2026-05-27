@@ -97,6 +97,10 @@ interface AppState {
   loadFromServer: () => Promise<void>;
   saveQuizHistory: (mode: string, totalQuestions: number, correctAnswers: number, errors: number, timeTaken: number, passed: boolean) => Promise<void>;
 
+  // Tour guide
+  tourCompleted: boolean;
+  setTourCompleted: (completed: boolean) => void;
+
   // Hydration tracking
   _hasHydrated: boolean;
   setHasHydrated: (state: boolean) => void;
@@ -394,6 +398,10 @@ export const useAppStore = create<AppState>()(
         }
       },
 
+      // Tour guide
+      tourCompleted: false,
+      setTourCompleted: (completed) => set({ tourCompleted: completed }),
+
       // Hydration tracking
       _hasHydrated: false,
       setHasHydrated: (state) => set({ _hasHydrated: state }),
@@ -413,6 +421,7 @@ export const useAppStore = create<AppState>()(
         stars: state.stars,
         user: state.user,
         token: state.token,
+        tourCompleted: state.tourCompleted,
       }),
       storage: createJSONStorage(() => localStorage),
       onRehydrateStorage: () => (state) => {
