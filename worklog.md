@@ -41,3 +41,25 @@ Stage Summary:
 - FIX: Dynamic import with `ssr: false` in page.tsx + SSR guards in TourGuide.tsx
 - App now loads correctly without any client-side exceptions
 - Screenshots saved to /home/z/my-project/download/
+
+---
+Task ID: 1
+Agent: Main Agent
+Task: Generate PDF manual for compiling and running the Patente B app from VSCode
+
+Work Log:
+- Read project configuration files: package.json, next.config.ts, tsconfig.json, prisma/schema.prisma, .env
+- Read key source files: page.tsx, layout.tsx, TourGuide.tsx, store.ts, auth.ts, globals.css, error.tsx, HomeScreen.tsx
+- Identified all API routes, components, and architecture patterns
+- Generated color palette using pdf.py palette.generate
+- Created comprehensive PDF manual (17 pages) covering: project description, prerequisites, project structure, installation, commands, database schema, environment variables, architecture, components, API routes, state management, authentication, VSCode development workflow, production build, troubleshooting, and TourGuide notes
+- Fixed font compatibility issues (Tinos/Carlito were not valid TTF, switched to Liberation Serif/Sans)
+- Fixed font name references in Paragraph content (DejaVuSans → DejaVuMono)
+- Ran PDF QA checks - all critical checks passed
+- Ran font check - 0 issues
+- Branded PDF with Z.ai metadata
+
+Stage Summary:
+- Generated: /home/z/my-project/download/manual_compilacion_patente_b.pdf (99KB, 17 pages)
+- All quality checks passed (3 minor warnings about margins on TOC/last pages)
+- Manual covers complete development workflow from VSCode setup to production deployment
