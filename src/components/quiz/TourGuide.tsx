@@ -296,7 +296,6 @@ export default function TourGuide() {
             <div className="w-[72px] h-[72px] rounded-full animate-tour-pulse-ring"
               style={{
                 background: 'conic-gradient(from 0deg, #1cb0f6 0deg, transparent 15deg, #1cb0f6 30deg, transparent 45deg, #1cb0f6 60deg, transparent 75deg, #1cb0f6 90deg, transparent 105deg, #1cb0f6 120deg, transparent 135deg, #1cb0f6 150deg, transparent 165deg, #1cb0f6 180deg, transparent 195deg, #1cb0f6 210deg, transparent 225deg, #1cb0f6 240deg, transparent 255deg, #1cb0f6 270deg, transparent 285deg, #1cb0f6 300deg, transparent 315deg, #1cb0f6 330deg, transparent 345deg, #1cb0f6 360deg)',
-                animation: 'tour-spin 8s linear infinite, tour-pulse 2s ease-in-out infinite',
               }}
             />
           </div>
@@ -331,7 +330,7 @@ export default function TourGuide() {
   if (!targetRect) {
     return (
       <div className="fixed inset-0 z-[9998] bg-black/40 flex items-center justify-center">
-        <div className="w-8 h-8 border-3 border-white/30 border-t-[#1cb0f6] rounded-full animate-spin" />
+        <div className="w-8 h-8 border-[3px] border-white/30 border-t-[#1cb0f6] rounded-full animate-spin" />
       </div>
     );
   }

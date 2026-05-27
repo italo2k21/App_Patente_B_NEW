@@ -50,6 +50,7 @@ export default function ResultsScreen() {
   }
 
   function handleReviewErrors() {
+    if (!quiz) return;
     const errorQuestions = quiz.answers
       .filter((a) => !a.correct)
       .map((a) => quiz.questions[a.qIdx]);
