@@ -54,56 +54,71 @@ function CategorySlider({ catCounts, lang, startThematic }: {
 }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true); // Default true: assume overflow exists
 
   const checkScroll = useCallback(() => {
     const el = scrollRef.current;
     if (!el) return;
-    setCanScrollLeft(el.scrollLeft > 4);
-    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 4);
+    const left = el.scrollLeft > 4;
+    const right = el.scrollWidth - el.clientWidth - el.scrollLeft > 4;
+    setCanScrollLeft(left);
+    setCanScrollRight(right);
   }, []);
 
   useEffect(() => {
+    // Check immediately and after short delays (content may not be rendered yet)
     checkScroll();
+    const t1 = setTimeout(checkScroll, 100);
+    const t2 = setTimeout(checkScroll, 300);
+    const t3 = setTimeout(checkScroll, 600);
+    const t4 = setTimeout(checkScroll, 1000);
     const el = scrollRef.current;
-    if (!el) return;
-    el.addEventListener('scroll', checkScroll, { passive: true });
+    if (el) {
+      el.addEventListener('scroll', checkScroll, { passive: true });
+    }
     window.addEventListener('resize', checkScroll);
     return () => {
-      el.removeEventListener('scroll', checkScroll);
+      clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4);
+      if (el) el.removeEventListener('scroll', checkScroll);
       window.removeEventListener('resize', checkScroll);
     };
-  }, [checkScroll]);
+  }, [checkScroll, lang]);
 
   const scroll = (dir: 'left' | 'right') => {
     const el = scrollRef.current;
     if (!el) return;
-    const amount = el.clientWidth * 0.7;
+    const amount = el.clientWidth * 0.75;
     el.scrollBy({ left: dir === 'left' ? -amount : amount, behavior: 'smooth' });
   };
 
   return (
-    <div className="relative">
-      {/* Left arrow */}
+    <div className="relative group">
+      {/* Left arrow button */}
+      <button
+        onClick={() => scroll('left')}
+        className={`absolute left-0 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white dark:bg-[#1a1a2e] border-2 border-[#1cb0f6]/40 shadow-lg flex items-center justify-center text-[#1cb0f6] text-lg font-black transition-all hover:bg-[#e8f4ff] dark:hover:bg-[#252540] active:scale-90 ${canScrollLeft ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+        aria-label="Scroll left"
+      >
+        ◀
+      </button>
+
+      {/* Right arrow button */}
+      <button
+        onClick={() => scroll('right')}
+        className={`absolute right-0 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white dark:bg-[#1a1a2e] border-2 border-[#1cb0f6]/40 shadow-lg flex items-center justify-center text-[#1cb0f6] text-lg font-black transition-all hover:bg-[#e8f4ff] dark:hover:bg-[#252540] active:scale-90 ${canScrollRight ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+        aria-label="Scroll right"
+      >
+        ▶
+      </button>
+
+      {/* Left fade gradient */}
       {canScrollLeft && (
-        <button
-          onClick={() => scroll('left')}
-          className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/95 dark:bg-[#1a1a2e]/95 border-2 border-[#1cb0f6]/30 dark:border-[#1cb0f6]/40 shadow-lg flex items-center justify-center text-[#1cb0f6] text-sm font-black transition-all hover:bg-[#e8f4ff] dark:hover:bg-[#252540] active:scale-90 -ml-1"
-          aria-label="Scroll left"
-        >
-          ‹
-        </button>
+        <div className="absolute left-0 top-0 bottom-2 w-10 z-10 pointer-events-none bg-gradient-to-r from-[#f0f4f8] dark:from-[#0f0f1a] to-transparent" />
       )}
 
-      {/* Right arrow */}
+      {/* Right fade gradient */}
       {canScrollRight && (
-        <button
-          onClick={() => scroll('right')}
-          className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/95 dark:bg-[#1a1a2e]/95 border-2 border-[#1cb0f6]/30 dark:border-[#1cb0f6]/40 shadow-lg flex items-center justify-center text-[#1cb0f6] text-sm font-black transition-all hover:bg-[#e8f4ff] dark:hover:bg-[#252540] active:scale-90 -mr-1"
-          aria-label="Scroll right"
-        >
-          ›
-        </button>
+        <div className="absolute right-0 top-0 bottom-2 w-10 z-10 pointer-events-none bg-gradient-to-l from-[#f0f4f8] dark:from-[#0f0f1a] to-transparent" />
       )}
 
       {/* Scrollable container */}
@@ -112,7 +127,7 @@ function CategorySlider({ catCounts, lang, startThematic }: {
         className="flex gap-2 overflow-x-auto pb-2 px-1 category-scroll"
         style={{
           scrollbarWidth: 'thin',
-          scrollbarColor: 'rgba(28,176,246,0.25) transparent',
+          scrollbarColor: 'rgba(28,176,246,0.3) transparent',
           WebkitOverflowScrolling: 'touch',
         }}
       >
@@ -131,9 +146,9 @@ function CategorySlider({ catCounts, lang, startThematic }: {
         })}
       </div>
 
-      {/* Scroll progress indicator dots */}
+      {/* Scroll hint text */}
       {canScrollRight && (
-        <div className="flex justify-center gap-1 mt-1.5">
+        <div className="flex justify-center mt-1">
           <span className="text-[10px] text-[#1cb0f6] font-bold animate-pulse">
             {lang === 'it' ? 'Scorri per altre →' : 'Desliza para más →'}
           </span>
