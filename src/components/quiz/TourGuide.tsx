@@ -128,61 +128,75 @@ export default function TourGuide() {
   const currentStep = TOUR_STEPS[step];
   const totalSteps = TOUR_STEPS.length;
 
+  // Track if component is mounted to prevent state updates after unmount
+  const mountedRef = useRef(true);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => { mountedRef.current = false; };
+  }, []);
+
   // Calculate target position
   const updatePosition = useCallback(() => {
-    if (!active || !currentStep) return;
+    if (!active || !currentStep || !mountedRef.current) return;
 
-    const el = document.querySelector(currentStep.target);
-    if (!el) {
-      // If element not found, try to scroll to it or skip
+    try {
+      const el = document.querySelector(currentStep.target);
+      if (!el) {
+        setTargetRect(null);
+        return;
+      }
+
+      const rect = el.getBoundingClientRect();
+      if (rect.width === 0 && rect.height === 0) {
+        setTargetRect(null);
+        return;
+      }
+      setTargetRect(rect);
+
+      // Calculate tooltip position
+      const padding = currentStep.spotlightPadding || 8;
+      const tooltipWidth = 320;
+      const tooltipHeight = 200;
+      const pos = currentStep.position || 'bottom';
+
+      let top = 0;
+      let left = 0;
+
+      switch (pos) {
+        case 'bottom':
+          top = rect.bottom + padding + 12;
+          left = rect.left + rect.width / 2 - tooltipWidth / 2;
+          break;
+        case 'top':
+          top = rect.top - padding - tooltipHeight - 12;
+          left = rect.left + rect.width / 2 - tooltipWidth / 2;
+          break;
+        case 'left':
+          top = rect.top + rect.height / 2 - tooltipHeight / 2;
+          left = rect.left - padding - tooltipWidth - 12;
+          break;
+        case 'right':
+          top = rect.top + rect.height / 2 - tooltipHeight / 2;
+          left = rect.right + padding + 12;
+          break;
+        case 'center':
+          top = window.innerHeight / 2 - tooltipHeight / 2;
+          left = window.innerWidth / 2 - tooltipWidth / 2;
+          break;
+      }
+
+      // Clamp to viewport
+      left = Math.max(12, Math.min(left, window.innerWidth - tooltipWidth - 12));
+      top = Math.max(12, Math.min(top, window.innerHeight - tooltipHeight - 12));
+
+      setTooltipPos({ top, left });
+
+      // Scroll element into view if not visible
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch {
       setTargetRect(null);
-      return;
     }
-
-    const rect = el.getBoundingClientRect();
-    setTargetRect(rect);
-
-    // Calculate tooltip position
-    const padding = currentStep.spotlightPadding || 8;
-    const tooltipWidth = 320;
-    const tooltipHeight = 200;
-    const pos = currentStep.position || 'bottom';
-
-    let top = 0;
-    let left = 0;
-
-    switch (pos) {
-      case 'bottom':
-        top = rect.bottom + padding + 12;
-        left = rect.left + rect.width / 2 - tooltipWidth / 2;
-        break;
-      case 'top':
-        top = rect.top - padding - tooltipHeight - 12;
-        left = rect.left + rect.width / 2 - tooltipWidth / 2;
-        break;
-      case 'left':
-        top = rect.top + rect.height / 2 - tooltipHeight / 2;
-        left = rect.left - padding - tooltipWidth - 12;
-        break;
-      case 'right':
-        top = rect.top + rect.height / 2 - tooltipHeight / 2;
-        left = rect.right + padding + 12;
-        break;
-      case 'center':
-        top = window.innerHeight / 2 - tooltipHeight / 2;
-        left = window.innerWidth / 2 - tooltipWidth / 2;
-        break;
-    }
-
-    // Clamp to viewport
-    left = Math.max(12, Math.min(left, window.innerWidth - tooltipWidth - 12));
-    top = Math.max(12, Math.min(top, window.innerHeight - tooltipHeight - 12));
-
-    setTooltipPos({ top, left });
-
-    // Scroll element into view if not visible
-    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }, [active, currentStep, step]);
+  }, [active, currentStep]);
 
   useEffect(() => {
     if (active) {
@@ -199,10 +213,27 @@ export default function TourGuide() {
   // Auto-start tour for first-time users on home screen
   useEffect(() => {
     if (!tourCompleted && screen === 'home') {
-      const timer = setTimeout(() => setActive(true), 1500);
+      const timer = setTimeout(() => {
+        if (mountedRef.current) setActive(true);
+      }, 1500);
       return () => clearTimeout(timer);
     }
   }, [tourCompleted, screen]);
+
+  // Skip to next step when target element is not found (moved from render to useEffect)
+  useEffect(() => {
+    if (!active || !currentStep || targetRect !== null) return;
+    const timer = setTimeout(() => {
+      if (!mountedRef.current) return;
+      if (step < totalSteps - 1) {
+        setStep((s) => s + 1);
+      } else {
+        setActive(false);
+        setTourCompleted(true);
+      }
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [active, currentStep, targetRect, step, totalSteps, setTourCompleted]);
 
   // Don't render if not on home screen or tour is completed and not active
   if (screen !== 'home' && !active) return null;
@@ -213,17 +244,19 @@ export default function TourGuide() {
     setActive(true);
   };
 
-  const endTour = () => {
+  const endTour = useCallback(() => {
     setFadeDir('out');
     setTimeout(() => {
+      if (!mountedRef.current) return;
       setActive(false);
       setTourCompleted(true);
     }, 200);
-  };
+  }, [setTourCompleted]);
 
-  const nextStep = () => {
+  const nextStep = useCallback(() => {
     setFadeDir('out');
     setTimeout(() => {
+      if (!mountedRef.current) return;
       if (step < totalSteps - 1) {
         setStep(step + 1);
         setFadeDir('in');
@@ -231,17 +264,18 @@ export default function TourGuide() {
         endTour();
       }
     }, 150);
-  };
+  }, [step, totalSteps, endTour]);
 
-  const prevStep = () => {
+  const prevStep = useCallback(() => {
     if (step > 0) {
       setFadeDir('out');
       setTimeout(() => {
+        if (!mountedRef.current) return;
         setStep(step - 1);
         setFadeDir('in');
       }, 150);
     }
-  };
+  }, [step]);
 
   const skipTour = () => {
     endTour();
@@ -293,17 +327,13 @@ export default function TourGuide() {
     );
   }
 
-  // Target element not found
+  // Target element not found — show overlay with loading state
   if (!targetRect) {
-    // Skip to next step
-    setTimeout(() => {
-      if (step < totalSteps - 1) {
-        setStep(step + 1);
-      } else {
-        endTour();
-      }
-    }, 100);
-    return null;
+    return (
+      <div className="fixed inset-0 z-[9998] bg-black/40 flex items-center justify-center">
+        <div className="w-8 h-8 border-3 border-white/30 border-t-[#1cb0f6] rounded-full animate-spin" />
+      </div>
+    );
   }
 
   const padding = currentStep.spotlightPadding || 8;
