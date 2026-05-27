@@ -250,17 +250,46 @@ export default function TourGuide() {
   // Tour trigger button (always visible on home)
   if (!active) {
     return (
-      <button
-        onClick={startTour}
-        data-tour="tour-btn"
-        className="fixed bottom-5 right-5 z-50 w-12 h-12 rounded-full bg-gradient-to-br from-[#1cb0f6] to-[#1899d6] shadow-lg shadow-[#1cb0f6]/30 flex items-center justify-center text-white text-xl transition-all duration-300 hover:scale-110 hover:shadow-xl active:scale-95 group"
-        title={t('tour_btn_title', lang)}
-      >
-        <span className="group-hover:animate-bounce">🧭</span>
-        {!tourCompleted && (
-          <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#ff4b4b] rounded-full flex items-center justify-center text-[8px] font-black text-white animate-pulse">1</span>
-        )}
-      </button>
+      <div className="fixed bottom-5 right-5 z-50 flex flex-col items-center gap-1">
+        <button
+          onClick={startTour}
+          data-tour="tour-btn"
+          className="relative group"
+          title={t('tour_btn_title', lang)}
+        >
+          {/* Outer pulsing ring - animated gear effect */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="w-[72px] h-[72px] rounded-full animate-tour-pulse-ring"
+              style={{
+                background: 'conic-gradient(from 0deg, #1cb0f6 0deg, transparent 15deg, #1cb0f6 30deg, transparent 45deg, #1cb0f6 60deg, transparent 75deg, #1cb0f6 90deg, transparent 105deg, #1cb0f6 120deg, transparent 135deg, #1cb0f6 150deg, transparent 165deg, #1cb0f6 180deg, transparent 195deg, #1cb0f6 210deg, transparent 225deg, #1cb0f6 240deg, transparent 255deg, #1cb0f6 270deg, transparent 285deg, #1cb0f6 300deg, transparent 315deg, #1cb0f6 330deg, transparent 345deg, #1cb0f6 360deg)',
+                animation: 'tour-spin 8s linear infinite, tour-pulse 2s ease-in-out infinite',
+              }}
+            />
+          </div>
+
+          {/* Glow background */}
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div className="w-[68px] h-[68px] rounded-full bg-[#1cb0f6]/20 animate-tour-glow" />
+          </div>
+
+          {/* Main button body */}
+          <div className="relative w-[60px] h-[60px] rounded-full bg-gradient-to-br from-[#1cb0f6] via-[#1899d6] to-[#1cb0f6] shadow-lg shadow-[#1cb0f6]/40 flex items-center justify-center text-white text-2xl transition-all duration-300 group-hover:scale-110 group-hover:shadow-xl group-active:scale-95 border-[3px] border-white/30">
+            <span className="group-hover:animate-bounce drop-shadow-md">🧭</span>
+          </div>
+
+          {/* Notification badge for new users */}
+          {!tourCompleted && (
+            <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#ff4b4b] rounded-full flex items-center justify-center text-[9px] font-black text-white animate-pulse shadow-md shadow-[#ff4b4b]/50 border border-white/50">
+              !
+            </span>
+          )}
+        </button>
+
+        {/* Label below button */}
+        <span className="text-[10px] font-black text-[#1cb0f6] tracking-wide uppercase drop-shadow-sm bg-white/80 dark:bg-[#1a1a2e]/80 px-2 py-0.5 rounded-full backdrop-blur-sm border border-[#1cb0f6]/20 shadow-sm">
+          {lang === 'it' ? 'Guida' : 'Guía'}
+        </span>
+      </div>
     );
   }
 
