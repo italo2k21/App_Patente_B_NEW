@@ -122,3 +122,29 @@ Stage Summary:
 - All screens share consistent gradient navigation bars
 - Dark mode fully supported with all visual enhancements
 ---
+
+---
+Task ID: 7
+Agent: Main Agent
+Task: Fix Tour Guide floating button and resolve client-side exception errors
+
+Work Log:
+- Improved TourGuide floating button: larger size (60px), animated gear-ring contour (conic-gradient), label "Guía/Guida", notification badge for new users
+- Fixed critical bug: setTimeout+setState in render phase moved to useEffect
+- Added mountedRef to prevent state updates after unmount
+- Added try/catch in updatePosition for DOM errors
+- Fixed border-3 (invalid Tailwind v4) → border-[3px]
+- Removed duplicate animation on gear ring (CSS class already applies it)
+- Fixed ResultsScreen handleReviewErrors null guard
+- **ROOT CAUSE FOUND**: Hydration mismatch from useTheme() in HomeScreen.tsx
+  - `theme` is `undefined` on server but `'light'`/`'dark'` on client
+  - `{theme === 'dark' ? '☀️' : '🌙'}` renders different content server vs client
+  - Fixed with useSyncExternalStore mounted guard pattern
+- Build passes successfully, server responds 200
+
+Stage Summary:
+- Client-side exception caused by useTheme() hydration mismatch
+- Fixed by adding `mounted` guard using useSyncExternalStore
+- TourGuide button improvements applied (gear ring, label, size)
+- All TypeScript errors in src/ resolved (0 errors)
+- App builds and serves correctly

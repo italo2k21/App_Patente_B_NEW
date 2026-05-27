@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, useEffect, useCallback } from 'react';
+import { useRef, useState, useEffect, useCallback, useSyncExternalStore } from 'react';
 import { useAppStore } from '@/lib/store';
 import { CATS } from '@/lib/data/categories';
 import { QUESTIONS } from '@/lib/data/questions';
@@ -194,6 +194,15 @@ export default function HomeScreen() {
   const { lang, setLang, setScreen, startQuiz, xp, streak, lives, progress, bookmarks, settings, learnedSigns, signQuizScore, isAuthenticated, user } = useAppStore();
   const { theme, setTheme } = useTheme();
 
+  // Prevent hydration mismatch: useTheme() returns undefined on the server
+  // but a real value ('light'/'dark') on the client. We must not render
+  // theme-dependent UI until the component is mounted on the client.
+  const mounted = useSyncExternalStore(
+    () => () => {},       // subscribe (noop — we only care about snapshot)
+    () => true,           // client snapshot
+    () => false           // server snapshot
+  );
+
   const accuracyPct = progress.answered > 0 ? Math.round((progress.correct / progress.answered) * 100) : 0;
   const completedPct = Math.min(100, Math.round((progress.answered / progress.total) * 100));
 
@@ -259,9 +268,9 @@ export default function HomeScreen() {
             data-tour="dark-mode"
             className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/20 border border-white/30 flex items-center justify-center text-base active:scale-95 transition-all"
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            title={theme === 'dark' ? t('mode_day', lang) : t('mode_night', lang)}
+            title={mounted ? (theme === 'dark' ? t('mode_day', lang) : t('mode_night', lang)) : ''}
           >
-            {theme === 'dark' ? '☀️' : '🌙'}
+            {mounted ? (theme === 'dark' ? '☀️' : '🌙') : '🌙'}
           </button>
           {isAuthenticated && (
             <button
