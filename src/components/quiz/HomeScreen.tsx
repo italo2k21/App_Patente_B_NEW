@@ -1,5 +1,6 @@
 'use client';
 
+import { useRef, useState, useEffect, useCallback } from 'react';
 import { useAppStore } from '@/lib/store';
 import { CATS } from '@/lib/data/categories';
 import { QUESTIONS } from '@/lib/data/questions';
@@ -42,6 +43,103 @@ function CircularProgress({ value, max, size = 80, strokeWidth = 6, color = '#58
         className="transition-all duration-700"
       />
     </svg>
+  );
+}
+
+// Category slider with arrow buttons and scroll indicators
+function CategorySlider({ catCounts, lang, startThematic }: {
+  catCounts: Record<string, number>;
+  lang: 'it' | 'es';
+  startThematic: (catId: string) => void;
+}) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const checkScroll = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    checkScroll();
+    const el = scrollRef.current;
+    if (!el) return;
+    el.addEventListener('scroll', checkScroll, { passive: true });
+    window.addEventListener('resize', checkScroll);
+    return () => {
+      el.removeEventListener('scroll', checkScroll);
+      window.removeEventListener('resize', checkScroll);
+    };
+  }, [checkScroll]);
+
+  const scroll = (dir: 'left' | 'right') => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const amount = el.clientWidth * 0.7;
+    el.scrollBy({ left: dir === 'left' ? -amount : amount, behavior: 'smooth' });
+  };
+
+  return (
+    <div className="relative">
+      {/* Left arrow */}
+      {canScrollLeft && (
+        <button
+          onClick={() => scroll('left')}
+          className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/95 dark:bg-[#1a1a2e]/95 border-2 border-[#1cb0f6]/30 dark:border-[#1cb0f6]/40 shadow-lg flex items-center justify-center text-[#1cb0f6] text-sm font-black transition-all hover:bg-[#e8f4ff] dark:hover:bg-[#252540] active:scale-90 -ml-1"
+          aria-label="Scroll left"
+        >
+          ‹
+        </button>
+      )}
+
+      {/* Right arrow */}
+      {canScrollRight && (
+        <button
+          onClick={() => scroll('right')}
+          className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/95 dark:bg-[#1a1a2e]/95 border-2 border-[#1cb0f6]/30 dark:border-[#1cb0f6]/40 shadow-lg flex items-center justify-center text-[#1cb0f6] text-sm font-black transition-all hover:bg-[#e8f4ff] dark:hover:bg-[#252540] active:scale-90 -mr-1"
+          aria-label="Scroll right"
+        >
+          ›
+        </button>
+      )}
+
+      {/* Scrollable container */}
+      <div
+        ref={scrollRef}
+        className="flex gap-2 overflow-x-auto pb-2 px-1 category-scroll"
+        style={{
+          scrollbarWidth: 'thin',
+          scrollbarColor: 'rgba(28,176,246,0.25) transparent',
+          WebkitOverflowScrolling: 'touch',
+        }}
+      >
+        {CATS.map((cat) => {
+          const count = catCounts[cat.id] || 0;
+          return (
+            <button
+              key={cat.id}
+              onClick={() => startThematic(cat.id)}
+              className="flex-shrink-0 bg-gradient-to-r from-[#f8f9fa] to-white dark:from-[#1a1a2e] dark:to-[#252540] border-2 border-[#1cb0f6]/20 dark:border-[#1cb0f6]/30 px-3 sm:px-4 py-2.5 rounded-2xl text-[11px] sm:text-[13px] font-extrabold cursor-pointer transition-all text-[#1a1a2e] dark:text-[#e0e0e0] whitespace-nowrap shadow-[0_2px_0_#e0e8f0] dark:shadow-[0_2px_0_#333] active:translate-y-0.5 active:shadow-none hover:bg-[#e8f4ff] dark:hover:bg-[#252540] hover:border-[#1cb0f6]/50 flex items-center gap-1.5"
+            >
+              {cat.icon} {lang === 'it' ? cat.it : cat.es}
+              <span className="bg-[#1cb0f6]/10 dark:bg-[#1cb0f6]/20 text-[#1cb0f6] text-[9px] font-black px-1.5 py-0.5 rounded-full">{count}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Scroll progress indicator dots */}
+      {canScrollRight && (
+        <div className="flex justify-center gap-1 mt-1.5">
+          <span className="text-[10px] text-[#1cb0f6] font-bold animate-pulse">
+            {lang === 'it' ? 'Scorri per altre →' : 'Desliza para más →'}
+          </span>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -349,26 +447,12 @@ export default function HomeScreen() {
           </button>
         </div>
 
-        {/* Category pills with Italian color accent */}
+        {/* Category pills with Italian color accent - scrollable with slider buttons */}
         <h2 className="text-lg sm:text-xl font-black text-[#1a1a2e] dark:text-[#e0e0e0] tracking-wide mb-4 mt-6 text-left flex items-center gap-2">
           <span className="w-1 h-6 bg-gradient-to-b from-[#009246] via-white to-[#CE2B37] rounded-full" />
           {t('sec_categories', lang)}
         </h2>
-        <div className="flex gap-2 overflow-x-auto pb-2.5 scrollbar-none">
-          {CATS.map((cat) => {
-            const count = catCounts[cat.id] || 0;
-            return (
-              <button
-                key={cat.id}
-                onClick={() => startThematic(cat.id)}
-                className="flex-shrink-0 bg-gradient-to-r from-[#f8f9fa] to-white dark:from-[#1a1a2e] dark:to-[#252540] border-2 border-[#1cb0f6]/20 dark:border-[#1cb0f6]/30 px-3 sm:px-4 py-2.5 rounded-2xl text-[11px] sm:text-[13px] font-extrabold cursor-pointer transition-all text-[#1a1a2e] dark:text-[#e0e0e0] whitespace-nowrap shadow-[0_2px_0_#e0e8f0] dark:shadow-[0_2px_0_#333] active:translate-y-0.5 active:shadow-none hover:bg-[#e8f4ff] dark:hover:bg-[#252540] flex items-center gap-1.5"
-              >
-                {cat.icon} {lang === 'it' ? cat.it : cat.es}
-                <span className="bg-[#1cb0f6]/10 dark:bg-[#1cb0f6]/20 text-[#1cb0f6] text-[9px] font-black px-1.5 py-0.5 rounded-full">{count}</span>
-              </button>
-            );
-          })}
-        </div>
+        <CategorySlider catCounts={catCounts} lang={lang} startThematic={startThematic} />
 
         {/* Progress section - glass morphism style */}
         <h2 className="text-lg sm:text-xl font-black text-[#1a1a2e] dark:text-[#e0e0e0] tracking-wide mb-4 mt-6 text-left flex items-center gap-2">

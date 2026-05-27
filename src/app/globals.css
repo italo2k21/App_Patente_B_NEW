@@ -242,3 +242,19 @@ html {
   0% { --angle: 0deg; }
   100% { --angle: 360deg; }
 }
+
+/* Category slider custom scrollbar */
+.category-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+.category-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 4px;
+}
+.category-scroll::-webkit-scrollbar-thumb {
+  background: rgba(28, 176, 246, 0.25);
+  border-radius: 4px;
+}
+.category-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(28, 176, 246, 0.5);
+}
