@@ -148,3 +148,24 @@ Stage Summary:
 - TourGuide button improvements applied (gear ring, label, size)
 - All TypeScript errors in src/ resolved (0 errors)
 - App builds and serves correctly
+---
+Task ID: 1
+Agent: Main Agent
+Task: Fix persistent "Application error: a client-side exception has occurred" error
+
+Work Log:
+- Read and analyzed TourGuide.tsx, page.tsx, globals.css, store.ts, audio.ts, HomeScreen.tsx, ResultsScreen.tsx, layout.tsx, ThemeProvider.tsx, and other components
+- Identified CRITICAL bug: Rules of Hooks violation in TourGuide.tsx - useCallback hooks (endTour, nextStep, prevStep) were placed AFTER a conditional return on line 239, causing different hook counts on different renders
+- Fixed TourGuide.tsx: Moved ALL hooks (useCallback for endTour, nextStep, prevStep) BEFORE any conditional returns
+- Fixed audio.ts: Changed from module-level AudioContext creation to lazy initialization (getAudioContext function)
+- Fixed store.ts: Made createJSONStorage SSR-safe by providing a no-op storage when window is undefined, and improved onRehydrateStorage to handle null state
+- Added error.tsx: Custom error page that shows actual error message and stack trace
+- Added global-error.tsx: Global error boundary for layout-level errors
+- Verified production build succeeds
+
+Stage Summary:
+- Fixed Rules of Hooks violation in TourGuide.tsx (main likely cause of client-side crash)
+- Fixed SSR-unsafe AudioContext initialization in audio.ts
+- Fixed SSR-unsafe localStorage access in store.ts
+- Added comprehensive error boundaries (error.tsx + global-error.tsx) for better diagnostics
+- Build succeeds with 0 errors

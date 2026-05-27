@@ -423,9 +423,32 @@ export const useAppStore = create<AppState>()(
         token: state.token,
         tourCompleted: state.tourCompleted,
       }),
-      storage: createJSONStorage(() => localStorage),
+      storage: createJSONStorage(() => {
+        // Safe storage for SSR: return a no-op storage on the server
+        if (typeof window === 'undefined') {
+          return {
+            getItem: () => null,
+            setItem: () => {},
+            removeItem: () => {},
+            length: 0,
+            clear: () => {},
+            key: () => null,
+          };
+        }
+        return localStorage;
+      }),
       onRehydrateStorage: () => (state) => {
-        state?.setHasHydrated(true);
+        if (state) {
+          state.setHasHydrated(true);
+        } else {
+          // If state is null (error during rehydration), still mark as hydrated
+          // to prevent infinite loading screen
+          try {
+            useAppStore.setState({ _hasHydrated: true });
+          } catch {
+            // Last resort: if even setState fails, we can't do much
+          }
+        }
       },
     }
   )

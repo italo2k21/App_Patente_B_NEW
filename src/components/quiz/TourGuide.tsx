@@ -135,6 +135,41 @@ export default function TourGuide() {
     return () => { mountedRef.current = false; };
   }, []);
 
+  // ALL HOOKS MUST BE BEFORE ANY CONDITIONAL RETURNS (Rules of Hooks)
+
+  const endTour = useCallback(() => {
+    setFadeDir('out');
+    setTimeout(() => {
+      if (!mountedRef.current) return;
+      setActive(false);
+      setTourCompleted(true);
+    }, 200);
+  }, [setTourCompleted]);
+
+  const nextStep = useCallback(() => {
+    setFadeDir('out');
+    setTimeout(() => {
+      if (!mountedRef.current) return;
+      if (step < totalSteps - 1) {
+        setStep(step + 1);
+        setFadeDir('in');
+      } else {
+        endTour();
+      }
+    }, 150);
+  }, [step, totalSteps, endTour]);
+
+  const prevStep = useCallback(() => {
+    if (step > 0) {
+      setFadeDir('out');
+      setTimeout(() => {
+        if (!mountedRef.current) return;
+        setStep(step - 1);
+        setFadeDir('in');
+      }, 150);
+    }
+  }, [step]);
+
   // Calculate target position
   const updatePosition = useCallback(() => {
     if (!active || !currentStep || !mountedRef.current) return;
@@ -220,7 +255,7 @@ export default function TourGuide() {
     }
   }, [tourCompleted, screen]);
 
-  // Skip to next step when target element is not found (moved from render to useEffect)
+  // Skip to next step when target element is not found
   useEffect(() => {
     if (!active || !currentStep || targetRect !== null) return;
     const timer = setTimeout(() => {
@@ -235,7 +270,9 @@ export default function TourGuide() {
     return () => clearTimeout(timer);
   }, [active, currentStep, targetRect, step, totalSteps, setTourCompleted]);
 
-  // Don't render if not on home screen or tour is completed and not active
+  // --- ALL HOOKS ABOVE, CONDITIONAL RETURNS BELOW ---
+
+  // Don't render if not on home screen and tour is not active
   if (screen !== 'home' && !active) return null;
 
   const startTour = () => {
@@ -243,39 +280,6 @@ export default function TourGuide() {
     setFadeDir('in');
     setActive(true);
   };
-
-  const endTour = useCallback(() => {
-    setFadeDir('out');
-    setTimeout(() => {
-      if (!mountedRef.current) return;
-      setActive(false);
-      setTourCompleted(true);
-    }, 200);
-  }, [setTourCompleted]);
-
-  const nextStep = useCallback(() => {
-    setFadeDir('out');
-    setTimeout(() => {
-      if (!mountedRef.current) return;
-      if (step < totalSteps - 1) {
-        setStep(step + 1);
-        setFadeDir('in');
-      } else {
-        endTour();
-      }
-    }, 150);
-  }, [step, totalSteps, endTour]);
-
-  const prevStep = useCallback(() => {
-    if (step > 0) {
-      setFadeDir('out');
-      setTimeout(() => {
-        if (!mountedRef.current) return;
-        setStep(step - 1);
-        setFadeDir('in');
-      }, 150);
-    }
-  }, [step]);
 
   const skipTour = () => {
     endTour();
