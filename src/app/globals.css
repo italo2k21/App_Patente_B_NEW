@@ -258,3 +258,14 @@ html {
 .category-scroll::-webkit-scrollbar-thumb:hover {
   background: rgba(28, 176, 246, 0.5);
 }
+
+/* Fade gradient for category slider - light mode */
+.category-slider-fade {
+  --fade-from: #e8eef5;
+}
+
+/* Fade gradient for category slider - dark mode */
+.dark .category-slider-fade,
+.dark .category-slider-fade-style {
+  --fade-from: #0a0a18;
+}
