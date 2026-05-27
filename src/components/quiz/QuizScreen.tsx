@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { useAppStore } from '@/lib/store';
 import { QUESTIONS } from '@/lib/data/questions';
 import { CATS } from '@/lib/data/categories';
@@ -14,6 +14,16 @@ function t(key: string, lang: 'it' | 'es'): string {
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
+// Fisher-Yates shuffle: generates a random permutation of indices [0, 1, ..., n-1]
+function fisherYatesShuffle(n: number): number[] {
+  const arr = Array.from({ length: n }, (_, i) => i);
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
 export default function QuizScreen() {
   const {
     lang, setLang, quiz, selectOption, checkAnswer, nextQuestion,
@@ -25,6 +35,18 @@ export default function QuizScreen() {
   const initialTime = q?.timeLeft ?? 0;
   const [timeLeft, setTimeLeft] = useState(initialTime);
   const [showFeedback, setShowFeedback] = useState(false);
+
+  // Shuffle options order for each question to eliminate predictable pattern
+  // shuffledOrder[displayIndex] = originalIndex
+  const lastShuffledQuestion = useRef<number | null>(null);
+  const shuffledOrder = useRef<number[]>([0, 1, 2, 3]);
+
+  if (q && q.current !== lastShuffledQuestion.current) {
+    const question = q.questions[q.current];
+    const optCount = question?.opts_it?.length ?? 4;
+    shuffledOrder.current = fisherYatesShuffle(optCount);
+    lastShuffledQuestion.current = q.current;
+  }
 
   // Timer
   useEffect(() => {
@@ -93,6 +115,13 @@ export default function QuizScreen() {
   const questionText = lang === 'it' ? currentQuestion.q_it : currentQuestion.q_es;
   const options = lang === 'it' ? currentQuestion.opts_it : currentQuestion.opts_es;
   const explanation = lang === 'it' ? currentQuestion.exp_it : currentQuestion.exp_es;
+
+  // Build shuffled options: each entry has the original index and the display text
+  const shuffledOptions = shuffledOrder.current.map((origIdx, displayIdx) => ({
+    origIdx,
+    displayIdx,
+    text: options[origIdx],
+  }));
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -185,34 +214,35 @@ export default function QuizScreen() {
 
           {/* Options */}
           <div className="flex flex-col gap-2.5 sm:gap-3">
-            {options.map((opt, i) => {
+            {shuffledOptions.map((shuffled) => {
+              const { origIdx, displayIdx, text } = shuffled;
               let optClass = 'border-[#e5e5e5] dark:border-[#333] bg-white dark:bg-[#1a1a2e] shadow-[0_3px_0_#e5e5e5] dark:shadow-[0_3px_0_#333]';
               let letterClass = 'border-[#e5e5e5] dark:border-[#333] bg-white dark:bg-[#1a1a2e] text-[#afafaf]';
 
               if (q.answered) {
-                if (i === currentQuestion.correct) {
+                if (origIdx === currentQuestion.correct) {
                   optClass = 'border-[#a8e6c0] bg-[#e2f8ec] dark:bg-[#1a3020] shadow-[0_3px_0_#a8e6c0] dark:shadow-[0_3px_0_#2d6b30]';
                   letterClass = 'bg-[#58cc02] border-[#58cc02] text-white';
-                } else if (i === q.selected && !isCorrectAnswer) {
+                } else if (origIdx === q.selected && !isCorrectAnswer) {
                   optClass = 'border-[#f5c0c0] bg-[#ffeded] dark:bg-[#3a1a1a] shadow-[0_3px_0_#f5c0c0] dark:shadow-[0_3px_0_#8b1a1a]';
                   letterClass = 'bg-[#ff4b4b] border-[#ff4b4b] text-white';
                 }
-              } else if (q.selected === i) {
+              } else if (q.selected === origIdx) {
                 optClass = 'border-[#bce6f9] bg-[#f0fafb] dark:bg-[#1a2a3e] shadow-[0_3px_0_#bce6f9] dark:shadow-[0_3px_0_#1a3a4e]';
                 letterClass = 'border-[#1cb0f6] bg-white dark:bg-[#1a1a2e] text-[#1cb0f6]';
               }
 
               return (
                 <button
-                  key={i}
-                  onClick={() => !q.answered && selectOption(i)}
+                  key={origIdx}
+                  onClick={() => !q.answered && selectOption(origIdx)}
                   disabled={q.answered}
                   className={`flex items-center gap-3 px-3 sm:px-5 py-3 sm:py-4 border-2 rounded-2xl text-left font-bold transition-all active:translate-y-1 active:shadow-none ${optClass} ${q.answered ? 'cursor-default' : 'cursor-pointer hover:bg-[#f7f7f7] dark:hover:bg-[#252540]'}`}
                 >
                   <span className={`w-7 h-7 sm:w-8 sm:h-8 min-w-[28px] rounded-lg border-2 flex items-center justify-center text-[11px] sm:text-[13px] font-black transition-all ${letterClass}`}>
-                    {LETTERS[i]}
+                    {LETTERS[displayIdx]}
                   </span>
-                  <span className="text-[13px] sm:text-[15px] text-[#3c3c3c] dark:text-[#e0e0e0] leading-snug font-bold">{opt}</span>
+                  <span className="text-[13px] sm:text-[15px] text-[#3c3c3c] dark:text-[#e0e0e0] leading-snug font-bold">{text}</span>
                 </button>
               );
             })}
