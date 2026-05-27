@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useCallback, useRef } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { useAppStore } from '@/lib/store';
 import { QUESTIONS } from '@/lib/data/questions';
 import { CATS } from '@/lib/data/categories';
@@ -36,17 +36,20 @@ export default function QuizScreen() {
   const [timeLeft, setTimeLeft] = useState(initialTime);
   const [showFeedback, setShowFeedback] = useState(false);
 
-  // Shuffle options order for each question to eliminate predictable pattern
-  // shuffledOrder[displayIndex] = originalIndex
-  const lastShuffledQuestion = useRef<number | null>(null);
-  const shuffledOrder = useRef<number[]>([0, 1, 2, 3]);
+  // ── Shuffle state: keyed to q.current so reshuffling only on question change ──
+  // Using useState + useEffect is the React-recommended pattern
+  const [shuffledOrder, setShuffledOrder] = useState<number[]>([0, 1, 2, 3]);
+  const [shuffledForQuestion, setShuffledForQuestion] = useState<number>(-1);
 
-  if (q && q.current !== lastShuffledQuestion.current) {
+  // When the current question changes, generate a new random order
+  useEffect(() => {
+    if (!q) return;
+    if (q.current === shuffledForQuestion) return; // Already shuffled for this question
     const question = q.questions[q.current];
     const optCount = question?.opts_it?.length ?? 4;
-    shuffledOrder.current = fisherYatesShuffle(optCount);
-    lastShuffledQuestion.current = q.current;
-  }
+    setShuffledOrder(fisherYatesShuffle(optCount));
+    setShuffledForQuestion(q.current);
+  }, [q?.current, q, shuffledForQuestion]);
 
   // Timer
   useEffect(() => {
@@ -117,7 +120,7 @@ export default function QuizScreen() {
   const explanation = lang === 'it' ? currentQuestion.exp_it : currentQuestion.exp_es;
 
   // Build shuffled options: each entry has the original index and the display text
-  const shuffledOptions = shuffledOrder.current.map((origIdx, displayIdx) => ({
+  const shuffledOptions = shuffledOrder.map((origIdx, displayIdx) => ({
     origIdx,
     displayIdx,
     text: options[origIdx],
