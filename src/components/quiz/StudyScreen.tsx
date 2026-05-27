@@ -79,7 +79,7 @@ export default function StudyScreen() {
                 <button
                   onClick={() => !isLocked && startCatQuiz(cat.id)}
                   disabled={isLocked}
-                  className={`w-[72px] h-[68px] sm:w-[84px] sm:h-[80px] rounded-full border-3 sm:border-4 flex flex-col items-center justify-center transition-all relative ${
+                  className={`w-[72px] h-[68px] sm:w-[84px] sm:h-[80px] rounded-full border-[3px] sm:border-4 flex flex-col items-center justify-center transition-all relative ${
                     isLocked
                       ? 'bg-[#e5e5e5] dark:bg-[#2a2a3e] border-[#ccc] dark:border-[#444] shadow-[0_5px_0_#bbb] dark:shadow-[0_5px_0_#333] cursor-not-allowed'
                       : isCompleted
