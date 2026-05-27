@@ -104,93 +104,88 @@ function CategorySlider({ catCounts, lang, startThematic }: {
   };
 
   return (
-    <div className="relative category-slider-fade">
-      {/* Left arrow button */}
-      <button
-        onClick={() => scroll('left')}
-        type="button"
-        className={`absolute -left-1 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white dark:bg-[#1a1a2e] border-2 border-[#1cb0f6] shadow-lg flex items-center justify-center text-[#1cb0f6] text-xl transition-all duration-300 hover:bg-[#e8f4ff] dark:hover:bg-[#252540] active:scale-90 hover:scale-105 ${canScrollLeft ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
-        aria-label="Scroll left"
-      >
-        ‹
-      </button>
+    <div className="category-slider-fade">
+      {/* Scrollable area with fade gradients */}
+      <div className="relative">
+        {/* Left fade gradient */}
+        {canScrollLeft && (
+          <div className="absolute left-0 top-0 bottom-1 w-8 z-10 pointer-events-none rounded-l-xl" style={{ background: 'linear-gradient(to right, var(--fade-from), transparent)' }} />
+        )}
 
-      {/* Right arrow button */}
-      <button
-        onClick={() => scroll('right')}
-        type="button"
-        className={`absolute -right-1 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white dark:bg-[#1a1a2e] border-2 border-[#1cb0f6] shadow-lg flex items-center justify-center text-[#1cb0f6] text-xl transition-all duration-300 hover:bg-[#e8f4ff] dark:hover:bg-[#252540] active:scale-90 hover:scale-105 ${canScrollRight ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
-        aria-label="Scroll right"
-      >
-        ›
-      </button>
+        {/* Right fade gradient */}
+        {canScrollRight && (
+          <div className="absolute right-0 top-0 bottom-1 w-8 z-10 pointer-events-none rounded-r-xl" style={{ background: 'linear-gradient(to left, var(--fade-from), transparent)' }} />
+        )}
 
-      {/* Left fade gradient */}
-      {canScrollLeft && (
-        <div className="absolute left-0 top-0 bottom-2 w-12 z-10 pointer-events-none rounded-l-xl" style={{ background: 'linear-gradient(to right, var(--fade-from), transparent)' }} />
-      )}
-
-      {/* Right fade gradient */}
-      {canScrollRight && (
-        <div className="absolute right-0 top-0 bottom-2 w-12 z-10 pointer-events-none rounded-r-xl" style={{ background: 'linear-gradient(to left, var(--fade-from), transparent)' }} />
-      )}
-
-      {/* Scrollable container - using inline styles for maximum compatibility */}
-      <div
-        ref={scrollRef}
-        className="category-scroll"
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-        style={{
-          display: 'flex',
-          gap: '8px',
-          overflowX: 'auto',
-          overflowY: 'hidden',
-          paddingBottom: '8px',
-          paddingLeft: '4px',
-          paddingRight: '4px',
-          scrollbarWidth: 'thin',
-          scrollbarColor: 'rgba(28,176,246,0.3) transparent',
-          WebkitOverflowScrolling: 'touch',
-          msOverflowStyle: 'none',
-          // Prevent flex items from shrinking - critical for horizontal scroll
-          flexWrap: 'nowrap',
-          // Ensure scroll works on all browsers
-          willChange: 'scroll-position',
-        }}
-      >
-        {CATS.map((cat) => {
-          const count = catCounts[cat.id] || 0;
-          return (
-            <button
-              key={cat.id}
-              onClick={() => startThematic(cat.id)}
-              type="button"
-              style={{
-                flexShrink: 0,
-                whiteSpace: 'nowrap',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-              }}
-              className="bg-gradient-to-r from-[#f8f9fa] to-white dark:from-[#1a1a2e] dark:to-[#252540] border-2 border-[#1cb0f6]/20 dark:border-[#1cb0f6]/30 px-3 sm:px-4 py-2.5 rounded-2xl text-[11px] sm:text-[13px] font-extrabold cursor-pointer transition-all text-[#1a1a2e] dark:text-[#e0e0e0] shadow-[0_2px_0_#e0e8f0] dark:shadow-[0_2px_0_#333] active:translate-y-0.5 active:shadow-none hover:bg-[#e8f4ff] dark:hover:bg-[#252540] hover:border-[#1cb0f6]/50 hover:scale-105"
-            >
-              <span>{cat.icon}</span>
-              <span>{lang === 'it' ? cat.it : cat.es}</span>
-              <span className="bg-[#1cb0f6]/10 dark:bg-[#1cb0f6]/20 text-[#1cb0f6] text-[9px] font-black px-1.5 py-0.5 rounded-full">{count}</span>
-            </button>
-          );
-        })}
+        {/* Scrollable container */}
+        <div
+          ref={scrollRef}
+          className="category-scroll"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          style={{
+            display: 'flex',
+            gap: '8px',
+            overflowX: 'auto',
+            overflowY: 'hidden',
+            paddingBottom: '4px',
+            paddingLeft: '4px',
+            paddingRight: '4px',
+            scrollbarWidth: 'thin',
+            scrollbarColor: 'rgba(28,176,246,0.3) transparent',
+            WebkitOverflowScrolling: 'touch',
+            msOverflowStyle: 'none',
+            flexWrap: 'nowrap',
+            willChange: 'scroll-position',
+          }}
+        >
+          {CATS.map((cat) => {
+            const count = catCounts[cat.id] || 0;
+            return (
+              <button
+                key={cat.id}
+                onClick={() => startThematic(cat.id)}
+                type="button"
+                style={{
+                  flexShrink: 0,
+                  whiteSpace: 'nowrap',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                }}
+                className="bg-gradient-to-r from-[#f8f9fa] to-white dark:from-[#1a1a2e] dark:to-[#252540] border-2 border-[#1cb0f6]/20 dark:border-[#1cb0f6]/30 px-3 sm:px-4 py-2.5 rounded-2xl text-[11px] sm:text-[13px] font-extrabold cursor-pointer transition-all text-[#1a1a2e] dark:text-[#e0e0e0] shadow-[0_2px_0_#e0e8f0] dark:shadow-[0_2px_0_#333] active:translate-y-0.5 active:shadow-none hover:bg-[#e8f4ff] dark:hover:bg-[#252540] hover:border-[#1cb0f6]/50 hover:scale-105"
+              >
+                <span>{cat.icon}</span>
+                <span>{lang === 'it' ? cat.it : cat.es}</span>
+                <span className="bg-[#1cb0f6]/10 dark:bg-[#1cb0f6]/20 text-[#1cb0f6] text-[9px] font-black px-1.5 py-0.5 rounded-full">{count}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Scroll hint indicator */}
-      {canScrollRight && (
-        <div className="flex justify-center mt-1">
-          <span className="text-[10px] text-[#1cb0f6] font-bold animate-pulse flex items-center gap-1">
-            {lang === 'it' ? 'Scorri per altre' : 'Desliza para más'} <span className="inline-block animate-bounce">→</span>
-          </span>
-        </div>
-      )}
+      {/* Navigation arrows below the scroll area - centered row */}
+      <div className="flex items-center justify-center gap-3 mt-1.5">
+        <button
+          onClick={() => scroll('left')}
+          type="button"
+          className={`w-7 h-7 rounded-full bg-white dark:bg-[#1a1a2e] border border-[#1cb0f6]/40 shadow-sm flex items-center justify-center text-[#1cb0f6] text-sm transition-all duration-200 hover:bg-[#e8f4ff] dark:hover:bg-[#252540] active:scale-90 ${canScrollLeft ? 'opacity-80 hover:opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+          aria-label="Scroll left"
+        >
+          ‹
+        </button>
+        <span className="text-[10px] text-[#1cb0f6]/60 font-bold">
+          {canScrollRight ? (lang === 'it' ? 'Scorri per altre →' : 'Desliza para más →') : (lang === 'it' ? '✓ Tutte visibili' : '✓ Todas visibles')}
+        </span>
+        <button
+          onClick={() => scroll('right')}
+          type="button"
+          className={`w-7 h-7 rounded-full bg-white dark:bg-[#1a1a2e] border border-[#1cb0f6]/40 shadow-sm flex items-center justify-center text-[#1cb0f6] text-sm transition-all duration-200 hover:bg-[#e8f4ff] dark:hover:bg-[#252540] active:scale-90 ${canScrollRight ? 'opacity-80 hover:opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+          aria-label="Scroll right"
+        >
+          ›
+        </button>
+      </div>
     </div>
   );
 }
