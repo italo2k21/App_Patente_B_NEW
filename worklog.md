@@ -103,3 +103,25 @@ Stage Summary:
 - PDF generado: /home/z/my-project/download/script_creacion_desde_cero_patente_b.pdf (97KB, 16 paginas)
 - Contenido: 16 pasos desde crear proyecto Next.js hasta puesta en marcha
 - Incluye: dependencias, Prisma+SQLite, config files, estructura directorios, librerias (store, auth, db), datos estaticos, API routes, componentes, layout, estilos, hooks, PWA, compilacion, checklist de 40+ archivos, pruebas funcionales
+
+---
+Task ID: architecture-pdf
+Agent: Main Agent
+Task: Create PDF document with architecture and structure of the Patente B project
+
+Work Log:
+- Explored complete project structure using Explore agent
+- Read all key source files: package.json, prisma schema, store.ts, page.tsx, layout.tsx, globals.css, HomeScreen.tsx, QuizScreen.tsx, ResultsScreen.tsx, StudyScreen.tsx, AuthScreen.tsx, TourGuide.tsx, VisualRenderer.tsx, auth.ts, db.ts, categories.ts, API routes (login, register, progress/sync, quiz-history)
+- Invoked PDF skill and read report brief
+- Generated color palette using pdf.py palette.generate
+- Wrote comprehensive Python/ReportLab script with 14 sections covering project architecture
+- Fixed font registration issues (SimHei, Times New Roman, Calibri not available; switched to DejaVuSerif, NotoSerifSC, SarasaMonoSC)
+- Generated 16-page PDF successfully
+- Ran pdf_qa.py quality check: 9 passed, 3 warnings (expected for TOC page)
+- Applied metadata branding via meta.brand
+
+Stage Summary:
+- Generated: /home/z/my-project/download/arquitectura_patente_b.pdf (115 KB, 16 pages)
+- 14 sections: Resumen, Stack Tecnologico, Estructura Directorios, Arquitectura, Estado Zustand, Base de Datos, API Routes, Autenticacion, Componentes, Gamificacion, Datos, Configuracion, Dependencias, Diseno
+- 9 detailed tables with project information
+- Full table of contents with auto-generation
