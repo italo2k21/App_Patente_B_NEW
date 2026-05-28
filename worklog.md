@@ -190,3 +190,31 @@ Stage Summary:
 - Italian mode still shows all 7,144 questions
 - Translation script preserved at scripts/translate-chunk.mjs for future use if API becomes available
 - All visual question references now have accompanying images (0 missing)
+
+---
+Task ID: build-validate
+Agent: main
+Task: Compile and validate the app to confirm all changes are active
+
+Work Log:
+- Ran `next build` — compiled successfully with no errors
+- Started production server and tested all endpoints
+- Verified all data endpoints respond correctly:
+  - Homepage: HTTP 200 (13,349 bytes)
+  - questions.json: 7,144 Italian questions
+  - questions_es.json: 7,144 entries, 5,810 with text_es translations
+  - question-image-map.json: 4,088 image mappings
+  - Sign images: HTTP 200 accessible
+- Updated HomeScreen to use dynamic `effectiveTotal` for progress display
+  - In Spanish mode: total = availableQuestions.length (5,810)
+  - In Italian mode: total = progress.total (7,144)
+- Rebuilt and verified compilation successful again
+- Standalone build files updated (static + public directories)
+
+Stage Summary:
+- App compiles successfully with zero errors ✅
+- All endpoints verified working ✅
+- Spanish mode filtering already implemented in HomeScreen, StudyScreen, and QuizScreen ✅
+- Progress display now uses correct total for each language mode ✅
+- 5,810 Spanish-translated questions available (8x the official exam's ~700 questions) ✅
+- 4,088 image mappings active ✅

@@ -203,13 +203,16 @@ export default function HomeScreen() {
     });
   }, []);
 
-  const accuracyPct = progress.answered > 0 ? Math.round((progress.correct / progress.answered) * 100) : 0;
-  const completedPct = Math.min(100, Math.round((progress.answered / progress.total) * 100));
-
   // Filter questions based on language - in Spanish mode, only use translated questions
   const availableQuestions = lang === 'es'
     ? allQuestions.filter(q => hasSpanishTranslation(q))
     : allQuestions;
+
+  // Dynamic total based on language mode
+  const effectiveTotal = lang === 'es' ? availableQuestions.length : progress.total;
+
+  const accuracyPct = progress.answered > 0 ? Math.round((progress.correct / progress.answered) * 100) : 0;
+  const completedPct = Math.min(100, Math.round((progress.answered / effectiveTotal) * 100));
 
   // Count questions per category (based on available questions for current language)
   const catCounts = CATS.reduce<Record<string, number>>((acc, cat) => {
@@ -547,13 +550,13 @@ export default function HomeScreen() {
         <div className="grid grid-cols-2 gap-3 mb-3">
           <div className="glass dark:bg-[rgba(26,26,46,0.75)] rounded-2xl p-4 flex flex-col items-center shadow-sm">
             <div className="relative">
-              <CircularProgress value={progress.answered} max={progress.total} size={72} strokeWidth={6} color="#58cc02" />
+              <CircularProgress value={progress.answered} max={effectiveTotal} size={72} strokeWidth={6} color="#58cc02" />
               <div className="absolute inset-0 flex items-center justify-center">
                 <span className="text-sm font-black text-[#1a1a2e] dark:text-[#e0e0e0]">{completedPct}%</span>
               </div>
             </div>
             <div className="text-[11px] text-[#4b4b4b] dark:text-[#ccc] mt-2 font-extrabold text-center">{t('prog_completed', lang)}</div>
-            <div className="text-[10px] text-[#afafaf] font-bold">{progress.answered}/{progress.total.toLocaleString()}</div>
+            <div className="text-[10px] text-[#afafaf] font-bold">{progress.answered}/{effectiveTotal.toLocaleString()}</div>
           </div>
 
           <div className="glass dark:bg-[rgba(26,26,46,0.75)] rounded-2xl p-4 flex flex-col items-center shadow-sm">
@@ -582,7 +585,7 @@ export default function HomeScreen() {
           </div>
           <div className="flex justify-between mt-1.5 text-[10px] sm:text-xs text-[#afafaf] font-extrabold">
             <span>{progress.answered}</span>
-            <span>{progress.total.toLocaleString()}</span>
+            <span>{effectiveTotal.toLocaleString()}</span>
           </div>
         </div>
 
