@@ -1,31 +1,160 @@
 // Official Italian Patente B question format: Vero/Falso (True/False)
 // Questions are loaded from /questions.json at runtime (7144 official questions)
-// This file only defines the TypeScript interface and a hook for loading questions.
+// Spanish translations are loaded from /questions_es.json and merged at runtime
+// On-demand translation via /api/translate for missing translations
 
 export interface Question {
   id: number;
   cat: string;       // main category id (matches CATS[].id)
   sub: string;       // subcategory name (Italian)
+  sub_es?: string;   // subcategory name (Spanish)
   blocco: string;    // official block number
   text: string;      // question text in Italian
+  text_es?: string;  // question text in Spanish
   answer: boolean;   // true = Vero, false = Falso
+}
+
+// Helper to get question text in the selected language
+export function getQuestionText(q: Question, lang: 'it' | 'es'): string {
+  if (lang === 'es' && q.text_es) return q.text_es;
+  return q.text;
+}
+
+// Helper to get subcategory name in the selected language
+export function getSubName(q: Question, lang: 'it' | 'es'): string {
+  if (lang === 'es' && q.sub_es) return q.sub_es;
+  return q.sub;
+}
+
+// Check if a question has Spanish translation
+export function hasSpanishTranslation(q: Question): boolean {
+  return !!q.text_es;
 }
 
 // Cache for loaded questions
 let _questionsCache: Question[] | null = null;
 
+// Client-side translation cache (persisted in sessionStorage)
+const TRANSLATION_CACHE_KEY = 'patente-b-es-cache';
+
+function loadTranslationCache(): Record<number, { text_es?: string; sub_es?: string }> {
+  if (typeof window === 'undefined') return {};
+  try {
+    const stored = sessionStorage.getItem(TRANSLATION_CACHE_KEY);
+    return stored ? JSON.parse(stored) : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveTranslationCache(cache: Record<number, { text_es?: string; sub_es?: string }>): void {
+  if (typeof window === 'undefined') return;
+  try {
+    sessionStorage.setItem(TRANSLATION_CACHE_KEY, JSON.stringify(cache));
+  } catch {
+    // sessionStorage might be full
+  }
+}
+
+// Merge client-side cache into questions
+function mergeClientCache(data: Question[]): void {
+  const cache = loadTranslationCache();
+  for (const q of data) {
+    const entry = cache[q.id];
+    if (entry) {
+      if (entry.text_es && !q.text_es) q.text_es = entry.text_es;
+      if (entry.sub_es && !q.sub_es) q.sub_es = entry.sub_es;
+    }
+  }
+}
+
 export async function loadQuestions(): Promise<Question[]> {
   if (_questionsCache) return _questionsCache;
   
   try {
+    // Load Italian questions
     const res = await fetch('/questions.json');
     if (!res.ok) throw new Error('Failed to load questions');
     const data: Question[] = await res.json();
+
+    // Try to load Spanish translations from static file (non-blocking, graceful fallback)
+    try {
+      const resEs = await fetch('/questions_es.json');
+      if (resEs.ok) {
+        const esData: Record<number, { text_es?: string; sub_es?: string }> = await resEs.json();
+        // Merge Spanish translations into questions
+        for (const q of data) {
+          const es = esData[q.id];
+          if (es) {
+            if (es.text_es) q.text_es = es.text_es;
+            if (es.sub_es) q.sub_es = es.sub_es;
+          }
+        }
+      }
+    } catch {
+      // Spanish translations file not available yet
+    }
+
+    // Merge client-side cached translations
+    mergeClientCache(data);
+
     _questionsCache = data;
     return data;
   } catch (error) {
     console.error('Error loading questions:', error);
     return [];
+  }
+}
+
+// Translate a batch of questions on demand via API
+export async function translateQuestionsOnDemand(
+  questions: Question[]
+): Promise<void> {
+  if (questions.length === 0) return;
+
+  // Filter to only questions that need translation
+  const needsTranslation = questions.filter(q => !q.text_es);
+  if (needsTranslation.length === 0) return;
+
+  try {
+    const res = await fetch('/api/translate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        questions: needsTranslation.map(q => ({
+          id: q.id,
+          text: q.text,
+          sub: q.sub,
+          cat: q.cat,
+        })),
+      }),
+    });
+
+    if (!res.ok) return;
+
+    const { translations } = await res.json();
+    if (!translations) return;
+
+    // Apply translations to the cached questions
+    const cache = loadTranslationCache();
+    for (const q of needsTranslation) {
+      const t = translations[q.id];
+      if (t) {
+        if (t.text_es) {
+          q.text_es = t.text_es;
+          cache[q.id] = { ...cache[q.id], text_es: t.text_es };
+        }
+        if (t.sub_es) {
+          q.sub_es = t.sub_es;
+          cache[q.id] = { ...cache[q.id], sub_es: t.sub_es };
+        }
+      }
+    }
+
+    // Save to client-side cache
+    saveTranslationCache(cache);
+  } catch (error) {
+    console.error('On-demand translation failed:', error);
   }
 }
 

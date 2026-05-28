@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { useAppStore } from '@/lib/store';
 import { CATS } from '@/lib/data/categories';
 import { T } from '@/lib/data/translations';
+import { getQuestionText, getSubName, translateQuestionsOnDemand, hasSpanishTranslation } from '@/lib/data/questions';
 import { playCorrectSound, playWrongSound, vibrateCorrect, vibrateWrong } from '@/lib/audio';
 
 function t(key: string, lang: 'it' | 'es'): string {
@@ -21,6 +22,28 @@ export default function QuizScreen() {
   const initialTime = q?.timeLeft ?? 0;
   const [timeLeft, setTimeLeft] = useState(initialTime);
   const [showFeedback, setShowFeedback] = useState(false);
+  const [isTranslating, setIsTranslating] = useState(false);
+  const [translationVersion, setTranslationVersion] = useState(0);
+  const translationTriggered = useRef<string>('');
+
+  // Translate questions on demand when in Spanish mode
+  useEffect(() => {
+    if (!q || lang !== 'es') return;
+    // Only translate once per quiz session
+    const cacheKey = `${q.startTime}-${q.questions.length}`;
+    if (translationTriggered.current === cacheKey) return;
+    
+    const untranslated = q.questions.filter(q => !hasSpanishTranslation(q));
+    if (untranslated.length === 0) return;
+    
+    translationTriggered.current = cacheKey;
+    setIsTranslating(true);
+    translateQuestionsOnDemand(q.questions).finally(() => {
+      setIsTranslating(false);
+      // Force re-render to show translated text
+      setTranslationVersion(v => v + 1);
+    });
+  }, [q, lang]);
 
   // Timer
   useEffect(() => {
@@ -76,6 +99,9 @@ export default function QuizScreen() {
   const catInfo = currentQuestion ? CATS.find((c) => c.id === currentQuestion.cat) : null;
   const isBookmarked = q && currentQuestion ? bookmarks.includes(currentQuestion.id) : false;
   const isCorrectAnswer = q?.answered ? q.selected === currentQuestion?.answer : null;
+
+  // translationVersion forces re-render after on-demand translation completes
+  const _tv = translationVersion; // used to trigger re-render
 
   const formatTime = (seconds: number) => {
     const m = Math.floor(seconds / 60);
@@ -186,14 +212,22 @@ export default function QuizScreen() {
         {/* Subcategory label */}
         {currentQuestion.sub && (
           <div className="text-[10px] sm:text-[11px] font-bold text-[#1cb0f6]/70 uppercase tracking-wider mb-3 text-left">
-            {currentQuestion.sub}
+            {getSubName(currentQuestion, lang)}
+          </div>
+        )}
+
+        {/* Translation indicator */}
+        {isTranslating && (
+          <div className="flex items-center gap-2 text-[10px] sm:text-[11px] font-bold text-[#ff9600] mb-3">
+            <div className="w-3 h-3 border-2 border-[#ff9600] border-t-transparent rounded-full animate-spin" />
+            {lang === 'it' ? 'Traduzione in corso...' : 'Traduciendo al español...'}
           </div>
         )}
 
         {/* Question card - glass morphism */}
         <div className="glass dark:bg-[rgba(26,26,46,0.75)] rounded-2xl p-4 sm:p-6 shadow-[0_3px_0_#e0e8f0] dark:shadow-[0_3px_0_#333] mb-5 text-left">
           <div className="text-base sm:text-lg font-extrabold leading-relaxed text-[#3c3c3c] dark:text-[#e0e0e0] mb-6 sm:mb-8">
-            {currentQuestion.text}
+            {getQuestionText(currentQuestion, lang)}
           </div>
 
           {/* Vero / Falso buttons */}
