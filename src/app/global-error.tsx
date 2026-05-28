@@ -66,7 +66,7 @@ export default function GlobalError({
             style={{
               padding: '10px 24px',
               borderRadius: '12px',
-              background: 'linear-gradient(to right, #1cb0f6, #1899d6)',
+              backgroundImage: 'linear-gradient(to right, #1cb0f6, #1899d6)',
               color: 'white',
               fontWeight: 'bold',
               border: 'none',

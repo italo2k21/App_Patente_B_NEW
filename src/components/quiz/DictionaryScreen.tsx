@@ -200,7 +200,7 @@ function SignQuizMode({ signs, lang, onBack }: { signs: Sign[]; lang: 'it' | 'es
                 className="h-full rounded-full transition-all duration-700"
                 style={{
                   width: `${(finalScore / quizSigns.length) * 100}%`,
-                  background: finalScore >= 7 ? 'linear-gradient(90deg, #58cc02, #1cb0f6)' : 'linear-gradient(90deg, #ff4b4b, #ffc800)',
+                  backgroundImage: finalScore >= 7 ? 'linear-gradient(90deg, #58cc02, #1cb0f6)' : 'linear-gradient(90deg, #ff4b4b, #ffc800)',
                 }}
               />
             </div>
@@ -252,7 +252,7 @@ function SignQuizMode({ signs, lang, onBack }: { signs: Sign[]; lang: 'it' | 'es
             className="h-full rounded-full transition-all duration-500"
             style={{
               width: `${((currentQ + 1) / quizSigns.length) * 100}%`,
-              background: 'linear-gradient(90deg, #1cb0f6, #58cc02)',
+              backgroundImage: 'linear-gradient(90deg, #1cb0f6, #58cc02)',
             }}
           />
         </div>
@@ -644,7 +644,7 @@ export default function DictionaryScreen() {
               className="h-full rounded-full transition-all duration-700"
               style={{
                 width: `${learningProgress.pct}%`,
-                background: 'linear-gradient(90deg, #58cc02, #1cb0f6)',
+                backgroundImage: 'linear-gradient(90deg, #58cc02, #1cb0f6)',
               }}
             />
           </div>
@@ -852,7 +852,7 @@ export default function DictionaryScreen() {
                 className="h-full rounded-full transition-all duration-500"
                 style={{
                   width: `${filteredSigns.length > 0 ? ((flashcardIndex + 1) / filteredSigns.length) * 100 : 0}%`,
-                  background: 'linear-gradient(90deg, #58cc02, #1cb0f6)',
+                  backgroundImage: 'linear-gradient(90deg, #58cc02, #1cb0f6)',
                 }}
               />
             </div>

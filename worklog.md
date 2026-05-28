@@ -52,3 +52,28 @@ Stage Summary:
 - App compiles and runs successfully
 - No build errors
 - Dev server accessible at http://localhost:3000
+
+---
+Task ID: 4
+Agent: main
+Task: Fix all CSS `background` shorthand properties across the entire app to prevent React 19 warnings
+
+Work Log:
+- Identified all instances of `background` shorthand in inline styles across TSX files
+- Changed `background: 'linear-gradient(...)'` → `backgroundImage: 'linear-gradient(...)'` (gradients)
+- Changed `background: '#hexcolor'` → `backgroundColor: '#hexcolor'` (solid colors)
+- Changed `background: 'conic-gradient(...)'` → `backgroundImage: 'conic-gradient(...)'` (TourGuide pulsing ring)
+- Files modified:
+  - src/components/quiz/TourGuide.tsx (1 fix: conic-gradient)
+  - src/components/quiz/HomeScreen.tsx (4 fixes: gradients)
+  - src/components/quiz/QuizScreen.tsx (1 fix: gradient)
+  - src/components/quiz/DictionaryScreen.tsx (3 fixes: gradients)
+  - src/components/quiz/VisualRenderer.tsx (6 fixes: solid colors)
+  - src/components/quiz/ProfileScreen.tsx (1 fix: gradient)
+  - src/app/global-error.tsx (1 fix: gradient)
+- Build verified: `bun run build` succeeds with no errors
+
+Stage Summary:
+- All 17 instances of `background` shorthand replaced with specific properties (`backgroundImage` or `backgroundColor`)
+- This prevents React 19 warnings about mixing shorthand and non-shorthand CSS properties
+- App compiles and builds successfully

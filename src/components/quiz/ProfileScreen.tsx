@@ -278,7 +278,7 @@ export default function ProfileScreen() {
               className="h-full rounded-xl transition-all duration-700"
               style={{
                 width: `${readinessPct}%`,
-                background: readinessPct >= 80
+                backgroundImage: readinessPct >= 80
                   ? 'linear-gradient(180deg, #58cc02 0%, #46a302 100%)'
                   : readinessPct >= 50
                     ? 'linear-gradient(180deg, #1cb0f6 0%, #1899d6 100%)'

@@ -106,10 +106,10 @@ function CategorySlider({ catCounts, lang, startThematic }: {
     <div className="category-slider-fade" data-tour="category-slider">
       <div className="relative">
         {canScrollLeft && (
-          <div className="absolute left-0 top-0 bottom-1 w-8 z-10 pointer-events-none rounded-l-xl" style={{ background: 'linear-gradient(to right, var(--fade-from), transparent)' }} />
+          <div className="absolute left-0 top-0 bottom-1 w-8 z-10 pointer-events-none rounded-l-xl" style={{ backgroundImage: 'linear-gradient(to right, var(--fade-from), transparent)' }} />
         )}
         {canScrollRight && (
-          <div className="absolute right-0 top-0 bottom-1 w-8 z-10 pointer-events-none rounded-r-xl" style={{ background: 'linear-gradient(to left, var(--fade-from), transparent)' }} />
+          <div className="absolute right-0 top-0 bottom-1 w-8 z-10 pointer-events-none rounded-r-xl" style={{ backgroundImage: 'linear-gradient(to left, var(--fade-from), transparent)' }} />
         )}
         <div
           ref={scrollRef}
@@ -570,7 +570,7 @@ export default function HomeScreen() {
               className="h-full rounded-xl transition-all duration-700"
               style={{
                 width: `${completedPct}%`,
-                background: 'linear-gradient(180deg, #58cc02 0%, #46a302 100%)',
+                backgroundImage: 'linear-gradient(180deg, #58cc02 0%, #46a302 100%)',
                 boxShadow: 'inset 0 2px 0 rgba(255,255,255,0.4)',
               }}
             />
@@ -588,7 +588,7 @@ export default function HomeScreen() {
               className="h-full rounded-xl transition-all duration-700"
               style={{
                 width: `${accuracyPct}%`,
-                background: 'linear-gradient(90deg, #1cb0f6, #58cc02)',
+                backgroundImage: 'linear-gradient(90deg, #1cb0f6, #58cc02)',
                 boxShadow: 'inset 0 2px 0 rgba(255,255,255,0.4)',
               }}
             />

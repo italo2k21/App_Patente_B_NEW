@@ -56,7 +56,7 @@ function SpeedDisc({ v, color }: { v: number; color: 'red' | 'blue' }) {
     <div
       className="w-[85px] h-[85px] rounded-full flex flex-col items-center justify-center drop-shadow-md"
       style={{
-        background: color === 'red' ? '#fff' : '#fff',
+        backgroundColor: color === 'red' ? '#fff' : '#fff',
         border: `5px solid ${borderColor}`,
         boxShadow: `0 4px 0 ${shadowColor}`,
       }}
@@ -77,19 +77,19 @@ function SemaforoSVG({ color }: { color: 'red' | 'green' | 'yellow' | 'yellow_bl
   return (
     <div
       className="rounded-2xl p-2.5 flex flex-col gap-1.5 w-12 items-center"
-      style={{ background: '#2a2a2a', boxShadow: '0 4px 0 rgba(0,0,0,0.3)' }}
+      style={{ backgroundColor: '#2a2a2a', boxShadow: '0 4px 0 rgba(0,0,0,0.3)' }}
     >
       <div
         className="w-[30px] h-[30px] rounded-full"
         style={{
-          background: litR ? '#ff4b4b' : '#4a1a1a',
+          backgroundColor: litR ? '#ff4b4b' : '#4a1a1a',
           boxShadow: litR ? '0 0 12px #ff4b4b, inset 0 2px 4px rgba(0,0,0,0.4)' : 'inset 0 2px 4px rgba(0,0,0,0.4)',
         }}
       />
       <div
         className="w-[30px] h-[30px] rounded-full"
         style={{
-          background: litY ? '#ffc800' : '#4a3a00',
+          backgroundColor: litY ? '#ffc800' : '#4a3a00',
           boxShadow: litY ? '0 0 12px #ffc800, inset 0 2px 4px rgba(0,0,0,0.4)' : 'inset 0 2px 4px rgba(0,0,0,0.4)',
           animation: color === 'yellow_blink' ? 'blink 1s infinite' : undefined,
         }}
@@ -97,7 +97,7 @@ function SemaforoSVG({ color }: { color: 'red' | 'green' | 'yellow' | 'yellow_bl
       <div
         className="w-[30px] h-[30px] rounded-full"
         style={{
-          background: litG ? '#58cc02' : '#1a3a0a',
+          backgroundColor: litG ? '#58cc02' : '#1a3a0a',
           boxShadow: litG ? '0 0 12px #58cc02, inset 0 2px 4px rgba(0,0,0,0.4)' : 'inset 0 2px 4px rgba(0,0,0,0.4)',
         }}
       />
@@ -156,7 +156,7 @@ function InfoBox({ icon, txt }: { icon: string; txt: string }) {
     <div
       className="inline-flex flex-col items-center gap-2 min-w-[160px] p-4 rounded-2xl text-center"
       style={{
-        background: '#f7f7f7',
+        backgroundColor: '#f7f7f7',
         border: '2px solid #e5e5e5',
         boxShadow: '0 4px 0 #e5e5e5',
       }}

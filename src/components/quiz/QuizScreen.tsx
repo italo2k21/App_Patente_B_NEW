@@ -208,7 +208,7 @@ export default function QuizScreen() {
             className="h-full rounded-xl transition-all duration-400"
             style={{
               width: `${progressPct}%`,
-              background: 'linear-gradient(180deg, #58cc02 0%, #46a302 100%)',
+              backgroundImage: 'linear-gradient(180deg, #58cc02 0%, #46a302 100%)',
               boxShadow: 'inset 0 2px 0 rgba(255,255,255,0.4)',
             }}
           />
