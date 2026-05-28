@@ -103,3 +103,32 @@ Stage Summary:
 - QuizScreen now shows sign images when questions reference "il simbolo raffigurato", "nella figura", etc.
 - Files modified: questions.ts, QuizScreen.tsx
 - Files created: scripts/build-question-image-map.mjs, public/question-image-map.json
+
+---
+Task ID: 1-4
+Agent: main
+Task: Fix missing images in quiz questions - questions referencing traffic signs/symbols were not displaying accompanying images
+
+Work Log:
+- Investigated question data structure: questions.json has 7,144 questions, question-image-map.json maps question IDs to image files
+- Found original image map only covered 2,744 questions (38.4%), leaving 1,073+ questions that reference images without mappings
+- Discovered 327 sign images existed in public/signs/ (mostly vertical road signs)
+- Identified missing categories: traffic lights (semafori), road markings (horizontal signage), intersection diagrams, vehicle dashboard symbols, traffic police gestures
+- Matched 569 additional questions to existing sign images by subcategory name matching
+- Generated 53 new programmatic images using Python/Pillow for missing categories:
+  - 11 traffic light images (normal, green, yellow flashing, red flashing, lane, pedestrian, cyclist, bus, green wave, reversible lanes)
+  - 16 road marking images (dashed line, solid line, double solid, mixed, crosswalk, arrows, selection lanes, traffic island, guide lines, no parking, bus stop, speed markings, lateral line, railway crossing)
+  - 4 traffic police gesture images (arms open perpendicular, profile, arm raised, right angle)
+  - 7 vehicle dashboard symbol images (high beam, low beam, turn signals, hazard, oil pressure, brake fluid, seatbelt)
+  - 15 miscellaneous images (direction signs, load panels, dangerous goods, reflective strips, time restrictions, obstacle delineators, work sites, tunnel exits, road position diagrams, right-of-way)
+- Mapped all 504 remaining questions to new images by blocco (block) group
+- Fixed 44 entries with null imageFiles from original map
+- Final result: 3,817 questions now have image mappings (53.4% of all questions), 0 questions that reference images are unmapped
+- All 225 unique referenced image files verified to exist in public/signs/
+
+Stage Summary:
+- question-image-map.json updated from 2,744 to 3,817 entries
+- 53 new sign images generated in public/signs/
+- All questions with "raffigurato", "in figura", "(FIG" etc. now have accompanying images
+- Build verified successful
+- Spanish translations (18.7%) still pending - PAUSED per user request
