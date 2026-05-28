@@ -68,9 +68,12 @@ function mergeClientCache(data: Question[]): void {
   }
 }
 
+// Version tracking for cache invalidation
+let _cacheVersion = 0;
+
 export async function loadQuestions(): Promise<Question[]> {
   if (_questionsCache) return _questionsCache;
-  
+
   try {
     // Load Italian questions
     const res = await fetch('/questions.json');
@@ -99,6 +102,7 @@ export async function loadQuestions(): Promise<Question[]> {
     mergeClientCache(data);
 
     _questionsCache = data;
+    _cacheVersion++;
     return data;
   } catch (error) {
     console.error('Error loading questions:', error);
@@ -107,8 +111,10 @@ export async function loadQuestions(): Promise<Question[]> {
 }
 
 // Translate a batch of questions on demand via API
+// Translates progressively in chunks of 10, calling onProgress after each chunk
 export async function translateQuestionsOnDemand(
-  questions: Question[]
+  questions: Question[],
+  onProgress?: (translated: number, total: number) => void
 ): Promise<void> {
   if (questions.length === 0) return;
 
@@ -116,53 +122,77 @@ export async function translateQuestionsOnDemand(
   const needsTranslation = questions.filter(q => !q.text_es);
   if (needsTranslation.length === 0) return;
 
-  try {
-    const res = await fetch('/api/translate', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        questions: needsTranslation.map(q => ({
-          id: q.id,
-          text: q.text,
-          sub: q.sub,
-          cat: q.cat,
-        })),
-      }),
-    });
+  const CHUNK_SIZE = 10;
+  let totalTranslated = 0;
+  const cache = loadTranslationCache();
 
-    if (!res.ok) return;
+  // Process in chunks for better reliability and progressive updates
+  for (let i = 0; i < needsTranslation.length; i += CHUNK_SIZE) {
+    const chunk = needsTranslation.slice(i, i + CHUNK_SIZE);
 
-    const { translations } = await res.json();
-    if (!translations) return;
+    try {
+      const res = await fetch('/api/translate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          questions: chunk.map(q => ({
+            id: q.id,
+            text: q.text,
+            sub: q.sub,
+            cat: q.cat,
+          })),
+        }),
+      });
 
-    // Apply translations to the cached questions
-    const cache = loadTranslationCache();
-    for (const q of needsTranslation) {
-      const t = translations[q.id];
-      if (t) {
-        if (t.text_es) {
-          q.text_es = t.text_es;
-          cache[q.id] = { ...cache[q.id], text_es: t.text_es };
-        }
-        if (t.sub_es) {
-          q.sub_es = t.sub_es;
-          cache[q.id] = { ...cache[q.id], sub_es: t.sub_es };
+      if (!res.ok) {
+        console.error('Translation API returned status:', res.status);
+        continue;
+      }
+
+      const { translations } = await res.json();
+      if (!translations) continue;
+
+      // Apply translations to the cached questions
+      for (const q of chunk) {
+        const t = translations[q.id];
+        if (t) {
+          if (t.text_es) {
+            q.text_es = t.text_es;
+            cache[q.id] = { ...cache[q.id], text_es: t.text_es };
+            totalTranslated++;
+          }
+          if (t.sub_es) {
+            q.sub_es = t.sub_es;
+            cache[q.id] = { ...cache[q.id], sub_es: t.sub_es };
+          }
         }
       }
-    }
 
-    // Save to client-side cache
-    saveTranslationCache(cache);
-  } catch (error) {
-    console.error('On-demand translation failed:', error);
+      // Save progress to client-side cache
+      saveTranslationCache(cache);
+
+      // Notify progress
+      if (onProgress) {
+        onProgress(totalTranslated, needsTranslation.length);
+      }
+    } catch (error) {
+      console.error('On-demand translation chunk failed:', error);
+      // Continue with next chunk instead of failing entirely
+    }
   }
 }
 
 export function clearQuestionsCache(): void {
   _questionsCache = null;
+  _cacheVersion++;
 }
 
 // Synchronous getter for cached questions (returns empty array if not loaded)
 export function getQuestions(): Question[] {
   return _questionsCache ?? [];
+}
+
+// Get cache version for re-render triggers
+export function getCacheVersion(): number {
+  return _cacheVersion;
 }

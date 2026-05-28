@@ -4,6 +4,8 @@ import ZAI from 'z-ai-web-dev-sdk';
 // In-memory translation cache (resets on server restart, but questions_es.json persists)
 const translationCache = new Map<number, { text_es: string; sub_es?: string }>();
 
+export const maxDuration = 60; // Allow up to 60 seconds for translation
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
@@ -15,8 +17,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'No questions provided' }, { status: 400 });
     }
 
-    // Limit batch size to avoid token limits
-    const batchQuestions = questions.slice(0, 30);
+    // Process up to 10 questions per request for reliability
+    const batchQuestions = questions.slice(0, 10);
 
     // Check which questions already have cached translations
     const toTranslate: typeof batchQuestions = [];
@@ -35,8 +37,8 @@ export async function POST(req: NextRequest) {
     if (toTranslate.length > 0) {
       const zai = await ZAI.create();
 
-      const questionsList = toTranslate.map((q, idx) =>
-        `[${idx + 1}] (ID:${q.id}) ${q.text}`
+      const input = toTranslate.map((q, idx) =>
+        `${idx + 1}|${q.id}|${q.text}`
       ).join('\n');
 
       // Collect unique subcategories to translate
@@ -47,33 +49,20 @@ export async function POST(req: NextRequest) {
         messages: [
           {
             role: 'system',
-            content: `You are a professional Italian-to-Spanish translator specializing in driving/traffic exam content for the Italian Patente B exam.
+            content: `Eres un traductor profesional italiano→español especializado en exámenes de conducir (Patente B).
+Traduce cada pregunta. Formato: NÚMERO|ID|TRADUCCIÓN_ESPAÑOL
+Reglas: terminología precisa de tráfico, mantener números/medidas/referencias legales, no cambiar verdadero/falso.
 
-RULES:
-- Translate Italian driving exam questions to Spanish precisely
-- Use formal, clear Spanish
-- Keep technical terms accurate (e.g., "ciclomotore" → "ciclomotor", "autostrada" → "autopista")
-- Keep measurements, numbers, and references unchanged (e.g., "50 cm³", "45 km/h", "D.Lgs. 285/1992")
-- Do NOT change whether the statement is true or false
-- Also translate the subcategory names
+También traduce las subcategorías:
 
-FORMAT - Return TWO sections:
+===SUBCATEGORÍAS===
+${subList}
 
-===QUESTIONS===
-[N] SPANISH_TRANSLATION
-
-===SUBCATEGORIES===
-[S[N]] SPANISH_TRANSLATION`
+Formato subcategorías: [S[N]] TRADUCCIÓN_ESPAÑOL`
           },
           {
             role: 'user',
-            content: `Translate these ${toTranslate.length} Italian driving exam questions to Spanish:
-
-===QUESTIONS===
-${questionsList}
-
-===SUBCATEGORIES===
-${subList}`
+            content: input
           }
         ],
         temperature: 0.1,
@@ -81,9 +70,41 @@ ${subList}`
 
       const responseText = completion.choices[0]?.message?.content || '';
 
-      // Parse question translations
-      const questionsSection = responseText.split('===SUBCATEGORIES===')[0] || '';
-      const questionLines = questionsSection.replace('===QUESTIONS===', '').trim().split('\n').filter(l => l.trim());
+      // Parse question translations - lines with N|ID|SPANISH format
+      const lines = responseText.trim().split('\n').filter(l => l.trim());
+
+      // Parse subcategory translations from the response
+      const subTranslations: Record<string, string> = {};
+      let inSubsSection = false;
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        // Check for subcategory section marker
+        if (trimmed.includes('===SUB') || trimmed.includes('===SUBCATEGOR')) {
+          inSubsSection = true;
+          continue;
+        }
+        
+        if (inSubsSection) {
+          const subMatch = trimmed.match(/^\[S\d+\]\s*(.*)/);
+          if (subMatch) {
+            const subIdx = parseInt(trimmed.match(/\[S(\d+)\]/)?.[1] || '0') - 1;
+            if (subIdx >= 0 && subIdx < uniqueSubs.length) {
+              subTranslations[uniqueSubs[subIdx]] = subMatch[1].trim();
+            }
+          }
+        }
+      }
+
+      // Parse question translations (before subcategory section)
+      const questionLines = lines.filter(l => {
+        const trimmed = l.trim();
+        // Skip subcategory section header
+        if (trimmed.includes('===SUB')) return false;
+        // Skip lines that start with [S (subcategory translations)
+        if (/^\[S\d+\]/.test(trimmed)) return false;
+        return true;
+      });
 
       for (let i = 0; i < toTranslate.length; i++) {
         const q = toTranslate[i];
@@ -91,37 +112,28 @@ ${subList}`
 
         if (i < questionLines.length) {
           const line = questionLines[i].trim();
-          // Remove [N] prefix patterns
-          const bracketMatch = line.match(/^\[\d+\]\s*(?:\(ID:\d+\)\s*)?(.*)/);
-          translated = bracketMatch ? bracketMatch[1].trim() : line;
+          // Parse N|ID|SPANISH format
+          const parts = line.split('|');
+          if (parts.length >= 3) {
+            translated = parts.slice(2).join('|').trim();
+          } else if (parts.length === 2) {
+            translated = parts[1].trim();
+          } else {
+            translated = line.replace(/^\[\d+\]\s*/, '').trim();
+          }
         }
 
-        if (!translated) translated = q.text; // Fallback to Italian
+        if (!translated || translated.length < 5) translated = q.text; // Fallback to Italian
 
-        const entry = { text_es: translated };
+        const entry: { text_es: string; sub_es?: string } = { text_es: translated };
+        
+        // Apply subcategory translation
+        if (subTranslations[q.sub]) {
+          entry.sub_es = subTranslations[q.sub];
+        }
+        
         translationCache.set(q.id, entry);
         results[q.id] = entry;
-      }
-
-      // Parse subcategory translations
-      const subsSection = responseText.split('===SUBCATEGORIES===')[1] || '';
-      const subLines = subsSection.trim().split('\n').filter(l => l.trim());
-      const subTranslations: Record<string, string> = {};
-
-      for (let i = 0; i < uniqueSubs.length && i < subLines.length; i++) {
-        const line = subLines[i].trim();
-        const match = line.match(/^\[S\d+\]\s*(.*)/);
-        const translated = match ? match[1].trim() : line;
-        subTranslations[uniqueSubs[i]] = translated;
-      }
-
-      // Apply subcategory translations to all results
-      for (const q of toTranslate) {
-        if (subTranslations[q.sub] && results[q.id]) {
-          results[q.id].sub_es = subTranslations[q.sub];
-          const cached = translationCache.get(q.id);
-          if (cached) cached.sub_es = subTranslations[q.sub];
-        }
       }
     }
 

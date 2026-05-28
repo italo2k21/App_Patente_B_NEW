@@ -1,27 +1,54 @@
 ---
 Task ID: 1
 Agent: main
-Task: Add Spanish translation support for quiz questions in Patente B app
+Task: Fix TourGuide style conflict error (background vs backgroundColor)
 
 Work Log:
-- Investigated the quiz system: 7,144 questions stored in public/questions.json, all text in Italian only
-- Identified the translation system: custom i18n with T[key][lang] for UI, but question text never translated
-- Updated Question interface with text_es and sub_es optional fields
-- Created helper functions getQuestionText() and getSubName() for language-aware display
-- Updated loadQuestions() to merge translations from public/questions_es.json
-- Created API route /api/translate for on-demand translation of quiz questions
-- Added client-side translation cache in sessionStorage for persistence
-- Updated QuizScreen component to: use getQuestionText/getSubName, trigger on-demand translation when in Spanish mode, show translation indicator
-- Created batch translation scripts using z-ai-web-dev-sdk
-- All 609 subcategories translated to Spanish (100%)
-- Batch text translation running in background (currently ~7% complete, ~500/7144)
-- On-demand API translation will handle any missing translations in real-time
-- Build compiles successfully
+- Identified the React warning about mixing shorthand `background` with non-shorthand `backgroundColor` in TourGuide.tsx
+- Changed `background: radial-gradient(...)` to `backgroundImage: radial-gradient(...)` to avoid the shorthand/non-shorthand conflict
+- Both properties now use their non-shorthand forms (`backgroundImage` + `backgroundColor`)
 
 Stage Summary:
-- Questions now display in Spanish when lang='es' and translations are available
-- Subcategory names are 100% translated (7144 entries with sub_es)
-- Question text translations progressing in background (~7%)
-- On-demand API ensures any missing translations are handled in real-time
-- Fallback to Italian when translation not yet available
-- Translation indicator shows when translation is in progress
+- Fixed the React console warning about style property conflict
+- File: src/components/quiz/TourGuide.tsx line 351-360
+- Changed `background` to `backgroundImage` for the radial gradient overlay
+
+---
+Task ID: 2
+Agent: main
+Task: Fix quiz question translations - questions must appear in Spanish when app is in Spanish mode
+
+Work Log:
+- Root cause: Only 685 out of 7,144 questions had `text_es` translations in `public/questions_es.json`
+- The `questions_es.json` file had `sub_es` (subcategory names) for all 7,144 entries, but only 685 had `text_es` (question text in Spanish)
+- When `getQuestionText(q, 'es')` was called, it fell back to Italian text for ~90% of questions
+- Ran batch translation script (`scripts/translate-chunk.mjs`) to translate remaining questions using z-ai-web-dev-sdk
+- Translated 5,125 additional questions (from 685 to 5,810 out of 7,144 = 81.3%)
+- Hit API rate limit (429) at 81.3% - remaining 1,334 will need to be translated after rate limit resets
+- Improved `translateQuestionsOnDemand()` in `src/lib/data/questions.ts` to translate progressively in chunks of 10 with progress callbacks
+- Updated QuizScreen to show translation progress (e.g., "Traduciendo al español... (5/30)")
+- Added "IT" badge indicator when a question is in Italian and translation is pending
+- Improved `/api/translate` route to be more reliable (smaller batches, better parsing, longer timeout)
+- Created `scripts/translate-chunk.mjs` for reliable batch translation with configurable batch count
+
+Stage Summary:
+- Translations increased from 9.6% (685/7144) to 81.3% (5810/7144)
+- On-demand translation system improved with progressive updates and better error handling
+- App now shows clear indicators for translation progress and pending translations
+- Remaining 18.7% will be translated on-demand by the API or by running `node scripts/translate-chunk.mjs 20` again after rate limit resets
+
+---
+Task ID: 3
+Agent: main
+Task: Verify app compiles and runs without errors
+
+Work Log:
+- `npx next build` completed successfully with no errors
+- Dev server starts and serves pages correctly (HTTP 200)
+- TourGuide style conflict error is fixed
+- All quiz components compile without TypeScript errors
+
+Stage Summary:
+- App compiles and runs successfully
+- No build errors
+- Dev server accessible at http://localhost:3000

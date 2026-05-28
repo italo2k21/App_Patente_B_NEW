@@ -23,6 +23,7 @@ export default function QuizScreen() {
   const [timeLeft, setTimeLeft] = useState(initialTime);
   const [showFeedback, setShowFeedback] = useState(false);
   const [isTranslating, setIsTranslating] = useState(false);
+  const [translationProgress, setTranslationProgress] = useState<{done: number; total: number} | null>(null);
   const [translationVersion, setTranslationVersion] = useState(0);
   const translationTriggered = useRef<string>('');
 
@@ -38,9 +39,16 @@ export default function QuizScreen() {
     
     translationTriggered.current = cacheKey;
     setIsTranslating(true);
-    translateQuestionsOnDemand(q.questions).finally(() => {
+    setTranslationProgress({ done: 0, total: untranslated.length });
+    
+    translateQuestionsOnDemand(q.questions, (done, total) => {
+      // Progressive update: force re-render after each chunk
+      setTranslationProgress({ done, total });
+      setTranslationVersion(v => v + 1);
+    }).finally(() => {
       setIsTranslating(false);
-      // Force re-render to show translated text
+      setTranslationProgress(null);
+      // Final re-render to show all translated text
       setTranslationVersion(v => v + 1);
     });
   }, [q, lang]);
@@ -220,7 +228,17 @@ export default function QuizScreen() {
         {isTranslating && (
           <div className="flex items-center gap-2 text-[10px] sm:text-[11px] font-bold text-[#ff9600] mb-3">
             <div className="w-3 h-3 border-2 border-[#ff9600] border-t-transparent rounded-full animate-spin" />
-            {lang === 'it' ? 'Traduzione in corso...' : 'Traduciendo al español...'}
+            {lang === 'it' ? 'Traduzione in corso...' : 
+              translationProgress 
+                ? `Traduciendo al español... (${translationProgress.done}/${translationProgress.total})`
+                : 'Traduciendo al español...'}
+          </div>
+        )}
+        {/* Show badge when current question is in Italian but translation is not yet available */}
+        {lang === 'es' && !currentQuestion.text_es && !isTranslating && (
+          <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold text-[#afafaf] mb-3">
+            <span className="text-[9px] bg-[#e8f4ff] dark:bg-[#252540] text-[#1cb0f6] px-1.5 py-0.5 rounded-full font-black">IT</span>
+            {lang === 'es' ? 'Pregunta en italiano (traducción pendiente)' : 'Domanda in italiano'}
           </div>
         )}
 
@@ -269,7 +287,7 @@ export default function QuizScreen() {
               } ${q.answered ? 'cursor-default' : ''}`}
             >
               <span className="text-xl sm:text-2xl">✗</span>
-              <span>FALSO</span>
+              <span>{lang === 'it' ? 'FALSO' : 'FALSO'}</span>
             </button>
           </div>
         </div>

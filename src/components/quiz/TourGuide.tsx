@@ -349,7 +349,7 @@ export default function TourGuide() {
         ref={overlayRef}
         className="fixed inset-0 z-[9998] transition-opacity duration-200"
         style={{
-          background: `radial-gradient(
+          backgroundImage: `radial-gradient(
             ellipse ${targetRect.width + padding * 2}px ${targetRect.height + padding * 2}px
             at ${targetRect.left + targetRect.width / 2}px ${targetRect.top + targetRect.height / 2}px,
             transparent 0%,
