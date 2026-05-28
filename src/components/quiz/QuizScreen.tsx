@@ -4,7 +4,7 @@ import { useEffect, useState, useCallback, useRef } from 'react';
 import { useAppStore } from '@/lib/store';
 import { CATS } from '@/lib/data/categories';
 import { T } from '@/lib/data/translations';
-import { getQuestionText, getSubName, translateQuestionsOnDemand, hasSpanishTranslation } from '@/lib/data/questions';
+import { getQuestionText, getSubName, translateQuestionsOnDemand, hasSpanishTranslation, hasImage, getQuestionImages } from '@/lib/data/questions';
 import { playCorrectSound, playWrongSound, vibrateCorrect, vibrateWrong } from '@/lib/audio';
 
 function t(key: string, lang: 'it' | 'es'): string {
@@ -244,6 +244,33 @@ export default function QuizScreen() {
 
         {/* Question card - glass morphism */}
         <div className="glass dark:bg-[rgba(26,26,46,0.75)] rounded-2xl p-4 sm:p-6 shadow-[0_3px_0_#e0e8f0] dark:shadow-[0_3px_0_#333] mb-5 text-left">
+          {/* Sign image(s) */}
+          {hasImage(currentQuestion) && (
+            <div className="flex justify-center gap-3 mb-4">
+              {getQuestionImages(currentQuestion).map((src, idx) => (
+                <div
+                  key={idx}
+                  className="relative bg-white dark:bg-[#1a1a2e] rounded-2xl border-2 border-[#1cb0f6]/30 shadow-lg overflow-hidden"
+                  style={{ maxWidth: idx === 0 && getQuestionImages(currentQuestion).length > 1 ? '180px' : '240px' }}
+                >
+                  <img
+                    src={src}
+                    alt={lang === 'it' ? 'Segnale raffigurato' : 'Señal raffigurata'}
+                    className="w-full h-auto object-contain"
+                    style={{ maxHeight: '200px' }}
+                    onError={(e) => {
+                      const target = e.target as HTMLImageElement;
+                      target.style.display = 'none';
+                    }}
+                  />
+                  {/* Image badge */}
+                  <div className="absolute top-1.5 left-1.5 bg-[#1cb0f6] text-white text-[8px] font-black px-1.5 py-0.5 rounded-full border border-white/30 shadow-sm">
+                    {lang === 'it' ? 'FIG.' : 'FIG.'}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
           <div className="text-base sm:text-lg font-extrabold leading-relaxed text-[#3c3c3c] dark:text-[#e0e0e0] mb-6 sm:mb-8">
             {getQuestionText(currentQuestion, lang)}
           </div>

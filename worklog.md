@@ -77,3 +77,29 @@ Stage Summary:
 - All 17 instances of `background` shorthand replaced with specific properties (`backgroundImage` or `backgroundColor`)
 - This prevents React 19 warnings about mixing shorthand and non-shorthand CSS properties
 - App compiles and builds successfully
+
+---
+Task ID: 5
+Agent: main
+Task: Add sign images to quiz questions that reference images (e.g., "il simbolo raffigurato")
+
+Work Log:
+- Analyzed all 7,144 questions: ~2,993 reference images (42%)
+- Built mapping script (`scripts/build-question-image-map.mjs`) that matches question subcategories to sign images
+- Matching strategies: direct name match, partial/fuzzy match, manual overrides
+- Generated `public/question-image-map.json` with 2,744 mapped questions (91.7% coverage of image questions)
+- Added `imageFiles?: string[]` field to `Question` interface
+- Added `hasImage()` and `getQuestionImages()` helper functions
+- Updated `loadQuestions()` to merge image mapping from `question-image-map.json`
+- Updated `QuizScreen.tsx` to display sign images above question text when available
+- Images shown in a bordered container with "FIG." badge, max height 200px
+- Supports multiple images per question (e.g., sign + panel combinations)
+- Graceful fallback: if image fails to load, it's hidden automatically
+- Build verified: `bun run build` succeeds with no errors
+
+Stage Summary:
+- 2,744 out of 2,993 image-referencing questions now have associated sign images (91.7%)
+- 249 remaining questions reference complex intersections or horizontal signage without direct sign images
+- QuizScreen now shows sign images when questions reference "il simbolo raffigurato", "nella figura", etc.
+- Files modified: questions.ts, QuizScreen.tsx
+- Files created: scripts/build-question-image-map.mjs, public/question-image-map.json

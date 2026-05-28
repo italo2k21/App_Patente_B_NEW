@@ -12,6 +12,7 @@ export interface Question {
   text: string;      // question text in Italian
   text_es?: string;  // question text in Spanish
   answer: boolean;   // true = Vero, false = Falso
+  imageFiles?: string[]; // sign images relative to /signs/ directory
 }
 
 // Helper to get question text in the selected language
@@ -29,6 +30,17 @@ export function getSubName(q: Question, lang: 'it' | 'es'): string {
 // Check if a question has Spanish translation
 export function hasSpanishTranslation(q: Question): boolean {
   return !!q.text_es;
+}
+
+// Check if a question has an associated image
+export function hasImage(q: Question): boolean {
+  return !!(q.imageFiles && q.imageFiles.length > 0);
+}
+
+// Get image URLs for a question (returns full paths)
+export function getQuestionImages(q: Question): string[] {
+  if (!q.imageFiles || q.imageFiles.length === 0) return [];
+  return q.imageFiles.map(f => `/signs/${f}`);
 }
 
 // Cache for loaded questions
@@ -100,6 +112,22 @@ export async function loadQuestions(): Promise<Question[]> {
 
     // Merge client-side cached translations
     mergeClientCache(data);
+
+    // Load image mapping (non-blocking, graceful fallback)
+    try {
+      const resImg = await fetch('/question-image-map.json');
+      if (resImg.ok) {
+        const imgMap: Record<number, { imageFiles: string[] }> = await resImg.json();
+        for (const q of data) {
+          const entry = imgMap[q.id];
+          if (entry?.imageFiles) {
+            q.imageFiles = entry.imageFiles;
+          }
+        }
+      }
+    } catch {
+      // Image mapping not available
+    }
 
     _questionsCache = data;
     _cacheVersion++;
