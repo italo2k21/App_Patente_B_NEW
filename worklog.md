@@ -132,3 +132,36 @@ Stage Summary:
 - All questions with "raffigurato", "in figura", "(FIG" etc. now have accompanying images
 - Build verified successful
 - Spanish translations (18.7%) still pending - PAUSED per user request
+
+---
+Task ID: 6
+Agent: main
+Task: Resume Spanish translations and fix remaining missing image mappings
+
+Work Log:
+- Resumed Spanish translation task: 1,334 questions remaining (81.3% → target 100%)
+- API rate limited (429 errors) - script updated with retry/backoff logic
+- Translation script running in background with auto-retry on 429
+- Investigated and fixed remaining missing image mappings in question-image-map.json
+- Found 256 questions referencing images but missing from image map (using broader keyword search)
+- Added 271 new image mappings covering all missing categories:
+  - Pannelli distanziometrici (IDs 565-576)
+  - Senso vietato (IDs 1227-1229)
+  - Delineatori di margine (IDs 2837-2855)
+  - Semaforo light questions (IDs 3200-3326)
+  - Strisce longitudinali (IDs 3494-3545)
+  - Indicatori di direzione (IDs 3777-3801)
+  - Segnale mobile triangolo (IDs 3802-3833)
+  - Dashboard warning symbols (IDs 7075-7112)
+  - Carreggiata diagrams (IDs 4217-4223)
+  - Intersection precedence (IDs 4515-4791)
+  - Various norme_comportamento with signal references
+- Fixed wrong file extension: sign_p051_00_pannello_integrativo.jpeg → .png
+- Verified: 0 questions with visual references ("raffigurato", "di figura", etc.) are now missing images
+- Build verified successful
+
+Stage Summary:
+- Added 271 new image mappings to question-image-map.json (3,817 → 4,088 entries)
+- All visually-referencing questions now have accompanying images (0 remaining)
+- Translation script running in background, waiting for API rate limit to reset
+- 1,334 Spanish translations still pending (81.3% → target 100%)
