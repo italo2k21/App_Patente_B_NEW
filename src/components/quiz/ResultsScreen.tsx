@@ -1,11 +1,11 @@
 'use client';
 
 import { useAppStore } from '@/lib/store';
-import { QUESTIONS } from '@/lib/data/questions';
+import { loadQuestions } from '@/lib/data/questions';
+import type { Question } from '@/lib/data/questions';
 import { CATS } from '@/lib/data/categories';
 import { T } from '@/lib/data/translations';
-import { launchConfetti, playLevelCompleteSound } from '@/lib/audio';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 function t(key: string, lang: 'it' | 'es'): string {
   return T[key]?.[lang] ?? key;
@@ -13,6 +13,11 @@ function t(key: string, lang: 'it' | 'es'): string {
 
 export default function ResultsScreen() {
   const { quiz, lang, setScreen, startQuiz, settings } = useAppStore();
+  const [allQuestions, setAllQuestions] = useState<Question[]>([]);
+
+  useEffect(() => {
+    loadQuestions().then(setAllQuestions);
+  }, []);
 
   useEffect(() => {
     if (quiz && !quiz.finished) return;
@@ -22,9 +27,10 @@ export default function ResultsScreen() {
 
     if (passRate >= 0.8) {
       try {
+        const { playLevelCompleteSound, launchConfetti } = require('@/lib/audio');
         playLevelCompleteSound();
+        setTimeout(() => launchConfetti(), 300);
       } catch { /* Audio may not be available */ }
-      setTimeout(() => launchConfetti(), 300);
     }
   }, [quiz?.finished]);
 
@@ -45,7 +51,8 @@ export default function ResultsScreen() {
   const offset = circumference - (pct / 100) * circumference;
 
   function handleNewQuiz() {
-    const shuffled = settings.shuffle ? [...QUESTIONS].sort(() => Math.random() - 0.5) : [...QUESTIONS];
+    if (allQuestions.length === 0) return;
+    const shuffled = settings.shuffle ? [...allQuestions].sort(() => Math.random() - 0.5) : [...allQuestions];
     startQuiz(shuffled.slice(0, 30), 'simulation', 1800);
   }
 
@@ -53,7 +60,8 @@ export default function ResultsScreen() {
     if (!quiz) return;
     const errorQuestions = quiz.answers
       .filter((a) => !a.correct)
-      .map((a) => quiz.questions[a.qIdx]);
+      .map((a) => quiz.questions[a.qIdx])
+      .filter(Boolean);
     if (errorQuestions.length > 0) {
       startQuiz(errorQuestions, 'study', errorQuestions.length * 60);
     }
@@ -61,12 +69,12 @@ export default function ResultsScreen() {
 
   return (
     <div className={`flex flex-col min-h-screen ${passed ? 'bg-gradient-to-b from-[#e8f5e9] via-[#f0f4f8] to-white dark:from-[#0f0f1a]' : 'bg-gradient-to-b from-[#fff3f3] via-[#f0f4f8] to-white dark:from-[#0f0f1a]'}`}>
-      {/* Italian Flag Bar - prominent */}
+      {/* Italian Flag Bar */}
       <div className="h-3 bg-gradient-to-r from-[#009246] via-white to-[#CE2B37] flex-shrink-0 relative">
         <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[#c9a84c] via-[#f0d678] to-[#c9a84c]" />
       </div>
 
-      {/* Top bar - gradient blue */}
+      {/* Top bar */}
       <nav className="bg-gradient-to-r from-[#1cb0f6] via-[#1899d6] to-[#1cb0f6] dark:from-[#0a1628] dark:via-[#1a1a2e] dark:to-[#0a1628] px-3 sm:px-4 py-3 flex items-center justify-between sticky top-0 z-50 shadow-lg">
         <button
           className="flex items-center gap-1 text-white font-extrabold text-xs sm:text-sm"
@@ -74,7 +82,9 @@ export default function ResultsScreen() {
         >
           ← <span>{t('quiz_back', lang)}</span>
         </button>
-        <div className="text-sm sm:text-lg font-black text-white">{t('quiz_mode_sim', lang)}</div>
+        <div className="text-sm sm:text-lg font-black text-white">
+          {lang === 'it' ? 'Risultati' : 'Resultados'}
+        </div>
         <div className="w-12" />
       </nav>
 
@@ -113,7 +123,7 @@ export default function ResultsScreen() {
           </p>
         </div>
 
-        {/* Stats grid - glass morphism */}
+        {/* Stats grid */}
         <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-5 sm:mb-6">
           <div className="glass dark:bg-[rgba(26,26,46,0.75)] rounded-2xl p-3 sm:p-3.5 text-center shadow-[0_3px_0_#e0e8f0] dark:shadow-[0_3px_0_#333]">
             <div className="text-xl sm:text-2xl font-black text-[#58cc02]">{correctCount}</div>
@@ -138,7 +148,7 @@ export default function ResultsScreen() {
             {quiz.answers.map((a, i) => (
               <div
                 key={i}
-                className={`w-7 h-7 sm:w-8 sm:h-8 rounded-[8px] sm:rounded-[10px] flex items-center justify-center text-[10px] sm:text-xs font-black transition-all cursor-pointer hover:scale-110 ${
+                className={`w-7 h-7 sm:w-8 sm:h-8 rounded-[8px] sm:rounded-[10px] flex items-center justify-center text-[10px] sm:text-xs font-black transition-all ${
                   a.correct
                     ? 'bg-[#e2f8ec] dark:bg-[#1a3020] text-[#58cc02] border-2 border-[#46a302] shadow-[0_2px_0_#46a302]'
                     : 'bg-[#ffeded] dark:bg-[#3a1a1a] text-[#ff4b4b] border-2 border-[#ea2b2b] shadow-[0_2px_0_#ea2b2b]'

@@ -3,7 +3,8 @@
 import { useRef, useState, useEffect, useCallback, useSyncExternalStore } from 'react';
 import { useAppStore } from '@/lib/store';
 import { CATS } from '@/lib/data/categories';
-import { QUESTIONS } from '@/lib/data/questions';
+import { loadQuestions } from '@/lib/data/questions';
+import type { Question } from '@/lib/data/questions';
 import { T } from '@/lib/data/translations';
 import { useTheme } from 'next-themes';
 
@@ -71,7 +72,6 @@ function CategorySlider({ catCounts, lang, startThematic }: {
     const el = scrollRef.current;
     if (el) el.addEventListener('scroll', checkScroll, { passive: true });
     window.addEventListener('resize', checkScroll);
-    // Also observe resize of the element itself
     const observer = new ResizeObserver(checkScroll);
     if (el) observer.observe(el);
     return () => {
@@ -89,7 +89,6 @@ function CategorySlider({ catCounts, lang, startThematic }: {
     el.scrollBy({ left: dir === 'left' ? -amount : amount, behavior: 'smooth' });
   };
 
-  // Detect touch/swipe for mobile
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const handleTouchStart = (e: React.TouchEvent) => {
     setTouchStart(e.touches[0].clientX);
@@ -105,19 +104,13 @@ function CategorySlider({ catCounts, lang, startThematic }: {
 
   return (
     <div className="category-slider-fade" data-tour="category-slider">
-      {/* Scrollable area with fade gradients */}
       <div className="relative">
-        {/* Left fade gradient */}
         {canScrollLeft && (
           <div className="absolute left-0 top-0 bottom-1 w-8 z-10 pointer-events-none rounded-l-xl" style={{ background: 'linear-gradient(to right, var(--fade-from), transparent)' }} />
         )}
-
-        {/* Right fade gradient */}
         {canScrollRight && (
           <div className="absolute right-0 top-0 bottom-1 w-8 z-10 pointer-events-none rounded-r-xl" style={{ background: 'linear-gradient(to left, var(--fade-from), transparent)' }} />
         )}
-
-        {/* Scrollable container */}
         <div
           ref={scrollRef}
           className="category-scroll"
@@ -164,7 +157,6 @@ function CategorySlider({ catCounts, lang, startThematic }: {
         </div>
       </div>
 
-      {/* Navigation arrows below the scroll area - centered row */}
       <div className="flex items-center justify-center gap-3 mt-1.5">
         <button
           onClick={() => scroll('left')}
@@ -194,41 +186,53 @@ export default function HomeScreen() {
   const { lang, setLang, setScreen, startQuiz, xp, streak, lives, progress, bookmarks, settings, learnedSigns, signQuizScore, isAuthenticated, user } = useAppStore();
   const { theme, setTheme } = useTheme();
 
-  // Prevent hydration mismatch: useTheme() returns undefined on the server
-  // but a real value ('light'/'dark') on the client. We must not render
-  // theme-dependent UI until the component is mounted on the client.
   const mounted = useSyncExternalStore(
-    () => () => {},       // subscribe (noop — we only care about snapshot)
-    () => true,           // client snapshot
-    () => false           // server snapshot
+    () => () => {},
+    () => true,
+    () => false
   );
+
+  // Load questions from JSON
+  const [allQuestions, setAllQuestions] = useState<Question[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    loadQuestions().then((qs) => {
+      setAllQuestions(qs);
+      setIsLoading(false);
+    });
+  }, []);
 
   const accuracyPct = progress.answered > 0 ? Math.round((progress.correct / progress.answered) * 100) : 0;
   const completedPct = Math.min(100, Math.round((progress.answered / progress.total) * 100));
 
   // Count questions per category
   const catCounts = CATS.reduce<Record<string, number>>((acc, cat) => {
-    acc[cat.id] = QUESTIONS.filter((q) => q.cat === cat.id).length;
+    acc[cat.id] = allQuestions.filter((q) => q.cat === cat.id).length;
     return acc;
   }, {});
 
-  // Has user started?
   const hasProgress = progress.answered > 0 || learnedSigns.length > 0;
 
   function startSimulation() {
-    const shuffled = settings.shuffle ? [...QUESTIONS].sort(() => Math.random() - 0.5) : [...QUESTIONS];
+    if (allQuestions.length === 0) return;
+    const shuffled = settings.shuffle ? [...allQuestions].sort(() => Math.random() - 0.5) : [...allQuestions];
+    // Real exam: 30 questions, 30 minutes, max 4 errors
     const questions = shuffled.slice(0, 30);
     startQuiz(questions, 'simulation', 1800);
   }
 
   function startThematic(catId: string) {
-    const catQuestions = QUESTIONS.filter((q) => q.cat === catId);
+    const catQuestions = allQuestions.filter((q) => q.cat === catId);
     if (catQuestions.length === 0) return;
-    startQuiz(catQuestions, 'thematic', catQuestions.length * 60);
+    // For thematic: pick up to 40 random questions from the category
+    const shuffled = settings.shuffle ? [...catQuestions].sort(() => Math.random() - 0.5) : [...catQuestions];
+    const questions = shuffled.slice(0, Math.min(40, shuffled.length));
+    startQuiz(questions, 'thematic', questions.length * 60);
   }
 
   function startSaved() {
-    const saved = bookmarks.map((idx) => QUESTIONS[idx]).filter(Boolean);
+    const saved = allQuestions.filter((q) => bookmarks.includes(q.id));
     if (saved.length === 0) return;
     startQuiz(saved, 'saved', saved.length * 60);
   }
@@ -307,7 +311,7 @@ export default function HomeScreen() {
         </div>
       </div>
 
-      {/* Auth Banner - Welcome or Register prompt */}
+      {/* Auth Banner */}
       {isAuthenticated && user ? (
         <div className="bg-gradient-to-r from-[#e8f7ff] to-[#d7ffb8] dark:from-[#1a2a3e] dark:to-[#1a3020] px-4 py-2.5 border-b border-[#bce6f9] dark:border-[#1a3a4e]">
           <div className="flex items-center justify-between max-w-[720px] mx-auto">
@@ -363,9 +367,8 @@ export default function HomeScreen() {
         </div>
       )}
 
-      {/* Hero section - dramatic Italian-themed gradient */}
+      {/* Hero section */}
       <div className="relative bg-gradient-to-br from-[#1cb0f6] via-[#1899d6] to-[#009246] dark:from-[#0a1628] dark:via-[#1a1a2e] dark:to-[#0a1628] text-white py-8 sm:py-12 px-4 sm:px-5 text-center overflow-hidden">
-        {/* Decorative background circles */}
         <div className="absolute top-0 left-0 w-40 h-40 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2" />
         <div className="absolute bottom-0 right-0 w-60 h-60 bg-white/5 rounded-full translate-x-1/3 translate-y-1/3" />
         <div className="absolute top-1/2 left-1/4 w-32 h-32 bg-[#CE2B37]/10 rounded-full" />
@@ -384,7 +387,7 @@ export default function HomeScreen() {
           </div>
         </div>
 
-        {/* AGGIORNATO 2025 badge with shimmer */}
+        {/* AGGIORNATO 2025 badge */}
         <div className="inline-flex items-center gap-1.5 bg-gradient-to-r from-[#c9a84c] via-[#f0d678] to-[#c9a84c] text-[#1a1a2e] px-3 sm:px-3.5 py-1.5 rounded-full text-[10px] sm:text-[11px] font-extrabold mb-3 tracking-wider uppercase animate-shimmer shadow-md">
           {t('hero_badge', lang)}
         </div>
@@ -397,10 +400,10 @@ export default function HomeScreen() {
           {t('hero_sub', lang)}
         </p>
 
-        {/* Stats counters in white pill badges */}
+        {/* Stats counters */}
         <div className="flex justify-center gap-4 sm:gap-6">
           <div className="bg-white/20 backdrop-blur border border-white/20 rounded-2xl px-4 py-2 text-center">
-            <div className="text-xl sm:text-2xl font-black text-white">{QUESTIONS.length}+</div>
+            <div className="text-xl sm:text-2xl font-black text-white">{allQuestions.length > 0 ? allQuestions.length.toLocaleString() : '7.144'}</div>
             <div className="text-[10px] sm:text-[11px] text-white/70 font-extrabold">{t('hero_questions', lang)}</div>
           </div>
           <div className="bg-white/20 backdrop-blur border border-white/20 rounded-2xl px-4 py-2 text-center">
@@ -414,20 +417,31 @@ export default function HomeScreen() {
         </div>
       </div>
 
-      {/* Home body - subtle gradient background */}
+      {/* Home body */}
       <div className="flex-1 bg-gradient-to-b from-[#f0f4f8] to-[#e8eef5] dark:from-[#0f0f1a] dark:to-[#0a0a18] px-4 sm:px-5 py-5 max-w-[720px] mx-auto w-full">
-        {/* Section title with Italian color accent */}
+        {/* Loading indicator */}
+        {isLoading && (
+          <div className="text-center py-6">
+            <div className="inline-flex items-center gap-2 bg-[#1cb0f6]/10 text-[#1cb0f6] px-4 py-2 rounded-xl text-sm font-bold">
+              <div className="w-4 h-4 border-2 border-[#1cb0f6] border-t-transparent rounded-full animate-spin" />
+              {lang === 'it' ? 'Caricamento domande...' : 'Cargando preguntas...'}
+            </div>
+          </div>
+        )}
+
+        {/* Section title */}
         <h2 className="text-lg sm:text-xl font-black text-[#1a1a2e] dark:text-[#e0e0e0] tracking-wide mb-4 mt-4 text-left flex items-center gap-2">
           <span className="w-1 h-6 bg-gradient-to-b from-[#009246] via-white to-[#CE2B37] rounded-full" />
           {t('sec_modes', lang)}
         </h2>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
-          {/* Simulazione Esame - Blue gradient */}
+          {/* Simulazione Esame */}
           <button
             data-tour="sim-mode"
             onClick={startSimulation}
-            className="bg-gradient-to-br from-[#e3f2fd] to-[#bbdefb] dark:from-[#1a2a3e] dark:to-[#152238] rounded-2xl p-4 sm:p-5 border-2 border-[#bce6f9] dark:border-[#1a3a4e] shadow-[0_4px_0_#bce6f9] dark:shadow-[0_4px_0_#1a3a4e] text-left flex flex-col min-h-[110px] sm:min-h-[120px] active:translate-y-1 active:shadow-none transition-all relative overflow-hidden hover:scale-[1.02] hover:shadow-lg"
+            disabled={isLoading}
+            className="bg-gradient-to-br from-[#e3f2fd] to-[#bbdefb] dark:from-[#1a2a3e] dark:to-[#152238] rounded-2xl p-4 sm:p-5 border-2 border-[#bce6f9] dark:border-[#1a3a4e] shadow-[0_4px_0_#bce6f9] dark:shadow-[0_4px_0_#1a3a4e] text-left flex flex-col min-h-[110px] sm:min-h-[120px] active:translate-y-1 active:shadow-none transition-all relative overflow-hidden hover:scale-[1.02] hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <div className="absolute top-0 right-0 w-16 h-16 bg-[#1cb0f6]/10 rounded-full -translate-y-1/3 translate-x-1/3" />
             <span className="absolute top-2 right-2 bg-[#1cb0f6] text-white text-[8px] sm:text-[9px] font-black px-2 py-0.5 rounded-xl border border-[#1899d6] z-10">
@@ -438,7 +452,7 @@ export default function HomeScreen() {
             <div className="text-[10px] sm:text-xs text-[#5a7a9a] dark:text-[#8ab4d4] mt-1 leading-snug font-bold">{t('mode_sim_desc', lang)}</div>
           </button>
 
-          {/* Modalità Studio - Purple gradient */}
+          {/* Modalità Studio */}
           <button
             data-tour="study-mode"
             onClick={() => setScreen('study')}
@@ -450,7 +464,7 @@ export default function HomeScreen() {
             <div className="text-[10px] sm:text-xs text-[#7a5a8a] dark:text-[#b08ac0] mt-1 leading-snug font-bold">{t('mode_study_desc', lang)}</div>
           </button>
 
-          {/* Dizionario Segnali - Gold gradient enhanced */}
+          {/* Dizionario Segnali */}
           <button
             data-tour="dictionary-mode"
             onClick={() => setScreen('dictionary')}
@@ -465,15 +479,16 @@ export default function HomeScreen() {
             <div className="text-[10px] sm:text-xs text-[#bf8f00] dark:text-[#d4a830] mt-1 leading-snug font-bold">{t('dict_learn_desc', lang)}</div>
           </button>
 
-          {/* Quiz Tematico - Orange gradient */}
+          {/* Quiz Tematico */}
           <button
             data-tour="thematic-mode"
             onClick={() => {
-              const catQs = CATS.map((c) => QUESTIONS.filter((q) => q.cat === c.id));
+              const catQs = CATS.map((c) => allQuestions.filter((q) => q.cat === c.id));
               const firstWithQs = catQs.findIndex((qs) => qs.length > 0);
               if (firstWithQs >= 0) startThematic(CATS[firstWithQs].id);
             }}
-            className="bg-gradient-to-br from-[#fff3e0] to-[#ffe0b2] dark:from-[#2a2010] dark:to-[#251a0a] rounded-2xl p-4 sm:p-5 border-2 border-[#ffb74d] dark:border-[#6a4a20] shadow-[0_4px_0_#ffb74d] dark:shadow-[0_4px_0_#6a4a20] text-left flex flex-col min-h-[110px] sm:min-h-[120px] active:translate-y-1 active:shadow-none transition-all hover:scale-[1.02] hover:shadow-lg relative overflow-hidden"
+            disabled={isLoading}
+            className="bg-gradient-to-br from-[#fff3e0] to-[#ffe0b2] dark:from-[#2a2010] dark:to-[#251a0a] rounded-2xl p-4 sm:p-5 border-2 border-[#ffb74d] dark:border-[#6a4a20] shadow-[0_4px_0_#ffb74d] dark:shadow-[0_4px_0_#6a4a20] text-left flex flex-col min-h-[110px] sm:min-h-[120px] active:translate-y-1 active:shadow-none transition-all hover:scale-[1.02] hover:shadow-lg relative overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <div className="absolute top-0 right-0 w-16 h-16 bg-[#ff9800]/10 rounded-full -translate-y-1/3 translate-x-1/3" />
             <div className="text-3xl sm:text-4xl mb-2 drop-shadow-sm">🗂️</div>
@@ -481,7 +496,7 @@ export default function HomeScreen() {
             <div className="text-[10px] sm:text-xs text-[#8a6a3a] dark:text-[#c0a060] mt-1 leading-snug font-bold">{t('mode_thematic_desc', lang)}</div>
           </button>
 
-          {/* Domande Salvate - Pink gradient */}
+          {/* Domande Salvate */}
           <button
             data-tour="saved-mode"
             onClick={startSaved}
@@ -498,7 +513,7 @@ export default function HomeScreen() {
             <div className="text-[10px] sm:text-xs text-[#8a5a6a] dark:text-[#c08aa0] mt-1 leading-snug font-bold">{t('mode_saved_desc', lang)}</div>
           </button>
 
-          {/* Flashcard Mode - Green gradient enhanced */}
+          {/* Flashcard Mode */}
           <button
             onClick={() => setScreen('dictionary')}
             className="bg-gradient-to-br from-[#e8f5e9] to-[#c8e6c9] dark:from-[#1a2a1e] dark:to-[#1a3020] rounded-2xl p-4 sm:p-5 border-2 border-[#66bb6a] dark:border-[#2d6b30] shadow-[0_4px_0_#43a047] dark:shadow-[0_4px_0_#2d6b30] text-left flex flex-col min-h-[110px] sm:min-h-[120px] active:translate-y-1 active:shadow-none transition-all hover:from-[#c8e6c9] hover:to-[#a5d6a7] hover:scale-[1.02] hover:shadow-lg relative overflow-hidden"
@@ -510,14 +525,14 @@ export default function HomeScreen() {
           </button>
         </div>
 
-        {/* Category pills with Italian color accent - scrollable with slider buttons */}
+        {/* Category pills */}
         <h2 className="text-lg sm:text-xl font-black text-[#1a1a2e] dark:text-[#e0e0e0] tracking-wide mb-4 mt-6 text-left flex items-center gap-2">
           <span className="w-1 h-6 bg-gradient-to-b from-[#009246] via-white to-[#CE2B37] rounded-full" />
           {t('sec_categories', lang)}
         </h2>
         <CategorySlider catCounts={catCounts} lang={lang} startThematic={startThematic} />
 
-        {/* Progress section - glass morphism style */}
+        {/* Progress section */}
         <div data-tour="progress-section">
         <h2 className="text-lg sm:text-xl font-black text-[#1a1a2e] dark:text-[#e0e0e0] tracking-wide mb-4 mt-6 text-left flex items-center gap-2">
           <span className="w-1 h-6 bg-gradient-to-b from-[#009246] via-white to-[#CE2B37] rounded-full" />
@@ -525,7 +540,6 @@ export default function HomeScreen() {
         </h2>
 
         <div className="grid grid-cols-2 gap-3 mb-3">
-          {/* Completion ring */}
           <div className="glass dark:bg-[rgba(26,26,46,0.75)] rounded-2xl p-4 flex flex-col items-center shadow-sm">
             <div className="relative">
               <CircularProgress value={progress.answered} max={progress.total} size={72} strokeWidth={6} color="#58cc02" />
@@ -534,10 +548,9 @@ export default function HomeScreen() {
               </div>
             </div>
             <div className="text-[11px] text-[#4b4b4b] dark:text-[#ccc] mt-2 font-extrabold text-center">{t('prog_completed', lang)}</div>
-            <div className="text-[10px] text-[#afafaf] font-bold">{progress.answered}/{progress.total}</div>
+            <div className="text-[10px] text-[#afafaf] font-bold">{progress.answered}/{progress.total.toLocaleString()}</div>
           </div>
 
-          {/* Accuracy ring */}
           <div className="glass dark:bg-[rgba(26,26,46,0.75)] rounded-2xl p-4 flex flex-col items-center shadow-sm">
             <div className="relative">
               <CircularProgress value={accuracyPct} max={100} size={72} strokeWidth={6} color="#1cb0f6" />
@@ -550,7 +563,6 @@ export default function HomeScreen() {
           </div>
         </div>
 
-        {/* Detailed progress bars */}
         <div className="glass dark:bg-[rgba(26,26,46,0.75)] rounded-2xl p-4 mb-3 shadow-sm">
           <div className="text-[12px] sm:text-[13px] text-[#4b4b4b] dark:text-[#ccc] mb-2 font-extrabold text-left">{t('prog_completed', lang)}</div>
           <div className="h-3.5 sm:h-4 bg-[#e5e5e5] dark:bg-[#333] rounded-xl overflow-hidden relative">
@@ -565,7 +577,7 @@ export default function HomeScreen() {
           </div>
           <div className="flex justify-between mt-1.5 text-[10px] sm:text-xs text-[#afafaf] font-extrabold">
             <span>{progress.answered}</span>
-            <span>{progress.total}+</span>
+            <span>{progress.total.toLocaleString()}</span>
           </div>
         </div>
 
@@ -588,7 +600,7 @@ export default function HomeScreen() {
         </div>
         </div>
 
-        {/* Footer with Italian flag line */}
+        {/* Footer */}
         <div className="text-center pt-2 pb-6">
           <div className="h-0.5 bg-gradient-to-r from-[#009246] via-white to-[#CE2B37] mx-auto mb-3 max-w-[200px] rounded-full" />
           <div className="text-[10px] sm:text-xs text-[#afafaf] opacity-80 font-bold leading-relaxed whitespace-pre-line">

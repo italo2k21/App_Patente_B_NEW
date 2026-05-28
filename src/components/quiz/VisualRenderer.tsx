@@ -1,6 +1,12 @@
 'use client';
 
-import type { VisualData } from '@/lib/data/questions';
+// Visual data type for quiz visual elements (previously in questions.ts)
+export type VisualData =
+  | { type: 'sign'; signs: { name: string; lit: string; les: string }[] }
+  | { type: 'speed'; v: number; color: 'red' | 'blue' }
+  | { type: 'semaforo'; color: 'red' | 'green' | 'yellow' | 'yellow_blink' }
+  | { type: 'road'; subtype: string }
+  | { type: 'info'; icon: string; txt_it: string; txt_es: string };
 
 // ── Road Sign Image (uses real official sign images from the dictionary) ──
 // Maps the internal quiz sign names to the actual image files from the PDF manual

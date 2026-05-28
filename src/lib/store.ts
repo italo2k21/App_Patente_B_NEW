@@ -4,7 +4,7 @@ import type { Question } from '@/lib/data/questions';
 
 export interface QuizAnswer {
   qIdx: number;
-  selected: number;
+  selected: boolean | null;  // true = Vero, false = Falso, null = not answered
   correct: boolean;
 }
 
@@ -12,7 +12,7 @@ export interface QuizState {
   questions: Question[];
   mode: string;
   current: number;
-  selected: number | null;
+  selected: boolean | null;  // true = Vero, false = Falso, null = not selected yet
   answered: boolean;
   answers: QuizAnswer[];
   errors: number;
@@ -47,9 +47,9 @@ interface AppState {
   loseHeart: () => void;
   gainHeart: () => void;
 
-  // Bookmarks
+  // Bookmarks (question IDs)
   bookmarks: number[];
-  toggleBookmark: (idx: number) => void;
+  toggleBookmark: (qId: number) => void;
 
   // Learned signs
   learnedSigns: string[];
@@ -68,7 +68,7 @@ interface AppState {
   // Current quiz
   quiz: QuizState | null;
   startQuiz: (questions: Question[], mode: string, totalTime: number) => void;
-  selectOption: (optIdx: number) => void;
+  selectAnswer: (answer: boolean) => void;  // Vero (true) or Falso (false)
   checkAnswer: () => void;
   nextQuestion: () => void;
   finishQuiz: () => void;
@@ -132,13 +132,13 @@ export const useAppStore = create<AppState>()(
       }),
       gainHeart: () => set((s) => ({ lives: Math.min(5, s.lives + 1) })),
 
-      // Bookmarks
+      // Bookmarks (now using question IDs instead of indices)
       bookmarks: [],
-      toggleBookmark: (idx) =>
+      toggleBookmark: (qId) =>
         set((s) => ({
-          bookmarks: s.bookmarks.includes(idx)
-            ? s.bookmarks.filter((i) => i !== idx)
-            : [...s.bookmarks, idx],
+          bookmarks: s.bookmarks.includes(qId)
+            ? s.bookmarks.filter((id) => id !== qId)
+            : [...s.bookmarks, qId],
         })),
 
       // Learned signs
@@ -153,7 +153,7 @@ export const useAppStore = create<AppState>()(
       addSignQuizScore: (n) => set((s) => ({ signQuizScore: s.signQuizScore + n })),
 
       // Progress
-      progress: { answered: 0, correct: 0, total: 700 },
+      progress: { answered: 0, correct: 0, total: 7144 },
       recordAnswer: (correct) =>
         set((s) => ({
           progress: {
@@ -186,16 +186,17 @@ export const useAppStore = create<AppState>()(
           },
           screen: 'quiz',
         }),
-      selectOption: (optIdx) => {
+      selectAnswer: (answer: boolean) => {
         const q = get().quiz;
         if (!q || q.answered) return;
-        set({ quiz: { ...q, selected: optIdx } });
+        set({ quiz: { ...q, selected: answer } });
       },
       checkAnswer: () => {
         const q = get().quiz;
         if (!q || q.answered || q.selected === null) return;
         const question = q.questions[q.current];
-        const isCorrect = q.selected === question.correct;
+        // In True/False format: answer is correct if selected matches the question's answer
+        const isCorrect = q.selected === question.answer;
         const newAnswers = [
           ...q.answers,
           { qIdx: q.current, selected: q.selected, correct: isCorrect },
@@ -294,7 +295,7 @@ export const useAppStore = create<AppState>()(
           bookmarks: [],
           learnedSigns: [],
           signQuizScore: 0,
-          progress: { answered: 0, correct: 0, total: 700 },
+          progress: { answered: 0, correct: 0, total: 7144 },
           stars: {},
           quiz: null,
           screen: 'home',

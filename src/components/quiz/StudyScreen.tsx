@@ -2,33 +2,49 @@
 
 import { useAppStore } from '@/lib/store';
 import { CATS } from '@/lib/data/categories';
-import { QUESTIONS } from '@/lib/data/questions';
+import { loadQuestions } from '@/lib/data/questions';
+import type { Question } from '@/lib/data/questions';
 import { T } from '@/lib/data/translations';
+import { useEffect, useState } from 'react';
 
 function t(key: string, lang: 'it' | 'es'): string {
   return T[key]?.[lang] ?? key;
 }
 
 export default function StudyScreen() {
-  const { lang, setLang, setScreen, startQuiz, stars } = useAppStore();
+  const { lang, setLang, setScreen, startQuiz, stars, settings } = useAppStore();
+  const [allQuestions, setAllQuestions] = useState<Question[]>([]);
+
+  useEffect(() => {
+    loadQuestions().then(setAllQuestions);
+  }, []);
 
   function startCatQuiz(catId: string) {
-    const catQuestions = QUESTIONS.filter((q) => q.cat === catId);
+    const catQuestions = allQuestions.filter((q) => q.cat === catId);
     if (catQuestions.length === 0) return;
-    startQuiz(catQuestions, 'study', catQuestions.length * 60);
+    // Pick up to 30 questions for study mode
+    const shuffled = settings.shuffle ? [...catQuestions].sort(() => Math.random() - 0.5) : [...catQuestions];
+    const questions = shuffled.slice(0, Math.min(30, shuffled.length));
+    startQuiz(questions, 'study', questions.length * 60);
   }
 
   // Calculate completed categories (those with stars >= 1)
   const completedCats = new Set(Object.entries(stars).filter(([, s]) => s >= 1).map(([id]) => id));
 
+  // Count questions per category
+  const catCounts = CATS.reduce<Record<string, number>>((acc, cat) => {
+    acc[cat.id] = allQuestions.filter((q) => q.cat === cat.id).length;
+    return acc;
+  }, {});
+
   return (
     <div className="flex flex-col min-h-screen">
-      {/* Italian Flag Bar - prominent */}
+      {/* Italian Flag Bar */}
       <div className="h-3 bg-gradient-to-r from-[#009246] via-white to-[#CE2B37] flex-shrink-0 relative">
         <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[#c9a84c] via-[#f0d678] to-[#c9a84c]" />
       </div>
 
-      {/* Top bar - gradient blue */}
+      {/* Top bar */}
       <nav className="bg-gradient-to-r from-[#1cb0f6] via-[#1899d6] to-[#1cb0f6] dark:from-[#0a1628] dark:via-[#1a1a2e] dark:to-[#0a1628] px-3 sm:px-4 py-3 flex items-center justify-between sticky top-0 z-50 shadow-lg">
         <button
           className="flex items-center gap-1 text-white font-extrabold text-xs sm:text-sm"
@@ -59,7 +75,7 @@ export default function StudyScreen() {
           {t('study_select', lang)}
         </h2>
 
-        {/* Roadmap nodes - responsive grid on larger screens, winding on mobile */}
+        {/* Roadmap nodes */}
         <div className="flex flex-col items-center py-3 relative max-w-[400px] mx-auto">
           {/* Central line */}
           <div className="absolute top-0 bottom-0 left-1/2 w-1.5 sm:w-2 bg-gradient-to-b from-[#1cb0f6]/30 via-[#58cc02]/30 to-[#e5e5e5] dark:from-[#1cb0f6]/20 dark:via-[#58cc02]/20 dark:to-[#333] -translate-x-1/2 z-0 rounded" />
@@ -69,6 +85,7 @@ export default function StudyScreen() {
             const isCompleted = completedCats.has(cat.id);
             const isActive = !isCompleted && (idx === 0 || completedCats.has(CATS[idx - 1].id));
             const isLocked = !isCompleted && !isActive;
+            const qCount = catCounts[cat.id] || 0;
 
             // Winding layout
             const positions = ['justify-center', 'justify-end pr-4 sm:pr-5', 'justify-center', 'justify-start pl-4 sm:pl-5'];
@@ -96,6 +113,11 @@ export default function StudyScreen() {
                   {/* Label above */}
                   <span className="absolute -top-6 bg-[#1a1a2e] dark:bg-[#2a2a3e] text-white text-[8px] sm:text-[10px] font-black px-2 py-0.5 rounded-lg whitespace-nowrap shadow-md uppercase tracking-wide">
                     {lang === 'it' ? cat.it : cat.es}
+                  </span>
+
+                  {/* Question count badge */}
+                  <span className="absolute -top-2 -right-2 bg-[#ff9600] text-white text-[7px] sm:text-[8px] font-black px-1 py-0.5 rounded-full shadow-sm">
+                    {qCount}
                   </span>
 
                   {/* Stars below */}
