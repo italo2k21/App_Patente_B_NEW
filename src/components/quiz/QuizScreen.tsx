@@ -208,13 +208,13 @@ export default function QuizScreen() {
                 <div
                   key={idx}
                   className="relative bg-white dark:bg-[#1a1a2e] rounded-2xl border-2 border-[#1cb0f6]/30 shadow-lg overflow-hidden"
-                  style={{ maxWidth: idx === 0 && getQuestionImages(currentQuestion).length > 1 ? '180px' : '240px' }}
+                  style={{ maxWidth: src.includes('figures/') ? '320px' : (idx === 0 && getQuestionImages(currentQuestion).length > 1 ? '180px' : '240px') }}
                 >
                   <img
                     src={src}
-                    alt={lang === 'it' ? 'Segnale raffigurato' : 'Señal raffigurata'}
+                    alt={lang === 'it' ? 'Figura raffigurata nella domanda' : 'Figura representada en la pregunta'}
                     className="w-full h-auto object-contain"
-                    style={{ maxHeight: '200px' }}
+                    style={{ maxHeight: '240px' }}
                     onError={(e) => {
                       const target = e.target as HTMLImageElement;
                       target.style.display = 'none';

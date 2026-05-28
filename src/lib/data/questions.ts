@@ -38,9 +38,15 @@ export function hasImage(q: Question): boolean {
 }
 
 // Get image URLs for a question (returns full paths)
+// Images can be in /signs/ or /figures/ directories - the path is included in imageFiles
 export function getQuestionImages(q: Question): string[] {
   if (!q.imageFiles || q.imageFiles.length === 0) return [];
-  return q.imageFiles.map(f => `/signs/${f}`);
+  return q.imageFiles.map(f => {
+    // If the path already includes a directory prefix (e.g., "figures/figura_654.png"), use it directly under /
+    if (f.includes('/')) return `/${f}`;
+    // Otherwise, assume it's a sign image in /signs/
+    return `/signs/${f}`;
+  });
 }
 
 // Cache for loaded questions
