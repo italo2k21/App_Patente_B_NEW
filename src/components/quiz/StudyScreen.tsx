@@ -2,7 +2,7 @@
 
 import { useAppStore } from '@/lib/store';
 import { CATS } from '@/lib/data/categories';
-import { loadQuestions } from '@/lib/data/questions';
+import { loadQuestions, hasSpanishTranslation } from '@/lib/data/questions';
 import type { Question } from '@/lib/data/questions';
 import { T } from '@/lib/data/translations';
 import { useEffect, useState } from 'react';
@@ -19,8 +19,13 @@ export default function StudyScreen() {
     loadQuestions().then(setAllQuestions);
   }, []);
 
+  // Filter questions based on language - in Spanish mode, only use translated questions
+  const availableQuestions = lang === 'es'
+    ? allQuestions.filter(q => hasSpanishTranslation(q))
+    : allQuestions;
+
   function startCatQuiz(catId: string) {
-    const catQuestions = allQuestions.filter((q) => q.cat === catId);
+    const catQuestions = availableQuestions.filter((q) => q.cat === catId);
     if (catQuestions.length === 0) return;
     // Pick up to 30 questions for study mode
     const shuffled = settings.shuffle ? [...catQuestions].sort(() => Math.random() - 0.5) : [...catQuestions];
@@ -31,9 +36,9 @@ export default function StudyScreen() {
   // Calculate completed categories (those with stars >= 1)
   const completedCats = new Set(Object.entries(stars).filter(([, s]) => s >= 1).map(([id]) => id));
 
-  // Count questions per category
+  // Count questions per category (based on available questions)
   const catCounts = CATS.reduce<Record<string, number>>((acc, cat) => {
-    acc[cat.id] = allQuestions.filter((q) => q.cat === cat.id).length;
+    acc[cat.id] = availableQuestions.filter((q) => q.cat === cat.id).length;
     return acc;
   }, {});
 

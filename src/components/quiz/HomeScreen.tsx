@@ -3,7 +3,7 @@
 import { useRef, useState, useEffect, useCallback, useSyncExternalStore } from 'react';
 import { useAppStore } from '@/lib/store';
 import { CATS } from '@/lib/data/categories';
-import { loadQuestions } from '@/lib/data/questions';
+import { loadQuestions, hasSpanishTranslation } from '@/lib/data/questions';
 import type { Question } from '@/lib/data/questions';
 import { T } from '@/lib/data/translations';
 import { useTheme } from 'next-themes';
@@ -206,24 +206,29 @@ export default function HomeScreen() {
   const accuracyPct = progress.answered > 0 ? Math.round((progress.correct / progress.answered) * 100) : 0;
   const completedPct = Math.min(100, Math.round((progress.answered / progress.total) * 100));
 
-  // Count questions per category
+  // Filter questions based on language - in Spanish mode, only use translated questions
+  const availableQuestions = lang === 'es'
+    ? allQuestions.filter(q => hasSpanishTranslation(q))
+    : allQuestions;
+
+  // Count questions per category (based on available questions for current language)
   const catCounts = CATS.reduce<Record<string, number>>((acc, cat) => {
-    acc[cat.id] = allQuestions.filter((q) => q.cat === cat.id).length;
+    acc[cat.id] = availableQuestions.filter((q) => q.cat === cat.id).length;
     return acc;
   }, {});
 
   const hasProgress = progress.answered > 0 || learnedSigns.length > 0;
 
   function startSimulation() {
-    if (allQuestions.length === 0) return;
-    const shuffled = settings.shuffle ? [...allQuestions].sort(() => Math.random() - 0.5) : [...allQuestions];
+    if (availableQuestions.length === 0) return;
+    const shuffled = settings.shuffle ? [...availableQuestions].sort(() => Math.random() - 0.5) : [...availableQuestions];
     // Real exam: 30 questions, 30 minutes, max 4 errors
     const questions = shuffled.slice(0, 30);
     startQuiz(questions, 'simulation', 1800);
   }
 
   function startThematic(catId: string) {
-    const catQuestions = allQuestions.filter((q) => q.cat === catId);
+    const catQuestions = availableQuestions.filter((q) => q.cat === catId);
     if (catQuestions.length === 0) return;
     // For thematic: pick up to 40 random questions from the category
     const shuffled = settings.shuffle ? [...catQuestions].sort(() => Math.random() - 0.5) : [...catQuestions];
@@ -232,7 +237,7 @@ export default function HomeScreen() {
   }
 
   function startSaved() {
-    const saved = allQuestions.filter((q) => bookmarks.includes(q.id));
+    const saved = availableQuestions.filter((q) => bookmarks.includes(q.id));
     if (saved.length === 0) return;
     startQuiz(saved, 'saved', saved.length * 60);
   }
@@ -403,7 +408,7 @@ export default function HomeScreen() {
         {/* Stats counters */}
         <div className="flex justify-center gap-4 sm:gap-6">
           <div className="bg-white/20 backdrop-blur border border-white/20 rounded-2xl px-4 py-2 text-center">
-            <div className="text-xl sm:text-2xl font-black text-white">{allQuestions.length > 0 ? allQuestions.length.toLocaleString() : '7.144'}</div>
+            <div className="text-xl sm:text-2xl font-black text-white">{availableQuestions.length > 0 ? availableQuestions.length.toLocaleString() : '5.810'}</div>
             <div className="text-[10px] sm:text-[11px] text-white/70 font-extrabold">{t('hero_questions', lang)}</div>
           </div>
           <div className="bg-white/20 backdrop-blur border border-white/20 rounded-2xl px-4 py-2 text-center">

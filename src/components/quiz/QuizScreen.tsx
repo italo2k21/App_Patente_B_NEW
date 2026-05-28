@@ -4,7 +4,7 @@ import { useEffect, useState, useCallback, useRef } from 'react';
 import { useAppStore } from '@/lib/store';
 import { CATS } from '@/lib/data/categories';
 import { T } from '@/lib/data/translations';
-import { getQuestionText, getSubName, translateQuestionsOnDemand, hasSpanishTranslation, hasImage, getQuestionImages } from '@/lib/data/questions';
+import { getQuestionText, getSubName, hasImage, getQuestionImages } from '@/lib/data/questions';
 import { playCorrectSound, playWrongSound, vibrateCorrect, vibrateWrong } from '@/lib/audio';
 
 function t(key: string, lang: 'it' | 'es'): string {
@@ -22,36 +22,6 @@ export default function QuizScreen() {
   const initialTime = q?.timeLeft ?? 0;
   const [timeLeft, setTimeLeft] = useState(initialTime);
   const [showFeedback, setShowFeedback] = useState(false);
-  const [isTranslating, setIsTranslating] = useState(false);
-  const [translationProgress, setTranslationProgress] = useState<{done: number; total: number} | null>(null);
-  const [translationVersion, setTranslationVersion] = useState(0);
-  const translationTriggered = useRef<string>('');
-
-  // Translate questions on demand when in Spanish mode
-  useEffect(() => {
-    if (!q || lang !== 'es') return;
-    // Only translate once per quiz session
-    const cacheKey = `${q.startTime}-${q.questions.length}`;
-    if (translationTriggered.current === cacheKey) return;
-    
-    const untranslated = q.questions.filter(q => !hasSpanishTranslation(q));
-    if (untranslated.length === 0) return;
-    
-    translationTriggered.current = cacheKey;
-    setIsTranslating(true);
-    setTranslationProgress({ done: 0, total: untranslated.length });
-    
-    translateQuestionsOnDemand(q.questions, (done, total) => {
-      // Progressive update: force re-render after each chunk
-      setTranslationProgress({ done, total });
-      setTranslationVersion(v => v + 1);
-    }).finally(() => {
-      setIsTranslating(false);
-      setTranslationProgress(null);
-      // Final re-render to show all translated text
-      setTranslationVersion(v => v + 1);
-    });
-  }, [q, lang]);
 
   // Timer
   useEffect(() => {
@@ -107,9 +77,6 @@ export default function QuizScreen() {
   const catInfo = currentQuestion ? CATS.find((c) => c.id === currentQuestion.cat) : null;
   const isBookmarked = q && currentQuestion ? bookmarks.includes(currentQuestion.id) : false;
   const isCorrectAnswer = q?.answered ? q.selected === currentQuestion?.answer : null;
-
-  // translationVersion forces re-render after on-demand translation completes
-  const _tv = translationVersion; // used to trigger re-render
 
   const formatTime = (seconds: number) => {
     const m = Math.floor(seconds / 60);
@@ -224,21 +191,11 @@ export default function QuizScreen() {
           </div>
         )}
 
-        {/* Translation indicator */}
-        {isTranslating && (
-          <div className="flex items-center gap-2 text-[10px] sm:text-[11px] font-bold text-[#ff9600] mb-3">
-            <div className="w-3 h-3 border-2 border-[#ff9600] border-t-transparent rounded-full animate-spin" />
-            {lang === 'it' ? 'Traduzione in corso...' : 
-              translationProgress 
-                ? `Traduciendo al español... (${translationProgress.done}/${translationProgress.total})`
-                : 'Traduciendo al español...'}
-          </div>
-        )}
-        {/* Show badge when current question is in Italian but translation is not yet available */}
-        {lang === 'es' && !currentQuestion.text_es && !isTranslating && (
+        {/* Show badge when current question is in Italian (fallback for bookmarks/saved that may not have translation) */}
+        {lang === 'es' && !currentQuestion.text_es && (
           <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold text-[#afafaf] mb-3">
             <span className="text-[9px] bg-[#e8f4ff] dark:bg-[#252540] text-[#1cb0f6] px-1.5 py-0.5 rounded-full font-black">IT</span>
-            {lang === 'es' ? 'Pregunta en italiano (traducción pendiente)' : 'Domanda in italiano'}
+            {lang === 'es' ? 'Pregunta en italiano' : 'Domanda in italiano'}
           </div>
         )}
 

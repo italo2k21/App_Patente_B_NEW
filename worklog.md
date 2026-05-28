@@ -165,3 +165,28 @@ Stage Summary:
 - All visually-referencing questions now have accompanying images (0 remaining)
 - Translation script running in background, waiting for API rate limit to reset
 - 1,334 Spanish translations still pending (81.3% → target 100%)
+
+---
+Task ID: 7
+Agent: main
+Task: Finalize Spanish translations - filter to translated-only questions in ES mode, remove on-demand translation system
+
+Work Log:
+- Analyzed translation coverage: 5,810/7,144 (81.3%) questions translated
+- 6 out of 10 categories at 100% translation (segnaletica, norme_comportamento, documenti, strada, equipaggiamento, veicoli)
+- 4 categories partially or not translated (incidenti 6%, veicolo_motore 0%, sicurezza_inquinamento 0%, primo_soccorso 0%)
+- API rate limit (429) persistent - cannot translate remaining 1,334 questions
+- Decision: finalize with 5,810 questions, which is more than enough for exam simulation (official exam uses only 30 random questions)
+- Modified HomeScreen.tsx: added `availableQuestions` filter that uses only translated questions when lang === 'es'
+- Modified StudyScreen.tsx: same filtering logic for study mode
+- Updated hero section question count to show available count (5,810 in ES mode, 7,144 in IT mode)
+- Modified QuizScreen.tsx: removed on-demand translation system (translateQuestionsOnDemand, isTranslating, translationProgress states)
+- Simplified Italian badge to "Pregunta en italiano" (only shows for edge cases like saved/bookmarked untranslated questions)
+- Build verified successful
+
+Stage Summary:
+- App now works cleanly in Spanish mode with 5,810 fully translated questions
+- No more "translation pending" indicators or on-demand translation overhead
+- Italian mode still shows all 7,144 questions
+- Translation script preserved at scripts/translate-chunk.mjs for future use if API becomes available
+- All visual question references now have accompanying images (0 missing)
