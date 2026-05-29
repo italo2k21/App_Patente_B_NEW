@@ -201,28 +201,37 @@ export default function QuizScreen() {
 
         {/* Question card - glass morphism */}
         <div className="glass dark:bg-[rgba(26,26,46,0.75)] rounded-2xl p-4 sm:p-6 shadow-[0_3px_0_#e0e8f0] dark:shadow-[0_3px_0_#333] mb-5 text-left">
-          {/* Sign image(s) */}
+          {/* Sign/figure image(s) */}
           {hasImage(currentQuestion) && (
             <div className="flex justify-center gap-3 mb-4">
               {getQuestionImages(currentQuestion).map((src, idx) => (
                 <div
                   key={idx}
                   className="relative bg-white dark:bg-[#1a1a2e] rounded-2xl border-2 border-[#1cb0f6]/30 shadow-lg overflow-hidden"
-                  style={{ maxWidth: src.includes('figures/') ? '320px' : (idx === 0 && getQuestionImages(currentQuestion).length > 1 ? '180px' : '240px') }}
+                  style={{ maxWidth: src.includes('figures/') ? '360px' : (idx === 0 && getQuestionImages(currentQuestion).length > 1 ? '180px' : '260px') }}
                 >
                   <img
                     src={src}
                     alt={lang === 'it' ? 'Figura raffigurata nella domanda' : 'Figura representada en la pregunta'}
                     className="w-full h-auto object-contain"
-                    style={{ maxHeight: '240px' }}
+                    style={{ maxHeight: src.includes('figures/') ? '300px' : '200px' }}
                     onError={(e) => {
                       const target = e.target as HTMLImageElement;
+                      // Show a placeholder instead of hiding the image
                       target.style.display = 'none';
+                      const parent = target.parentElement;
+                      if (parent && !parent.querySelector('.img-error-placeholder')) {
+                        const placeholder = document.createElement('div');
+                        placeholder.className = 'img-error-placeholder flex items-center justify-center p-4 text-[#afafaf] text-xs font-bold';
+                        placeholder.style.minHeight = '80px';
+                        placeholder.textContent = lang === 'it' ? 'Immagine non disponibile' : 'Imagen no disponible';
+                        parent.appendChild(placeholder);
+                      }
                     }}
                   />
                   {/* Image badge */}
                   <div className="absolute top-1.5 left-1.5 bg-[#1cb0f6] text-white text-[8px] font-black px-1.5 py-0.5 rounded-full border border-white/30 shadow-sm">
-                    {lang === 'it' ? 'FIG.' : 'FIG.'}
+                    {src.includes('figures/') ? (lang === 'it' ? 'FIG.' : 'FIG.') : (lang === 'it' ? 'SEGNALE' : 'SEÑAL')}
                   </div>
                 </div>
               ))}

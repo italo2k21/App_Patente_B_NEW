@@ -119,20 +119,25 @@ export async function loadQuestions(): Promise<Question[]> {
     // Merge client-side cached translations
     mergeClientCache(data);
 
-    // Load image mapping (non-blocking, graceful fallback)
+    // Load image mapping (fallback/override for questions that don't have imageFiles yet)
+    // Note: imageFiles are now pre-merged into questions.json, but this provides
+    // additional coverage for any questions that might be missing imageFiles
     try {
       const resImg = await fetch('/question-image-map.json');
       if (resImg.ok) {
         const imgMap: Record<number, { imageFiles: string[] }> = await resImg.json();
         for (const q of data) {
-          const entry = imgMap[q.id];
-          if (entry?.imageFiles) {
-            q.imageFiles = entry.imageFiles;
+          // Only set imageFiles from the map if the question doesn't already have them
+          if (!q.imageFiles || q.imageFiles.length === 0) {
+            const entry = imgMap[q.id];
+            if (entry?.imageFiles) {
+              q.imageFiles = entry.imageFiles;
+            }
           }
         }
       }
     } catch {
-      // Image mapping not available
+      // Image mapping not available - questions.json already has imageFiles pre-merged
     }
 
     _questionsCache = data;
